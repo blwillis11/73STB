@@ -43,13 +43,13 @@ class CfgWeapons
     WEP_UNI_CLASS(Olive) 
     WEP_UNI_CLASS(Tan)
     WEP_UNI_CLASS(White)
-    WEP_UNI_CLASS(Aridtarn)
-    WEP_UNI_CLASS(Snowtarn)
-    WEP_UNI_CLASS(Urbantarn)
-    WEP_UNI_CLASS(Woodtarn)
+    WEP_UNI_CLASS(Arid)
+    WEP_UNI_CLASS(Arctic)
+    WEP_UNI_CLASS(Urban)
+    WEP_UNI_CLASS(Woodland)
 
-    WEP_TSHIRT_CLASS(Instructor),
-    WEP_TSHIRT_CLASS(Sr Leader),
+    WEP_TSHIRT_CLASS(Instructor)
+    WEP_TSHIRT_CLASS(SrLeader)
     WEP_TSHIRT_CLASS(Cadre)    
 
     class TCP_H_Helmet_ECH55D_Black_Black;

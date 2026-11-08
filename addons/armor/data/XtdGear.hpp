@@ -115,10 +115,10 @@ class XtdGearModels
 	};
     class STB73_CamoFabric: STB73_CamoBase
 	{
-		class Woodtarn
+		class Woodland
 		{
-			label="Woodtarn";
-			image="z\73STB\addons\armor\data\ui\xtdgearinfo\woodtarn.paa";
+			label="Woodland";
+			image="z\73STB\addons\armor\data\ui\xtdgearinfo\Woodland.paa";
 		};
 		class Black
 		{
@@ -162,9 +162,11 @@ class XtdGearModels
 		};
 		class Arctic: Arctic
 		{
+			image="z\73STB\addons\armor\data\ui\xtdgearinfo\Arctic.paa";
 		};
 		class Arid: Arid
 		{
+			image="z\73STB\addons\armor\data\ui\xtdgearinfo\Arid.paa";
 		};
 		class Tropic: Tropic
 		{
@@ -174,9 +176,7 @@ class XtdGearModels
 		};
 		class Urban: Urban
 		{
-		};
-		class Woodland: Woodland
-		{
+			image="z\73STB\addons\armor\data\ui\xtdgearinfo\Urban.paa";
 		};
 	};
 	class STB73_CamoMetal: STB73_CamoBase
@@ -475,18 +475,22 @@ class XtdGearModels
 			{
 				values[]=
 				{
-					"Aridtarn",
-					"Snowtarn",
-					"Urbantarn",
-					"Woodtarn",
+					"Arid",
+					"Arctic",
+					"Urban",
+					"Woodland",
 					"Black",
 					"Gray",
 					"Green",
 					"Tan",
 					"White",
 					"Instructor",
-					"Sr Leader",
+					"SrLeader",
 					"Cadre"
+				};
+				class SrLeader
+				{
+					label = "Sr Leader";
 				};
 			};
 			class top

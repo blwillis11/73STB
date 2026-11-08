@@ -16,14 +16,13 @@ class CfgVehicles
     VEH_UNI_CLASS(Gray)
     VEH_UNI_CLASS(Olive)
     VEH_UNI_CLASS(Tan)
-    VEH_UNI_CLASS(Tropic)
-    VEH_UNI_CLASS(Tundra)
     VEH_UNI_CLASS(Urban)
     VEH_UNI_CLASS(White)
     VEH_UNI_CLASS(Woodland)
-    VEH_UNI_CLASS(Woodtarn)
 
     VEH_TSHIRT_CLASS(Instructor)
+    VEH_TSHIRT_CLASS(SrLeader)
+    VEH_TSHIRT_CLASS(Cadre)
 
 	class ItemInfo;
 	class UniformItem;

@@ -6070,512 +6070,6 @@ class STB73_U_B_TShirt_Untucked_Gloves_Bloused_Kneepads_Woodland: STB73_U_B_TShi
 {
 	kneepads="Kneepads";
 };
-class STB73_U_B_FieldTop_Full_Woodtarn
-{
-	model="STB73_U_B_CBUU";
-	camo="Woodtarn";
-	top="FieldTop";
-	tuck="Untucked";
-	sleeves="Full";
-	gloves="None";
-	blouse="Unbloused";
-	zipper="Zipped";
-	kneepads="None";
-};
-class STB73_U_B_FieldTop_Full_Gloves_Woodtarn: STB73_U_B_FieldTop_Full_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_FieldTop_Full_Gloves_Bloused_Woodtarn: STB73_U_B_FieldTop_Full_Gloves_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_Full_Gloves_Unzipped_Woodtarn: STB73_U_B_FieldTop_Full_Gloves_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_Full_Gloves_Bloused_Unzipped_Woodtarn: STB73_U_B_FieldTop_Full_Gloves_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_Full_Bloused_Woodtarn: STB73_U_B_FieldTop_Full_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_Full_Bloused_Unzipped_Woodtarn: STB73_U_B_FieldTop_Full_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_Full_Unzipped_Woodtarn: STB73_U_B_FieldTop_Full_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_Full_Kneepads_Woodtarn: STB73_U_B_FieldTop_Full_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_FieldTop_Full_Bloused_Kneepads_Woodtarn: STB73_U_B_FieldTop_Full_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_Full_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_Full_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_Full_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_Full_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_Full_Gloves_Kneepads_Woodtarn: STB73_U_B_FieldTop_Full_Kneepads_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_FieldTop_Full_Gloves_Bloused_Kneepads_Woodtarn: STB73_U_B_FieldTop_Full_Gloves_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_Full_Gloves_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_Full_Gloves_Unzipped_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_FieldTop_Full_Gloves_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_Full_Gloves_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_HalfRoll_Woodtarn
-{
-	model="STB73_U_B_CBUU";
-	camo="Woodtarn";
-	top="FieldTop";
-	tuck="Untucked";
-	sleeves="HalfRoll";
-	gloves="None";
-	blouse="Unbloused";
-	zipper="Zipped";
-	kneepads="None";
-};
-class STB73_U_B_FieldTop_HalfRoll_Gloves_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_FieldTop_HalfRoll_Gloves_Bloused_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Gloves_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_HalfRoll_Gloves_Unzipped_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Gloves_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_HalfRoll_Gloves_Bloused_Unzipped_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Gloves_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_HalfRoll_Bloused_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_HalfRoll_Bloused_Unzipped_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_HalfRoll_Unzipped_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_HalfRoll_Kneepads_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_FieldTop_HalfRoll_Bloused_Kneepads_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_HalfRoll_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_HalfRoll_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_HalfRoll_Gloves_Kneepads_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Kneepads_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_FieldTop_HalfRoll_Gloves_Bloused_Kneepads_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Gloves_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_HalfRoll_Gloves_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Gloves_Unzipped_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_FieldTop_HalfRoll_Gloves_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_HalfRoll_Gloves_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Woodtarn
-{
-	model="STB73_U_B_CBUU";
-	camo="Woodtarn";
-	top="FieldTop";
-	tuck="Untucked";
-	sleeves="QuarterRoll";
-	gloves="None";
-	blouse="Unbloused";
-	zipper="Zipped";
-	kneepads="None";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Gloves_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Gloves_Bloused_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Gloves_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Gloves_Unzipped_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Gloves_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Gloves_Bloused_Unzipped_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Gloves_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Bloused_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Bloused_Unzipped_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Unzipped_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Kneepads_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Bloused_Kneepads_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Gloves_Kneepads_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Kneepads_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Gloves_Bloused_Kneepads_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Gloves_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Gloves_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Gloves_Unzipped_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_FieldTop_QuarterRoll_Gloves_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_FieldTop_QuarterRoll_Gloves_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_Full_Woodtarn
-{
-	model="STB73_U_B_CBUU";
-	camo="Woodtarn";
-	top="TacShirt";
-	tuck="Untucked";
-	sleeves="Full";
-	gloves="None";
-	blouse="Unbloused";
-	zipper="Zipped";
-	kneepads="None";
-};
-class STB73_U_B_TacShirt_Full_Gloves_Woodtarn: STB73_U_B_TacShirt_Full_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TacShirt_Full_Gloves_Bloused_Woodtarn: STB73_U_B_TacShirt_Full_Gloves_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_Full_Gloves_Unzipped_Woodtarn: STB73_U_B_TacShirt_Full_Gloves_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_Full_Gloves_Bloused_Unzipped_Woodtarn: STB73_U_B_TacShirt_Full_Gloves_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_Full_Bloused_Woodtarn: STB73_U_B_TacShirt_Full_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_Full_Bloused_Unzipped_Woodtarn: STB73_U_B_TacShirt_Full_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_Full_Unzipped_Woodtarn: STB73_U_B_TacShirt_Full_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_Full_Kneepads_Woodtarn: STB73_U_B_TacShirt_Full_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TacShirt_Full_Bloused_Kneepads_Woodtarn: STB73_U_B_TacShirt_Full_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_Full_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_Full_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_Full_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_Full_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_Full_Gloves_Kneepads_Woodtarn: STB73_U_B_TacShirt_Full_Kneepads_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TacShirt_Full_Gloves_Bloused_Kneepads_Woodtarn: STB73_U_B_TacShirt_Full_Gloves_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_Full_Gloves_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_Full_Gloves_Unzipped_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TacShirt_Full_Gloves_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_Full_Gloves_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_HalfRoll_Woodtarn
-{
-	model="STB73_U_B_CBUU";
-	camo="Woodtarn";
-	top="TacShirt";
-	tuck="Untucked";
-	sleeves="HalfRoll";
-	gloves="None";
-	blouse="Unbloused";
-	zipper="Zipped";
-	kneepads="None";
-};
-class STB73_U_B_TacShirt_HalfRoll_Gloves_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TacShirt_HalfRoll_Gloves_Bloused_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Gloves_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_HalfRoll_Gloves_Unzipped_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Gloves_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_HalfRoll_Gloves_Bloused_Unzipped_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Gloves_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_HalfRoll_Bloused_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_HalfRoll_Bloused_Unzipped_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_HalfRoll_Unzipped_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_HalfRoll_Kneepads_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TacShirt_HalfRoll_Bloused_Kneepads_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_HalfRoll_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_HalfRoll_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_HalfRoll_Gloves_Kneepads_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Kneepads_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TacShirt_HalfRoll_Gloves_Bloused_Kneepads_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Gloves_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_HalfRoll_Gloves_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Gloves_Unzipped_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TacShirt_HalfRoll_Gloves_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_HalfRoll_Gloves_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Woodtarn
-{
-	model="STB73_U_B_CBUU";
-	camo="Woodtarn";
-	top="TacShirt";
-	tuck="Untucked";
-	sleeves="QuarterRoll";
-	gloves="None";
-	blouse="Unbloused";
-	zipper="Zipped";
-	kneepads="None";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Gloves_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Gloves_Bloused_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Gloves_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Gloves_Unzipped_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Gloves_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Gloves_Bloused_Unzipped_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Gloves_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Bloused_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Bloused_Unzipped_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Bloused_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Unzipped_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Kneepads_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Bloused_Kneepads_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Gloves_Kneepads_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Kneepads_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Gloves_Bloused_Kneepads_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Gloves_Kneepads_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Gloves_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Gloves_Unzipped_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TacShirt_QuarterRoll_Gloves_Bloused_Unzipped_Kneepads_Woodtarn: STB73_U_B_TacShirt_QuarterRoll_Gloves_Bloused_Kneepads_Woodtarn
-{
-	zipper="Unzipped";
-};
-class STB73_U_B_TShirt_Tucked_Woodtarn
-{
-	model="STB73_U_B_TShirt";
-	camo="Woodtarn";
-	tuck="Tucked";
-	gloves="None";
-	blouse="Unbloused";
-	kneepads="None";
-};
-class STB73_U_B_TShirt_Tucked_Gloves_Woodtarn: STB73_U_B_TShirt_Tucked_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TShirt_Tucked_Kneepads_Woodtarn: STB73_U_B_TShirt_Tucked_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TShirt_Tucked_Gloves_Kneepads_Woodtarn: STB73_U_B_TShirt_Tucked_Kneepads_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TShirt_Tucked_Gloves_Bloused_Woodtarn: STB73_U_B_TShirt_Tucked_Gloves_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TShirt_Tucked_Bloused_Woodtarn: STB73_U_B_TShirt_Tucked_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TShirt_Tucked_Bloused_Kneepads_Woodtarn: STB73_U_B_TShirt_Tucked_Bloused_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TShirt_Tucked_Gloves_Bloused_Kneepads_Woodtarn: STB73_U_B_TShirt_Tucked_Gloves_Bloused_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TShirt_Untucked_Woodtarn
-{
-	model="STB73_U_B_TShirt";
-	camo="Woodtarn";
-	tuck="Untucked";
-	gloves="None";
-	blouse="Unbloused";
-	kneepads="None";
-};
-class STB73_U_B_TShirt_Untucked_Gloves_Woodtarn: STB73_U_B_TShirt_Untucked_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TShirt_Untucked_Kneepads_Woodtarn: STB73_U_B_TShirt_Untucked_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TShirt_Untucked_Gloves_Kneepads_Woodtarn: STB73_U_B_TShirt_Untucked_Kneepads_Woodtarn
-{
-	gloves="Gloves";
-};
-class STB73_U_B_TShirt_Untucked_Gloves_Bloused_Woodtarn: STB73_U_B_TShirt_Untucked_Gloves_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TShirt_Untucked_Bloused_Woodtarn: STB73_U_B_TShirt_Untucked_Woodtarn
-{
-	blouse="Bloused";
-};
-class STB73_U_B_TShirt_Untucked_Bloused_Kneepads_Woodtarn: STB73_U_B_TShirt_Untucked_Bloused_Woodtarn
-{
-	kneepads="Kneepads";
-};
-class STB73_U_B_TShirt_Untucked_Gloves_Bloused_Kneepads_Woodtarn: STB73_U_B_TShirt_Untucked_Gloves_Bloused_Woodtarn
-{
-	kneepads="Kneepads";
-};
 class STB73_U_B_TShirt_Tucked_Instructor
 {
 	model="STB73_U_B_TShirt";
@@ -6647,6 +6141,154 @@ class STB73_U_B_TShirt_Untucked_Bloused_Kneepads_Instructor: STB73_U_B_TShirt_Un
 	kneepads="Kneepads";
 };
 class STB73_U_B_TShirt_Untucked_Gloves_Bloused_Kneepads_Instructor: STB73_U_B_TShirt_Untucked_Gloves_Bloused_Instructor
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Tucked_SrLeader
+{
+	model="STB73_U_B_TShirt";
+	camo="SrLeader";
+	tuck="Tucked";
+	gloves="None";
+	blouse="Unbloused";
+	kneepads="None";
+};
+class STB73_U_B_TShirt_Tucked_Gloves_SrLeader: STB73_U_B_TShirt_Tucked_SrLeader
+{
+	gloves="Gloves";
+};
+class STB73_U_B_TShirt_Tucked_Kneepads_SrLeader: STB73_U_B_TShirt_Tucked_SrLeader
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Tucked_Gloves_Kneepads_SrLeader: STB73_U_B_TShirt_Tucked_Kneepads_SrLeader
+{
+	gloves="Gloves";
+};
+class STB73_U_B_TShirt_Tucked_Gloves_Bloused_SrLeader: STB73_U_B_TShirt_Tucked_Gloves_SrLeader
+{
+	blouse="Bloused";
+};
+class STB73_U_B_TShirt_Tucked_Bloused_SrLeader: STB73_U_B_TShirt_Tucked_SrLeader
+{
+	blouse="Bloused";
+};
+class STB73_U_B_TShirt_Tucked_Bloused_Kneepads_SrLeader: STB73_U_B_TShirt_Tucked_Bloused_SrLeader
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Tucked_Gloves_Bloused_Kneepads_SrLeader: STB73_U_B_TShirt_Tucked_Gloves_Bloused_SrLeader
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Untucked_SrLeader
+{
+	model="STB73_U_B_TShirt";
+	camo="SrLeader";
+	tuck="Untucked";
+	gloves="None";
+	blouse="Unbloused";
+	kneepads="None";
+};
+class STB73_U_B_TShirt_Untucked_Gloves_SrLeader: STB73_U_B_TShirt_Untucked_SrLeader
+{
+	gloves="Gloves";
+};
+class STB73_U_B_TShirt_Untucked_Kneepads_SrLeader: STB73_U_B_TShirt_Untucked_SrLeader
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Untucked_Gloves_Kneepads_SrLeader: STB73_U_B_TShirt_Untucked_Kneepads_SrLeader
+{
+	gloves="Gloves";
+};
+class STB73_U_B_TShirt_Untucked_Gloves_Bloused_SrLeader: STB73_U_B_TShirt_Untucked_Gloves_SrLeader
+{
+	blouse="Bloused";
+};
+class STB73_U_B_TShirt_Untucked_Bloused_SrLeader: STB73_U_B_TShirt_Untucked_SrLeader
+{
+	blouse="Bloused";
+};
+class STB73_U_B_TShirt_Untucked_Bloused_Kneepads_SrLeader: STB73_U_B_TShirt_Untucked_Bloused_SrLeader
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Untucked_Gloves_Bloused_Kneepads_SrLeader: STB73_U_B_TShirt_Untucked_Gloves_Bloused_SrLeader
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Tucked_Cadre
+{
+	model="STB73_U_B_TShirt";
+	camo="Cadre";
+	tuck="Tucked";
+	gloves="None";
+	blouse="Unbloused";
+	kneepads="None";
+};
+class STB73_U_B_TShirt_Tucked_Gloves_Cadre: STB73_U_B_TShirt_Tucked_Cadre
+{
+	gloves="Gloves";
+};
+class STB73_U_B_TShirt_Tucked_Kneepads_Cadre: STB73_U_B_TShirt_Tucked_Cadre
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Tucked_Gloves_Kneepads_Cadre: STB73_U_B_TShirt_Tucked_Kneepads_Cadre
+{
+	gloves="Gloves";
+};
+class STB73_U_B_TShirt_Tucked_Gloves_Bloused_Cadre: STB73_U_B_TShirt_Tucked_Gloves_Cadre
+{
+	blouse="Bloused";
+};
+class STB73_U_B_TShirt_Tucked_Bloused_Cadre: STB73_U_B_TShirt_Tucked_Cadre
+{
+	blouse="Bloused";
+};
+class STB73_U_B_TShirt_Tucked_Bloused_Kneepads_Cadre: STB73_U_B_TShirt_Tucked_Bloused_Cadre
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Tucked_Gloves_Bloused_Kneepads_Cadre: STB73_U_B_TShirt_Tucked_Gloves_Bloused_Cadre
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Untucked_Cadre
+{
+	model="STB73_U_B_TShirt";
+	camo="Cadre";
+	tuck="Untucked";
+	gloves="None";
+	blouse="Unbloused";
+	kneepads="None";
+};
+class STB73_U_B_TShirt_Untucked_Gloves_Cadre: STB73_U_B_TShirt_Untucked_Cadre
+{
+	gloves="Gloves";
+};
+class STB73_U_B_TShirt_Untucked_Kneepads_Cadre: STB73_U_B_TShirt_Untucked_Cadre
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Untucked_Gloves_Kneepads_Cadre: STB73_U_B_TShirt_Untucked_Kneepads_Cadre
+{
+	gloves="Gloves";
+};
+class STB73_U_B_TShirt_Untucked_Gloves_Bloused_Cadre: STB73_U_B_TShirt_Untucked_Gloves_Cadre
+{
+	blouse="Bloused";
+};
+class STB73_U_B_TShirt_Untucked_Bloused_Cadre: STB73_U_B_TShirt_Untucked_Cadre
+{
+	blouse="Bloused";
+};
+class STB73_U_B_TShirt_Untucked_Bloused_Kneepads_Cadre: STB73_U_B_TShirt_Untucked_Bloused_Cadre
+{
+	kneepads="Kneepads";
+};
+class STB73_U_B_TShirt_Untucked_Gloves_Bloused_Kneepads_Cadre: STB73_U_B_TShirt_Untucked_Gloves_Bloused_Cadre
 {
 	kneepads="Kneepads";
 };
