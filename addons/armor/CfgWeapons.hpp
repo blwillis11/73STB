@@ -84,7 +84,8 @@ class CfgWeapons
 
     ECH55D_HELMET_VISORS(Company)
     ECH55D_HELMET_VISORS(Standard)
-    ECH55D_HELMET_VISORS(Atlas1)
+    ECH55D_HELMET_VISORS(Atlas)
+    ECH55D_HELMET_VISORS(Hades)
 
     ECH55D_CUS_HELMET_CAMOS(Dove,Blue)
     ECH55D_CUS_HELMET_CAMOS(Mendez,Gold)
@@ -169,6 +170,7 @@ class CfgWeapons
         displayName="[73] Recon Helmet [Standard]";
         ace_hearing_protection = 0.80;
         TCP_visrClasses[] = {"TCP_H_Helmet_ECH43A_Gray_Black","TCP_H_Helmet_ECH43A_Gray_Black_DP"};
+        TCP_visrRscTitlesClass = "RscTCPVisrAirAssault";
         class ItemInfo:ItemInfo
         {
             class HitpointsProtectionInfo

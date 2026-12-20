@@ -6,6 +6,8 @@ class STB73_LMG_M731: TCP_LMG_M731
     baseWeapon="STB73_LMG_M731";
     magazineWell[]=
     {
+        "STB73_32Rnd_762x51_MagWell",
+        "STB73_60Rnd_762x51_MagWell",
         "STB73_100Rnd_762x51_MagWell",
         "STB73_200Rnd_762x51_MagWell"
     };

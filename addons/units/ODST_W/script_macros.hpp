@@ -11,6 +11,7 @@
 #define HELMET_SORC 			            STB73_H_ECH55D_Standard_Brown_Red
 #define HELMET_PILOT			            STB73_VX19_Helmet_Base
 #define HAT						            TCP_H_UtilityCover_Brown
+#define BOONIEHAT                           TCP_H_boonieHat_Folded_Left_Woodland
 #define FACEWEAR                            G_UNSC_ODST_Brown
 #define FACEWEARCAS                         G_UNSC_Casual_Brown
 

@@ -16,7 +16,7 @@ class CfgMagazines
 		ammo = "STB73_B_68x51_Ball";
 
 		model = "\z\73STB\addons\weapons\data\ammo\68x51\Ball\item_68x51mm_28Rnd.p3d"; // Dropped item display model
-		modelSpecial = "z\73STB\addons\weapons\data\ammo\68x51\Ball\mag_68x51mm_28Rnd.p3d";
+		modelSpecial = "\z\73STB\addons\weapons\data\ammo\68x51\Ball\mag_68x51mm_28Rnd.p3d";
 		modelSpecialIsProxy = 1;
 
 		count = 28;

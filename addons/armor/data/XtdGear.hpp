@@ -13,10 +13,15 @@ class XtdGearModels
 			label="SORC";
 			image="z\73STB\addons\armor\data\ui\xtdgearinfo\sorc.paa";
 		};
-		class Atlas1
+		class Atlas
 		{
-			label="Atlas1";
-			image="z\73STB\addons\armor\data\ui\xtdgearinfo\atlas1.paa";
+			label="Atlas";
+			image="z\73STB\addons\armor\data\ui\xtdgearinfo\atlas.paa";
+		};
+		class Hades
+		{
+			label="Hades";
+			image="z\73STB\addons\armor\data\ui\xtdgearinfo\hades.paa";
 		};
 		class Company
 		{
@@ -361,7 +366,8 @@ class XtdGearModels
                 {
                     "Standard",
 					"Company",
-                    "Atlas1"
+                    "Atlas",
+					"Hades"
                 };
             };
             class Variant : STB73_BilletColors

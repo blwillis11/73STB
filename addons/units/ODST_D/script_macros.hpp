@@ -11,7 +11,8 @@
 #define HELMET_SORC 			            STB73_H_ECH55D_Standard_Tan_Red
 #define HELMET_PILOT			            STB73_VX19_Helmet_Base
 #define HAT						            TCP_H_UtilityCover_Tan
-#define FACEWEAR                             G_UNSC_ODST_Tan
+#define BOONIEHAT                           TCP_H_boonieHat_Folded_Left_Arid
+#define FACEWEAR                            G_UNSC_ODST_Tan
 #define FACEWEARCAS                         G_UNSC_Casual_Tan
 
 #define NVGS                                STB73_NeckSeal
