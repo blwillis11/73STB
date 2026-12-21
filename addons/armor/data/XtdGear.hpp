@@ -411,10 +411,11 @@ class XtdGearModels
 					"Price",
 					"Smith",
 					"Winters",
-					"Mitchel",
+					//"Mitchel",
 					"Salmon",
 					"Kraine",
-					"Baron"
+					//"Baron",
+					"Ramirez"
                 };
             };
 			class Camo : STB73_CamoMetal
