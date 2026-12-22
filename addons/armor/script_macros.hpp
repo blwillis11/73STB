@@ -2715,7 +2715,7 @@ class HitpointsProtectionInfo {  \
 #define VEST_M43D_CAMOS(PLATOON) \
   NEW_VEST_M43D_NONE(Black,PLATOON,White,Standard) \
   NEW_VEST_M43D_LIGHT(Black,PLATOON,White,Standard) \
-  NEW_VEST_M43D_PADS(Black,PLATOON,White,,Standard) \
+  NEW_VEST_M43D_PADS(Black,PLATOON,White,Standard) \
   NEW_VEST_M43D_ODST(Black,PLATOON,White,Standard) \
   NEW_VEST_M43D_SHARPSHOOTER(Black,PLATOON,White,Standard) \
   NEW_VEST_M43D_BREACHER(Black,PLATOON,White,Standard) \
