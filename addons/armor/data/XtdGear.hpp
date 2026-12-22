@@ -231,6 +231,7 @@ class XtdGearModels
             options[]=
             {
                 "Billet",
+				"Role",
                 "Camo",
 				"Belt",
 				"Collar",
