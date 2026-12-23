@@ -30,7 +30,7 @@ class CfgWeapons
     #include "data\vest\m43DBase.hpp"
 
     
-    NEW_VEST_43A(Black,Aviator)
+    NEW_VEST_43A(Black,Standard,Aviator)
     VEST_M43D_CAMOS(Standard)
     VEST_M43D_CAMOS(Company)
     VEST_M43D_CAMOS(Atlas)
@@ -250,7 +250,7 @@ class CfgWeapons
         displayName = "[73] Utility Cover";
         hiddenSelectionsTextures[]=
         {
-            "z\73STB\addons\armor\data\helmets\arid\utilityCover\h_utilityCover_CO.paa"
+            "z\73STB\addons\armor\data\helmets\utilityCover\arid\h_utilityCover_CO.paa"
         };
     };
     class STB73_H_utility_cover_arctic: TCP_H_UtilityCover_Black
@@ -258,7 +258,7 @@ class CfgWeapons
         displayName = "[73] Utility Cover";
         hiddenSelectionsTextures[]=
         {
-            "z\73STB\addons\armor\data\helmets\arctic\utilityCover\h_utilityCover_CO.paa"
+            "z\73STB\addons\armor\data\helmets\utilityCover\arctic\h_utilityCover_CO.paa"
         };
     };
     class STB73_H_utility_cover_urban: TCP_H_UtilityCover_Black
@@ -266,7 +266,7 @@ class CfgWeapons
         displayName = "[73] Utility Cover";
         hiddenSelectionsTextures[]=
         {
-            "z\73STB\addons\armor\data\helmets\urban\utilityCover\h_utilityCover_CO.paa"
+            "z\73STB\addons\armor\data\helmets\utilityCover\urban\h_utilityCover_CO.paa"
         };
     };
     class STB73_H_utility_cover_woodland: TCP_H_UtilityCover_Black
@@ -274,7 +274,7 @@ class CfgWeapons
         displayName = "[73] Utility Cover";
         hiddenSelectionsTextures[]=
         {
-            "z\73STB\addons\armor\data\helmets\woodland\utilityCover\h_utilityCover_CO.paa"
+            "z\73STB\addons\armor\data\helmets\utilityCover\woodland\h_utilityCover_CO.paa"
         };
     };
 

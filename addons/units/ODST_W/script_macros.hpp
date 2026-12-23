@@ -24,7 +24,7 @@
 #define VEST_SHINS					        STB73_M43D_ODST_4_Brown_Standard
 #define VEST_SHINS_FLAKCOLLAR				STB73_M43D_ODST_4_1_Brown_Standard
 #define VEST_FLAKCOLLAR					    STB73_M43D_ODST_2_1_Brown_Standard
-#define VEST_SUPPORT					    STB73_M43D_ODST_4_Brown_SORC
+#define VEST_SUPPORT					    STB73_M43D_ODST_4_Brown_Standard_SORC
 #define VEST_HEAVY			                STB73_M43D_BREACHER_4_Brown_Standard
 #define VEST_HEAVY_ARMCOLLAR                STB73_M43D_BREACHER_4_2_Brown_Standard
 #define VEST_SNIPER                         STB73_M43D_SHARPSHOOTER_4_Brown_Standard
