@@ -50,3 +50,5 @@ mission = "73rdTesting.flat_green_terrain"
 
 [version]
 path = "addons/main/script_version.hpp"
+[files]
+exclude = ["**/*.png"] # source images, the game only uses the .paa files
