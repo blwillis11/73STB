@@ -96,6 +96,34 @@ class CfgFunctions{
         };
         class Weapons
         {
+            class augCounterInit
+            {
+                description = "AUG A7 - top handle ammo counter and compass";
+                file = "z\73STB\addons\functions\weapons\fn_augCounterInit.sqf";
+            };
+            class augReadoutInit
+            {
+                description = "AUG A7 - ammo and range shown in the sights";
+                file = "z\73STB\addons\functions\weapons\fn_augReadoutInit.sqf";
+            };
+            class arsenalLauncherMags
+            {
+                description = "ACE Arsenal - launcher magazines for swapped weapon classes";
+                file = "z\73STB\addons\functions\weapons\fn_arsenalLauncherMags.sqf";
+                postInit = 1;
+            };
+            class weaponTypeLoadout
+            {
+                description = "Weapons - matches the weapon class to its attachments after a loadout is applied";
+                file = "z\73STB\addons\functions\weapons\fn_weaponTypeLoadout.sqf";
+                postInit = 1;
+            };
+            class opticModeItem
+            {
+                description = "Optics - changes the item with the optics mode (flip aside magnifier)";
+                file = "z\73STB\addons\functions\weapons\fn_opticModeItem.sqf";
+                postInit = 1;
+            };
             file="z\73STB\addons\functions\weapons";
             class Init_wep
             {

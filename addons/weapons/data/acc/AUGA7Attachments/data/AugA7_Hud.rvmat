@@ -1,0 +1,9 @@
+ambient[] = {1,1,1,1};
+diffuse[] = {0,0,0,1};
+forcedDiffuse[] = {0,0,0,1};
+emmisive[] = {12,12,12,1};
+specular[] = {0,0,0,1};
+specularPower = 1;
+renderFlags[] = {"NoReceiveShadow", "NoZWrite"};
+PixelShaderID = "Normal";
+VertexShaderID = "Basic";

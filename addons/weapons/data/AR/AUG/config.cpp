@@ -8,6 +8,7 @@ class CfgPatches
 
 		name = QUOTE(SUBCOMPONENT3_NAME);
 		units[] = {};
+		weapons[] = {"STB73_arifle_AUGA7", "STB73_arifle_AUGA7_SB", "STB73_arifle_AUGA7_TH", "STB73_smg_AUGA7"};
 
 		// Used for forcing load order
 		requiredAddons[] = {QUOTE(ADDON)};

@@ -297,16 +297,22 @@ class OPTRE_6Rnd_8Gauge_Slugs;
 
 class STB73_6Rnd_12Gauge_Pellets: OPTRE_6Rnd_8Gauge_Pellets
 {
+    scope = 2;
+    scopeArsenal = 2; // listed in every arsenal
     displayname	= "[73] 6Rnd 12 Gauge Pellets";
     ammo = "STB73_12Gauge_Pellets";
 };
 class STB73_6Rnd_12Gauge_Slugs: OPTRE_6Rnd_8Gauge_Slugs
 {
+    scope = 2;
+    scopeArsenal = 2; // listed in every arsenal
     displayname	= "[73] 6Rnd 12 Gauge Slugs";
     ammo = "STB73_12Gauge_Slugs";
 };
 class STB73_6Rnd_12Gauge_Smoke: OPTRE_6Rnd_8Gauge_Slugs
 {
+    scope = 2;
+    scopeArsenal = 2; // listed in every arsenal
     displayname	= "[73] 6Rnd 12 Gauge Smoke";
     ammo = "STB73_12Gauge_Smoke";
 };
@@ -468,6 +474,21 @@ class STB73_60Rnd_5x23Caseless_FMJ_Mag_Tracer_IR: STB73_60Rnd_5x23Caseless_FMJ_M
     displayName="[73] 60Rnd 5x23mm FMJ Magazine (Tracer IR)";
     author= AUTHOR;
     ammo="STB73_5x23_Caseless_Tracer_IR";
+};
+
+// 5x23mm in an AUG A7 magazine, for the AUG A7 SMG
+
+class STB73_60Rnd_5x23_AUG_Mag: STB73_60Rnd_5x23Caseless_FMJ_Mag{
+    displayName="[73] 60Rnd 5x23mm FMJ AUG Magazine";
+    picture="\z\73STB\addons\weapons\data\ammo\5x23\data\mag_aug_5x23_icon.paa";
+    model="\z\73STB\addons\weapons\data\ammo\5x23\item_aug_5x23_60Rnd.p3d";
+    modelSpecial="\z\73STB\addons\weapons\data\ammo\5x23\mag_aug_5x23_60Rnd.p3d";
+};
+class STB73_60Rnd_5x23_AUG_NARQ_Mag: STB73_60Rnd_5x23_AUG_Mag{
+    displayName="[73] 60Rnd 5x23mm NARQ AUG Magazine";
+    displayNameShort="NARQ";
+    picture="\z\73STB\addons\weapons\data\ammo\5x23\data\mag_aug_5x23_NARQ_icon.paa";
+    ammo="STB73_5x23_Caseless_NARQ";
 };
 
 // 14.5x114mm magazines
