@@ -10,6 +10,7 @@
 
 #define ROF					750 // Rounds per minute
 #define ACCURACY			0.025 // Degrees
+#define MOA(x) ((x) * (pi / (60 * 180))) // minutes of angle to radians
 
 #define BARREL_LENGTH		508 // mm
 #define BARREL_TWIST		177.8 // mm

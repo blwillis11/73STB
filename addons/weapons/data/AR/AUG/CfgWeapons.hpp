@@ -315,7 +315,7 @@ class CfgWeapons
         class TCP_weaponTypes {};
         AUG_XTD("Short");
 
-        // 140 mm shorter barrel: slower round, slightly wider group
+        // 140 mm shorter barrel: slower round, 0.8 MOA
         ACE_barrelLength = 368;
         initSpeed = __EVAL(-1 * (853 / DEFAULT_VELOCITY));
         dexterity = 1.9;
@@ -327,12 +327,12 @@ class CfgWeapons
             AUG_SLOT_COWS
             AUG_SLOT_MUZZLE
         };
-        class Single: Single { dispersion = __EVAL(DISPERSION * 1.25); };
-        class Single_Close_Optics: Single_Close_Optics { dispersion = __EVAL(DISPERSION * 1.25); };
-        class Single_Medium_Optics: Single_Medium_Optics { dispersion = __EVAL(DISPERSION * 1.25); };
-        class Single_Far_Optics: Single_Far_Optics { dispersion = __EVAL(DISPERSION * 1.25); };
-        class FullAuto: FullAuto { dispersion = __EVAL(DISPERSION * 1.25); };
-        class FullAuto_Close_Optics: FullAuto_Close_Optics { dispersion = __EVAL(DISPERSION * 1.25); };
+        class Single: Single { dispersion = __EVAL(MOA(0.8)); };
+        class Single_Close_Optics: Single_Close_Optics { dispersion = __EVAL(MOA(0.8)); };
+        class Single_Medium_Optics: Single_Medium_Optics { dispersion = __EVAL(MOA(0.8)); };
+        class Single_Far_Optics: Single_Far_Optics { dispersion = __EVAL(MOA(0.8)); };
+        class FullAuto: FullAuto { dispersion = __EVAL(MOA(0.8)); };
+        class FullAuto_Close_Optics: FullAuto_Close_Optics { dispersion = __EVAL(MOA(0.8)); };
     };
     class STB73_smg_AUGA7: STB73_arifle_AUGA7_SB // short barrel in 5x23 mm: M7 ammunition in an AUG magazine
     {
