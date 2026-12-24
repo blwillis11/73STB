@@ -2,7 +2,7 @@
 // The website's awards are in roster_website.hpp. Entries here are for exceptions and win over it.
 //
 // Copy the example, give the class any unique name and fill in:
-//   name     the name the player has in the TCP rank settings (upper or lower case does not matter)
+//   name     initial and last name, as in the player's TCP rank settings (upper or lower case does not matter)
 //   uid      optional, the player's Steam64 ID. If it is set only this account gets the entry, whatever name is set
 //   awards   class names from awards.hpp, in any order. They are sorted by the list there
 //   badge    optional, 0 hides the ODST drop badge. Everyone else wears it
@@ -11,7 +11,7 @@
 class Roster {
     /*
     class Example {
-        name = "SMITH";
+        name = "B. SMITH";
         uid = "";
         awards[] = {"Bronze_Star", "Community_Service_Achievement_Ribbon"};
         badge = 0;

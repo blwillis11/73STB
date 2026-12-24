@@ -62,9 +62,22 @@ if (_isPlayer) then {
 	private _roster = "true" configClasses (configFile >> "CfgSTB73Dress" >> "Roster");
 	private _index = _roster findIf {private _id = getText (_x >> "uid"); _id isNotEqualTo "" && {_id isEqualTo _uid}};
 	if (_index < 0 && {_name isNotEqualTo ""}) then {
-		// "B. SMITH" also finds the entry for "SMITH"
-		private _names = [_name, (_name splitString " ") param [((count (_name splitString " ")) - 1) max 0, ""]];
-		_index = _roster findIf {getText (_x >> "uid") isEqualTo "" && {toUpper getText (_x >> "name") in _names}};
+		// "B. Smith" and "Bob Smith" both become ["B", "SMITH"], "Smith" becomes ["", "SMITH"]
+		private _split = {
+			private _words = (toUpper _this) splitString " .";
+			private _last = _words param [((count _words) - 1) max 0, ""];
+			[if (count _words > 1) then {(_words select 0) select [0, 1]} else {""}, _last]
+		};
+		(_name call _split) params ["_initial", "_last"];
+		// Without an initial the last name is enough, unless the website has two people with it
+		_index = _roster findIf {
+			((getText (_x >> "name")) call _split) params ["_entryInitial", "_entryLast"];
+			getText (_x >> "uid") isEqualTo ""
+			&& {_entryLast isNotEqualTo "" && {_entryLast isEqualTo _last}}
+			&& {_entryInitial isEqualTo _initial || {
+				(_entryInitial isEqualTo "" || {_initial isEqualTo ""}) && {getNumber (_x >> "shared") == 0}
+			}}
+		};
 	};
 	if (_index >= 0) then {_entry = _roster select _index};
 };

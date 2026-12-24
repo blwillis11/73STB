@@ -53,28 +53,39 @@ def award_classes():
     return {name.lower(): cls for cls, name in re.findall(r'class (\w+) \{\s*displayName = "([^"]+)"', text)}
 
 
-def last_name(name):
-    words = name.replace('"', "").split()
-    return words[-1].upper() if words else ""
+def split_name(name):
+    """Initial and last name, the same way fn_dressUpdate.sqf splits them: "B. Smith" -> ("B", "SMITH")"""
+    words = [w for w in re.split(r"[ .]+", name.replace('"', "").upper()) if w]
+    if not words:
+        return "", ""
+    return (words[0][0] if len(words) > 1 else ""), words[-1]
 
 
 def build(members, classes):
     """The file's text, and warnings for staff."""
     warnings = []
-    by_name = {}
+    by_name, by_last = {}, {}
     for member in members:
-        by_name.setdefault(last_name(member["name"]), []).append(member)
+        initial, last = split_name(member["name"])
+        by_name.setdefault((last, initial), []).append(member)
+        by_last.setdefault(last, []).append(member)
 
     entries = []
-    for name in sorted(by_name):
-        people = by_name[name]
+    for last, initial in sorted(by_name):
+        people = by_name[last, initial]
         held = [m for m in people if m["awards"]]
-        if not name or not held:
+        if not last or not held:
             continue
-        if len(people) > 1:
-            who = ", ".join(sorted(m["name"] for m in people))
-            warnings.append(f"Skipped {who}: same last name. Add them to roster.hpp by hand, with their Steam64 ID.")
+        # Someone else has this last name too: the game then needs the initial as well
+        shared = len(by_last[last]) > 1
+        if len(people) > 1 or (shared and not initial):
+            who = ", ".join(sorted(m["name"] for m in (people if len(people) > 1 else by_last[last])))
+            warnings.append(f"Skipped {', '.join(sorted(m['name'] for m in held))}: cannot tell {who} apart. "
+                            "Add them to roster.hpp by hand, with their Steam64 ID.")
             continue
+        name = f"{initial}. {last}" if initial else last
+        if shared:
+            warnings.append(f"{held[0]['name']} shares a last name, their TCP name needs the initial: {name}")
         names = {a["name"] for a in held[0]["awards"]}
         for missing in sorted(n for n in names if n.lower() not in classes):
             warnings.append(f"{held[0]['name']}: \"{missing}\" is not in awards.hpp, its ribbon will not show.")
@@ -82,7 +93,8 @@ def build(members, classes):
         awards = [cls for award, cls in classes.items() if award in worn]
         if awards:
             listed = ", ".join(f'"{a}"' for a in awards)
-            entries.append(f'class Web_{len(entries) + 1} {{\n    name = "{name}";\n    awards[] = {{{listed}}};\n}};\n')
+            flag = "    shared = 1;\n" if shared else ""
+            entries.append(f'class Web_{len(entries) + 1} {{\n    name = "{name}";\n{flag}    awards[] = {{{listed}}};\n}};\n')
 
     head = "// Made by tools/update_dress_roster.py from the website. Do not edit, the next run replaces it.\n"
     return head + "".join(entries), len(entries), warnings
