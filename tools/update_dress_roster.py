@@ -1,0 +1,118 @@
+"""Fill the dress uniform's award list from the 73rd's website.
+
+Run it from the mod folder before building:  python tools/update_dress_roster.py
+
+It reads the public roster (no sign-in) with the address and public key in the website's config.js and writes
+addons/dress/roster_website.hpp. Entries made by hand in addons/dress/roster.hpp are never touched and come first.
+"""
+import argparse
+import json
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+MOD = Path(__file__).resolve().parent.parent
+DRESS = MOD / "addons" / "dress"
+PAGE = 500
+
+
+def website_settings(path):
+    text = path.read_text(encoding="utf-8")
+    url = re.search(r'SUPABASE_URL:\s*"([^"]+)"', text)
+    key = re.search(r'SUPABASE_ANON_KEY:\s*"([^"]+)"', text)
+    if not url or not key:
+        sys.exit(f"No website address and public key in {path}")
+    return url.group(1).rstrip("/"), key.group(1)
+
+
+def fetch_members(url, key):
+    """Everyone still in the unit, with their awards."""
+    members = []
+    while True:
+        query = urllib.parse.urlencode({
+            "select": "id,name,status,awards(name)",
+            "status": "not.in.(Discharged,Retired)",
+            "order": "id",
+            "limit": PAGE,
+            "offset": len(members),
+        })
+        request = urllib.request.Request(f"{url}/rest/v1/members?{query}", headers={"apikey": key})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            page = json.load(response)
+        members += page
+        if len(page) < PAGE:
+            return members
+
+
+def award_classes():
+    """Award name on the website -> class name in awards.hpp, highest first."""
+    text = (DRESS / "awards.hpp").read_text(encoding="utf-8")
+    return {name.lower(): cls for cls, name in re.findall(r'class (\w+) \{\s*displayName = "([^"]+)"', text)}
+
+
+def last_name(name):
+    words = name.replace('"', "").split()
+    return words[-1].upper() if words else ""
+
+
+def build(members, classes):
+    """The file's text, and warnings for staff."""
+    warnings = []
+    by_name = {}
+    for member in members:
+        by_name.setdefault(last_name(member["name"]), []).append(member)
+
+    entries = []
+    for name in sorted(by_name):
+        people = by_name[name]
+        held = [m for m in people if m["awards"]]
+        if not name or not held:
+            continue
+        if len(people) > 1:
+            who = ", ".join(sorted(m["name"] for m in people))
+            warnings.append(f"Skipped {who}: same last name. Add them to roster.hpp by hand, with their Steam64 ID.")
+            continue
+        names = {a["name"] for a in held[0]["awards"]}
+        for missing in sorted(n for n in names if n.lower() not in classes):
+            warnings.append(f"{held[0]['name']}: \"{missing}\" is not in awards.hpp, its ribbon will not show.")
+        worn = {n.lower() for n in names}
+        awards = [cls for award, cls in classes.items() if award in worn]
+        if awards:
+            listed = ", ".join(f'"{a}"' for a in awards)
+            entries.append(f'class Web_{len(entries) + 1} {{\n    name = "{name}";\n    awards[] = {{{listed}}};\n}};\n')
+
+    head = "// Made by tools/update_dress_roster.py from the website. Do not edit, the next run replaces it.\n"
+    return head + "".join(entries), len(entries), warnings
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--config", type=Path, help="the website's config.js")
+    args = parser.parse_args()
+
+    config = args.config
+    if not config:
+        # The website folder sits next to the folder the mod is in
+        config = next((p / "STB73Website" / "config.js" for p in MOD.parents if (p / "STB73Website" / "config.js").is_file()), None)
+        if not config:
+            sys.exit("Website folder not found. Give its settings file with --config path\\to\\STB73Website\\config.js")
+
+    try:
+        members = fetch_members(*website_settings(config))
+    except (OSError, ValueError) as error:
+        sys.exit(f"Could not read the website, the list is unchanged: {error}")
+    if not members:
+        sys.exit("The website returned no members, the list is unchanged.")
+
+    text, count, warnings = build(members, award_classes())
+    (DRESS / "roster_website.hpp").write_text(text, encoding="utf-8", newline="\n")
+    print(f"{count} people with ribbons written to addons/dress/roster_website.hpp")
+    for warning in warnings:
+        print("  !", warning)
+
+
+if __name__ == "__main__":
+    main()

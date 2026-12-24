@@ -1,4 +1,5 @@
-// Who wears which ribbons on the dress uniform. Staff keep this list, a change needs a mod update.
+// Who wears which ribbons on the dress uniform. A change needs a mod update.
+// The website's awards are in roster_website.hpp. Entries here are for exceptions and win over it.
 //
 // Copy the example, give the class any unique name and fill in:
 //   name     the name the player has in the TCP rank settings (upper or lower case does not matter)
@@ -16,4 +17,6 @@ class Roster {
         badge = 0;
     };
     */
+
+    #include "roster_website.hpp"
 };

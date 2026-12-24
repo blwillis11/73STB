@@ -62,7 +62,9 @@ if (_isPlayer) then {
 	private _roster = "true" configClasses (configFile >> "CfgSTB73Dress" >> "Roster");
 	private _index = _roster findIf {private _id = getText (_x >> "uid"); _id isNotEqualTo "" && {_id isEqualTo _uid}};
 	if (_index < 0 && {_name isNotEqualTo ""}) then {
-		_index = _roster findIf {getText (_x >> "uid") isEqualTo "" && {toUpper getText (_x >> "name") isEqualTo _name}};
+		// "B. SMITH" also finds the entry for "SMITH"
+		private _names = [_name, (_name splitString " ") param [((count (_name splitString " ")) - 1) max 0, ""]];
+		_index = _roster findIf {getText (_x >> "uid") isEqualTo "" && {toUpper getText (_x >> "name") in _names}};
 	};
 	if (_index >= 0) then {_entry = _roster select _index};
 };
