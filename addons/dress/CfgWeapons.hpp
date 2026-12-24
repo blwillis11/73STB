@@ -38,6 +38,21 @@ class CfgWeapons {
         };
     };
 
+    class STB73_dress_navy: STB73_dress_enlisted {
+        displayName = "[73] Dress Uniform (Navy)";
+        picture = "z\73STB\addons\dress\data\icon_dress_navy_ca.paa";
+        STB73_darkRank = 1;    // dark chevrons, white ones do not show on this jacket
+        class ItemInfo: ItemInfo {
+            uniformClass = "STB73_Dress_Navy";
+        };
+    };
+    class STB73_dress_navy_cord: STB73_dress_navy {
+        displayName = "[73] Dress Uniform (Navy, Cord)";
+        class ItemInfo: ItemInfo {
+            uniformClass = "STB73_Dress_Navy_cord";
+        };
+    };
+
     class STB73_dress_cap: ItemCore {
         author = AUTHOR;
         scope = 2;

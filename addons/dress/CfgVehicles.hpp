@@ -116,4 +116,112 @@ class CfgVehicles {
     class STB73_Dress_Officer_cord: STB73_Dress_Soldier_cord {
         uniformClass = "STB73_dress_officer_cord";
     };
+    // White Navy jacket. The cuff bands are part of the jacket and the same for everyone.
+    class STB73_Dress_Navy: STB73_Dress_Soldier {
+        displayName = "[73] Dress Uniform (Navy)";
+        model = "z\73STB\addons\dress\data\STB73_dress_navy.p3d";
+        uniformClass = "STB73_dress_navy";
+        hiddenSelections[] = {
+            "camo",
+            "cord",
+            "nameplate",
+            "nameplate_text",
+            "rank_sleeve",
+            "rank_shoulder",
+            "patch_left",
+            "patch_right",
+            "chest_badge",
+            "ribbon_01",
+            "ribbon_02",
+            "ribbon_03",
+            "ribbon_04",
+            "ribbon_05",
+            "ribbon_06",
+            "ribbon_07",
+            "ribbon_08",
+            "ribbon_09",
+            "ribbon_10",
+            "ribbon_11",
+            "ribbon_12",
+            "ribbon_13",
+            "ribbon_14",
+            "ribbon_15",
+            "ribbon_16",
+            "ribbon_17",
+            "ribbon_18",
+            "ribbon_19",
+            "ribbon_20",
+            "ribbon_21",
+            "collar_pin"
+        };
+        hiddenSelectionsTextures[] = {
+            "z\73STB\addons\dress\data\dress_navy_co.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "z\73STB\addons\dress\data\collar_pin_ca.paa"
+        };
+    };
+    class STB73_Dress_Navy_cord: STB73_Dress_Navy {
+        uniformClass = "STB73_dress_navy_cord";
+        hiddenSelectionsTextures[] = {
+            "z\73STB\addons\dress\data\dress_navy_co.paa",
+            "z\73STB\addons\dress\data\dress_navy_co.paa",
+            "",
+            "",
+            "",
+            "",
+            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "z\73STB\addons\dress\data\collar_pin_ca.paa"
+        };
+    };
 };

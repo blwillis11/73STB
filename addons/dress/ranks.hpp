@@ -46,3 +46,39 @@ class Ranks {
         E9 = "z\73STB\addons\dress\data\ranks\iscm_ca.paa";
     };
 };
+
+// The same chevrons in dark thread, for the white Navy jacket
+class RanksDark {
+    class UNSC_MC {
+        E2 = "z\73STB\addons\dress\data\ranks\pfc_dark_ca.paa";
+        E3 = "z\73STB\addons\dress\data\ranks\lcpl_dark_ca.paa";
+        E4 = "z\73STB\addons\dress\data\ranks\cpl_dark_ca.paa";
+        E5 = "z\73STB\addons\dress\data\ranks\sgt_dark_ca.paa";
+        E6 = "z\73STB\addons\dress\data\ranks\ssgt_dark_ca.paa";
+        E7 = "z\73STB\addons\dress\data\ranks\gysgt_dark_ca.paa";
+        E8 = "z\73STB\addons\dress\data\ranks\msgt_dark_ca.paa";
+        E81SGT = "z\73STB\addons\dress\data\ranks\1sgt_dark_ca.paa";
+        E9 = "z\73STB\addons\dress\data\ranks\mgysgt_dark_ca.paa";
+        E9SGTMAJ = "z\73STB\addons\dress\data\ranks\sgtmaj_dark_ca.paa";
+    };
+    class UNSC_NC {
+        E2 = "z\73STB\addons\dress\data\ranks\pfc_dark_ca.paa";
+        E3 = "z\73STB\addons\dress\data\ranks\lcpl_dark_ca.paa";
+        E4 = "z\73STB\addons\dress\data\ranks\hm3_dark_ca.paa";
+        E5 = "z\73STB\addons\dress\data\ranks\hm2_dark_ca.paa";
+        E6 = "z\73STB\addons\dress\data\ranks\hm1_dark_ca.paa";
+        E7 = "z\73STB\addons\dress\data\ranks\hmc_dark_ca.paa";
+        E8 = "z\73STB\addons\dress\data\ranks\hmcs_dark_ca.paa";
+        E9 = "z\73STB\addons\dress\data\ranks\hmcm_dark_ca.paa";
+    };
+    class UNSC_ONI {
+        E2 = "z\73STB\addons\dress\data\ranks\pfc_dark_ca.paa";
+        E3 = "z\73STB\addons\dress\data\ranks\lcpl_dark_ca.paa";
+        E4 = "z\73STB\addons\dress\data\ranks\is3_dark_ca.paa";
+        E5 = "z\73STB\addons\dress\data\ranks\is2_dark_ca.paa";
+        E6 = "z\73STB\addons\dress\data\ranks\is1_dark_ca.paa";
+        E7 = "z\73STB\addons\dress\data\ranks\isc_dark_ca.paa";
+        E8 = "z\73STB\addons\dress\data\ranks\iscs_dark_ca.paa";
+        E9 = "z\73STB\addons\dress\data\ranks\iscm_dark_ca.paa";
+    };
+};

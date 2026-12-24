@@ -55,10 +55,12 @@ if (_isPlayer) then {
 
 // --- The rank decides where it goes, not the uniform: officers on the shoulder straps, enlisted on the sleeves
 private _isOfficer = (_grade select [0, 1]) in ["O", "W"];
-private _dressRanks = configFile >> "CfgSTB73Dress" >> "Ranks";
+//     Chevrons are dark on the white Navy jacket. Its shoulder straps are dark, so officer pins stay as they are
+private _dark = !_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1};
+private _dressRanks = configFile >> "CfgSTB73Dress" >> (["Ranks", "RanksDark"] select _dark);
 private _rankTexture = getText (_dressRanks >> ([_affiliation, "Officer"] select _isOfficer) >> _grade);
 if (_rankTexture isEqualTo "") then {
-	_rankTexture = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "white");
+	_rankTexture = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> (["white", "black"] select _dark));
 };
 
 // --- Roster entry, a Steam ID wins over a name
@@ -99,12 +101,14 @@ _unit setVariable ["STB73_dressState", _state];
 
 private _textures = createHashMap;
 
+private _vehicleCfg = configFile >> "CfgVehicles" >> getText (_uniformCfg >> "ItemInfo" >> "uniformClass");
+
 // --- Name plate, the text shrinks after 10 letters like on the TCP decals
 private _plate = "";
 private _text = "";
 if (_name isNotEqualTo "") then {
 	private _size = (0.2 - ((count toArray _name) max 10 - 10) * 0.01) max 0.1;
-	_plate = "z\73STB\addons\dress\data\dress_uniform_co.paa";
+	_plate = getArray (_vehicleCfg >> "hiddenSelectionsTextures") select 0;
 	_text = format ["#(rgb,512,256,3)text(1,1,%1,%2,""#44444400"",""#C9C9C5FC"",""%3"")", _font, _size, _name];
 };
 _textures set ["nameplate", _plate];
@@ -132,7 +136,7 @@ private _first = (7 - ceil (count _awards / 3)) * 3 + 1;
 private _badge = !isNumber (_entry >> "badge") || {getNumber (_entry >> "badge") > 0};
 _textures set ["chest_badge", ["", "z\73STB\addons\dress\data\chest_badge_ca.paa"] select _badge];
 
-private _selections = getArray (configFile >> "CfgVehicles" >> getText (_uniformCfg >> "ItemInfo" >> "uniformClass") >> "hiddenSelections");
+private _selections = getArray (_vehicleCfg >> "hiddenSelections");
 {
 	if (_x in _textures) then {
 		_unit setObjectTextureGlobal [_forEachIndex, _textures get _x];
