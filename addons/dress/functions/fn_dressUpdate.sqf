@@ -117,6 +117,13 @@ _textures set ["nameplate_text", _text];
 _textures set ["rank_sleeve", ""];
 _textures set ["rank_shoulder", ""];
 _textures set [["rank_sleeve", "rank_shoulder"] select _isOfficer, _rankTexture];
+// The Navy jacket shows every rank on the collar as well, white TCP art would not show up there
+private _collar = _rankTexture;
+if (_isOfficer) then {
+	_collar = getText (configFile >> "CfgSTB73Dress" >> "RanksCollar" >> _grade);
+	if (_collar isEqualTo "") then {_collar = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "black")};
+};
+_textures set ["rank_collar", _collar];
 
 // --- Ribbons, three in a row. The highest award is top left, the rest follow left to right, then down.
 //     The last row always sits right above the name plate

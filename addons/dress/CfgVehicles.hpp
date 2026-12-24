@@ -48,8 +48,8 @@ class CfgVehicles {
             "",
             "",
             "",
-            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
-            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\dress\data\patch_dark_ca.paa",
+            "z\73STB\addons\dress\data\patch_dark_ca.paa",
             "z\73STB\addons\dress\data\chest_badge_ca.paa",
             "",
             "",
@@ -84,8 +84,8 @@ class CfgVehicles {
             "",
             "",
             "",
-            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
-            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\dress\data\patch_dark_ca.paa",
+            "z\73STB\addons\dress\data\patch_dark_ca.paa",
             "z\73STB\addons\dress\data\chest_badge_ca.paa",
             "",
             "",
@@ -152,7 +152,7 @@ class CfgVehicles {
             "ribbon_19",
             "ribbon_20",
             "ribbon_21",
-            "collar_pin"
+            "rank_collar"
         };
         hiddenSelectionsTextures[] = {
             "z\73STB\addons\dress\data\dress_navy_co.paa",
@@ -161,8 +161,8 @@ class CfgVehicles {
             "",
             "",
             "",
-            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
-            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\chest_badge_ca.paa",
             "",
             "",
@@ -185,7 +185,7 @@ class CfgVehicles {
             "",
             "",
             "",
-            "z\73STB\addons\dress\data\collar_pin_ca.paa"
+            ""
         };
     };
     class STB73_Dress_Navy_cord: STB73_Dress_Navy {
@@ -197,8 +197,8 @@ class CfgVehicles {
             "",
             "",
             "",
-            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
-            "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\chest_badge_ca.paa",
             "",
             "",
@@ -221,7 +221,151 @@ class CfgVehicles {
             "",
             "",
             "",
-            "z\73STB\addons\dress\data\collar_pin_ca.paa"
+            ""
+        };
+    };
+    class STB73_Dress_Navy_white: STB73_Dress_Navy {
+        uniformClass = "STB73_dress_navy_white";
+        hiddenSelectionsTextures[] = {
+            "z\73STB\addons\dress\data\dress_navy_white_co.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        };
+    };
+    class STB73_Dress_Navy_white_cord: STB73_Dress_Navy {
+        uniformClass = "STB73_dress_navy_white_cord";
+        hiddenSelectionsTextures[] = {
+            "z\73STB\addons\dress\data\dress_navy_white_co.paa",
+            "z\73STB\addons\dress\data\dress_navy_white_co.paa",
+            "",
+            "",
+            "",
+            "",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        };
+    };
+    class STB73_Dress_Navy_blue: STB73_Dress_Navy {
+        uniformClass = "STB73_dress_navy_blue";
+        hiddenSelectionsTextures[] = {
+            "z\73STB\addons\dress\data\dress_navy_blue_co.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        };
+    };
+    class STB73_Dress_Navy_blue_cord: STB73_Dress_Navy {
+        uniformClass = "STB73_dress_navy_blue_cord";
+        hiddenSelectionsTextures[] = {
+            "z\73STB\addons\dress\data\dress_navy_blue_co.paa",
+            "z\73STB\addons\dress\data\dress_navy_blue_co.paa",
+            "",
+            "",
+            "",
+            "",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
         };
     };
 };
