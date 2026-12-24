@@ -16,9 +16,18 @@ uiNamespace setVariable ["STB73_RscDisplayAUGCounter", _display];
 
 		private _unit = call CBA_fnc_currentUnit;
 
-		// --- The display outlives the model, so only work while a rifle with the screen is carried
+		// --- All rifles in view share this one screen, and only your own rounds are known.
+		// --- Without such a rifle the screen on other players' rifles is switched off instead of showing old numbers
 		private _weapon = primaryWeapon _unit;
-		if ((_weapon find "STB73_arifle_AUGA7_TH") != 0) exitWith {};
+		if ((_weapon find "STB73_arifle_AUGA7_TH") != 0) exitWith {
+			if (_state isEqualTo [-1] || {isNull _unit}) exitWith {};
+			_args set [1, [-1]];
+			{(_display displayCtrl _x) ctrlShow false} forEach [1101, 1102, 1103];
+			displayUpdate _display;
+		};
+		if (_state isEqualTo [-1]) then {
+			{(_display displayCtrl _x) ctrlShow true} forEach [1101, 1102, 1103];
+		};
 
 		// --- Always the rifle's magazine, also while the launcher is selected
 		private _ammo = (_unit ammo _weapon) max 0 min 99;

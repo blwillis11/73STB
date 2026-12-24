@@ -262,15 +262,15 @@ class CfgWeapons
 
 
 	};
-	class STB73_optic_AUGA7_RDSV3_X2_P1: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p1.p3d"; };
-	class STB73_optic_AUGA7_RDSV3_X2_P2: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p2.p3d"; };
-	class STB73_optic_AUGA7_RDSV3_X2_P3: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p3.p3d"; };
-	class STB73_optic_AUGA7_RDSV3_X2_P4: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p4.p3d"; };
-	class STB73_optic_AUGA7_RDSV3_X2_P5: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p5.p3d"; };
-	class STB73_optic_AUGA7_RDSV3_X2_P6: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p6.p3d"; };
-	class STB73_optic_AUGA7_RDSV3_X2_P7: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p7.p3d"; };
-	class STB73_optic_AUGA7_RDSV3_X2_P8: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p8.p3d"; };
-	class STB73_optic_AUGA7_RDSV3_X2_P9: STB73_optic_AUGA7_RDSV3_X2_Side { model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p9.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P1: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p1.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P2: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p2.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P3: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p3.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P4: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p4.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P5: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p5.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P6: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p6.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P7: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p7.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P8: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p8.p3d"; };
+	class STB73_optic_AUGA7_RDSV3_X2_P9: STB73_optic_AUGA7_RDSV3_X2_Side { STB73_restItem = "STB73_optic_AUGA7_RDSV3_X2_Side"; model = "z\73STB\addons\weapons\data\acc\AUGA7Attachments\AugA7_rds_mag_p9.p3d"; };
 	class STB73_optic_AUGA7_EVOSB: ItemCore
 	{
 		author = AUTHOR;
