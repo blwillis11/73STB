@@ -8,6 +8,7 @@ class CfgPatches
 
 		name = QUOTE(SUBCOMPONENT3_NAME);
         units[] = {};
+        requiredVersion = REQUIRED_VERSION;
 		// Used for forcing load order
 		requiredAddons[] = {
             QUOTE(ADDON),

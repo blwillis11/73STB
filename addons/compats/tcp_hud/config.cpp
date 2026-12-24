@@ -8,10 +8,11 @@ class CfgPatches
 
 		name = QUOTE(SUBCOMPONENT_NAME);
         units[] = {};
+        requiredVersion = REQUIRED_VERSION;
 		// Used for forcing load order
 		requiredAddons[] = {
             QUOTE(ADDON),
-            "TCP_Data",
+            "TCP_UI",
             "cba_settings",
             "cba_keybinding",
             "ace_common",
@@ -24,4 +25,4 @@ class CfgPatches
 
 #include "CfgFunctions.hpp"
 #include "CfgEventHandlers.hpp"
-#include "RscTitles.hpp"
+#include "RscControls.hpp"

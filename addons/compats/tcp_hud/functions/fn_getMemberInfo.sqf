@@ -1,52 +1,39 @@
 /*
- * Reads everything the panel shows about one squad member.
+ * Reads everything the squad list shows about one squad member.
  *
- * Arguments: 0: Squad member <OBJECT>, 1: Viewing unit <OBJECT>
- * Return: [name, team colour, status text, status colour, distance text] <ARRAY>
+ * Arguments: 0: Squad member <OBJECT>, 1: Viewing unit <OBJECT>, 2: HUD text colour <ARRAY>
+ * Return: [name, team colour, icon, icon colour, detail text] <ARRAY>
  */
-params ["_member", "_viewer"];
-
-// Same colours, and the same fallback to MAIN, as ACE's own name tags
-private _team = [assignedTeam _member] param [0, "MAIN"];
-private _teamColor = switch (_team) do {
-    case "RED": {missionNamespace getVariable ["ace_nametags_nametagColorRed", [1, 0.67, 0.67, 1]]};
-    case "GREEN": {missionNamespace getVariable ["ace_nametags_nametagColorGreen", [0.67, 1, 0.67, 1]]};
-    case "BLUE": {missionNamespace getVariable ["ace_nametags_nametagColorBlue", [0.67, 0.67, 1, 1]]};
-    case "YELLOW": {missionNamespace getVariable ["ace_nametags_nametagColorYellow", [1, 1, 0.67, 1]]};
-    default {missionNamespace getVariable ["ace_nametags_nametagColorMain", [1, 1, 1, 1]]};
-};
+params ["_member", "_viewer", "_hudColor"];
 
 private _heartRate = round (_member getVariable ["ace_medical_heartRate", 80]);
-private _bpm = ["", format [" %1", _heartRate]] select STB73_tcpHud_showHeartRate;
 
-private _status = "";
-private _statusColor = [1, 1, 1, 1];
-switch (true) do {
-    case (!alive _member): {
-        _status = "KIA";
-        _statusColor = [0.6, 0.6, 0.6, 1];
-    };
-    case (_member getVariable ["ace_medical_inCardiacArrest", false]): {
-        _status = "ARREST";
-        _statusColor = [1, 0.15, 0.15, 1];
-    };
-    case (_member getVariable ["ACE_isUnconscious", false] || {lifeState _member == "INCAPACITATED"}): {
-        _status = "UNCON" + _bpm;
-        _statusColor = [1, 0.5, 0, 1];
-    };
-    default {
-        _status = ["OK", "HR" + _bpm] select STB73_tcpHud_showHeartRate;
-        if (STB73_tcpHud_showHeartRate && {_heartRate < 50 || _heartRate > 120}) then {
-            _statusColor = [1, 0.9, 0.2, 1];
-        };
-    };
-};
+// The HUD only knows that the heart has stopped, so the dead look the same as cardiac arrest
+private _noPulse = !alive _member || {_member getVariable ["ace_medical_inCardiacArrest", false]};
+if (_noPulse) then {_heartRate = 0};
+
+(switch (true) do {
+    case (_noPulse): {["arrest", [1, 0.15, 0.15, 1]]};
+    case (_member getVariable ["ACE_isUnconscious", false]
+        || {lifeState _member == "INCAPACITATED"}): {["unconscious", [1, 0.5, 0, 1]]};
+    case (_heartRate < 50 || _heartRate > 120): {["conscious", [1, 0.9, 0.2, 1]]};
+    default {["conscious", _hudColor]};
+}) params ["_status", "_iconColor"];
 
 private _distance = _viewer distance _member;
-private _distanceText = if (_distance < 1000) then {
-    format ["%1 m", round _distance]
+private _detail = if (_distance < 1000) then {
+    format ["%1m", round _distance]
 } else {
-    format ["%1 km", (_distance / 1000) toFixed 1]
+    format ["%1km", (_distance / 1000) toFixed 1]
+};
+if (STB73_tcpHud_showHeartRate) then {
+    _detail = format ["%1  %2", _heartRate, _detail];
 };
 
-[[_member] call ace_common_fnc_getName, _teamColor, _status, _statusColor, _distanceText]
+[
+    [_member] call ace_common_fnc_getName,
+    [_member] call STB73_tcpHud_fnc_getTeamColor,
+    format ["\z\73STB\addons\compats\tcp_hud\data\status_%1_ca.paa", _status],
+    _iconColor,
+    _detail
+]
