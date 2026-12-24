@@ -152,7 +152,8 @@ class CfgVehicles {
             "ribbon_19",
             "ribbon_20",
             "ribbon_21",
-            "rank_collar"
+            "rank_collar",
+            "cuff_stripes"
         };
         hiddenSelectionsTextures[] = {
             "z\73STB\addons\dress\data\dress_navy_co.paa",
@@ -164,6 +165,7 @@ class CfgVehicles {
             "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
             "",
             "",
             "",
@@ -221,6 +223,7 @@ class CfgVehicles {
             "",
             "",
             "",
+            "",
             ""
         };
     };
@@ -236,6 +239,7 @@ class CfgVehicles {
             "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
             "",
             "",
             "",
@@ -293,6 +297,7 @@ class CfgVehicles {
             "",
             "",
             "",
+            "",
             ""
         };
     };
@@ -329,6 +334,7 @@ class CfgVehicles {
             "",
             "",
             "",
+            "",
             ""
         };
     };
@@ -344,6 +350,7 @@ class CfgVehicles {
             "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
             "",
             "",
             "",

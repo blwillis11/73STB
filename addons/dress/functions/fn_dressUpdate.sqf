@@ -124,6 +124,8 @@ if (_isOfficer) then {
 	if (_collar isEqualTo "") then {_collar = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "black")};
 };
 _textures set ["rank_collar", _collar];
+// Sleeve stripes show the officer's rank, enlisted ranks have no entry and stay without
+_textures set ["cuff_stripes", getText (configFile >> "CfgSTB73Dress" >> "CuffStripes" >> _grade)];
 
 // --- Ribbons, three in a row. The highest award is top left, the rest follow left to right, then down.
 //     The last row always sits right above the name plate

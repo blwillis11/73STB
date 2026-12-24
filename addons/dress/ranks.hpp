@@ -96,3 +96,23 @@ class RanksCollar {
     O9 = "z\73STB\addons\dress\data\ranks\o9_collar_ca.paa";
     O10 = "z\73STB\addons\dress\data\ranks\o10_collar_ca.paa";
 };
+
+// Gold sleeve stripes on the Navy jacket, as in the US Navy uniform regulations (NAVPERS 15665, article 4101).
+// Only commissioned and warrant officers wear them
+class CuffStripes {
+    O1 = "z\73STB\addons\dress\data\ranks\o1_cuff_ca.paa";
+    O2 = "z\73STB\addons\dress\data\ranks\o2_cuff_ca.paa";
+    O3 = "z\73STB\addons\dress\data\ranks\o3_cuff_ca.paa";
+    O4 = "z\73STB\addons\dress\data\ranks\o4_cuff_ca.paa";
+    O5 = "z\73STB\addons\dress\data\ranks\o5_cuff_ca.paa";
+    O6 = "z\73STB\addons\dress\data\ranks\o6_cuff_ca.paa";
+    O7 = "z\73STB\addons\dress\data\ranks\o7_cuff_ca.paa";
+    O8 = "z\73STB\addons\dress\data\ranks\o8_cuff_ca.paa";
+    O9 = "z\73STB\addons\dress\data\ranks\o9_cuff_ca.paa";
+    O10 = "z\73STB\addons\dress\data\ranks\o10_cuff_ca.paa";
+    W1 = "z\73STB\addons\dress\data\ranks\w1_cuff_ca.paa";
+    W2 = "z\73STB\addons\dress\data\ranks\w2_cuff_ca.paa";
+    W3 = "z\73STB\addons\dress\data\ranks\w3_cuff_ca.paa";
+    W4 = "z\73STB\addons\dress\data\ranks\w4_cuff_ca.paa";
+    W5 = "z\73STB\addons\dress\data\ranks\w5_cuff_ca.paa";
+};
