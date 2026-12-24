@@ -36,7 +36,10 @@ class CfgVehicles {
             "ribbon_15",
             "ribbon_16",
             "ribbon_17",
-            "ribbon_18"
+            "ribbon_18",
+            "ribbon_19",
+            "ribbon_20",
+            "ribbon_21"
         };
         hiddenSelectionsTextures[] = {
             "z\73STB\addons\dress\data\dress_uniform_co.paa",
@@ -47,6 +50,9 @@ class CfgVehicles {
             "",
             "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
             "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
+            "",
             "",
             "",
             "",
@@ -80,6 +86,9 @@ class CfgVehicles {
             "",
             "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
             "z\73STB\addons\armor\data\insignia\73rd_stb_insignia_co.paa",
+            "z\73STB\addons\dress\data\chest_badge_ca.paa",
+            "",
+            "",
             "",
             "",
             "",

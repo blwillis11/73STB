@@ -94,28 +94,23 @@ _textures set ["rank_sleeve", ""];
 _textures set ["rank_shoulder", ""];
 _textures set [_rankSelection, _rankTexture];
 
-// --- Ribbons, three in a row. The rack fills from the bottom row up, the highest award is at the top
-for "_i" from 1 to 18 do {
+// --- Ribbons, three in a row. The highest award is top left, the rest follow left to right, then down.
+//     The last row always sits right above the name plate
+for "_i" from 1 to 21 do {
 	_textures set [format ["ribbon_%1%2", ["", "0"] select (_i < 10), _i], ""];
 };
 private _wanted = (getArray (_entry >> "awards")) apply {toLower _x};
 private _awards = ("true" configClasses (configFile >> "CfgSTB73Dress" >> "Awards")) select {toLower configName _x in _wanted};
-if (count _awards > 18) then {_awards resize 18};
-private _count = count _awards;
-private _rows = ceil (_count / 3);
-private _top = _count - 3 * (_rows - 1);	// ribbons in the top row
+if (count _awards > 21) then {_awards resize 21};
+private _first = (7 - ceil (count _awards / 3)) * 3 + 1;
 {
-	// a single ribbon on top sits in the middle
-	private _place = if (_forEachIndex < _top) then {
-		_forEachIndex + ([0, 1] select (_top == 1))
-	} else {
-		3 + _forEachIndex - _top
-	};
-	private _slot = (6 - _rows) * 3 + _place + 1;
+	private _slot = _first + _forEachIndex;
 	_textures set [format ["ribbon_%1%2", ["", "0"] select (_slot < 10), _slot], getText (_x >> "texture")];
 } forEach _awards;
 
-_textures set ["chest_badge", ["", "z\73STB\addons\dress\data\chest_badge_ca.paa"] select (getNumber (_entry >> "badge") > 0)];
+// --- ODST drop badge, everyone wears it unless the roster says 0
+private _badge = !isNumber (_entry >> "badge") || {getNumber (_entry >> "badge") > 0};
+_textures set ["chest_badge", ["", "z\73STB\addons\dress\data\chest_badge_ca.paa"] select _badge];
 
 private _selections = getArray (configFile >> "CfgVehicles" >> getText (_uniformCfg >> "ItemInfo" >> "uniformClass") >> "hiddenSelections");
 {
