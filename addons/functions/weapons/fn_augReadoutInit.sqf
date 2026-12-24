@@ -18,8 +18,9 @@ params ["_display"];
 
 		private _unit = call CBA_fnc_currentUnit;
 
-		// --- The display outlives the model, so only work while an AUG A7 sight is fitted
-		if ((((primaryWeaponItems _unit) param [2, ""]) find "STB73_optic_AUGA7") != 0) exitWith {
+		// --- The display outlives the model, so only work while an AUG A7 sight is fitted or a launcher with its own sight is selected
+		private _launcher = currentMuzzle _unit in ["M301", "SCQS"];
+		if (!_launcher && {(((primaryWeaponItems _unit) param [2, ""]) find "STB73_optic_AUGA7") != 0}) exitWith {
 			_args set [2, diag_tickTime + 0.5];
 		};
 
@@ -31,14 +32,16 @@ params ["_display"];
 		private _capacity = getNumber (configFile >> "CfgMagazines" >> currentMagazine _unit >> "count") max 1;
 		private _segments = ceil (14 * _ammo / _capacity) min 14;
 
-		private _from = eyePos _unit;
+		private _from = [eyePos _unit, AGLToASL positionCameraToWorld [0, 0, 0]] select _launcher;
 		private _vector = _unit weaponDirection _weapon;
 		private _bearing = (round ((_vector # 0) atan2 (_vector # 1)) + 360) mod 360;
 
 		// --- -1 when there is nothing within 999 m
 		private _range = -1;
 		if (_aiming) then {
-			private _hit = lineIntersectsSurfaces [_from, _from vectorAdd (_vector vectorMultiply 999), _unit, vehicle _unit, true, 1, "FIRE", "GEOM"];
+			// The launcher sight is tilted against the barrel by the selected range, so measure along the view instead
+			private _aim = [_vector, screenToWorldDirection [0.5, 0.5]] select _launcher;
+			private _hit = lineIntersectsSurfaces [_from, _from vectorAdd (_aim vectorMultiply 999), _unit, vehicle _unit, true, 1, "FIRE", "GEOM"];
 			if (_hit isNotEqualTo []) then {_range = round (_from vectorDistance (_hit # 0 # 0))};
 		};
 
