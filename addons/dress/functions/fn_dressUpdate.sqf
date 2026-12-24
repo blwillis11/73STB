@@ -13,8 +13,7 @@ params [["_unit", objNull, [objNull]]];
 if (isNull _unit || {!local _unit}) exitWith {};
 
 private _uniformCfg = configFile >> "CfgWeapons" >> uniform _unit;
-private _rankSelection = getText (_uniformCfg >> "STB73_rankSelection");
-if (_rankSelection isEqualTo "") exitWith {
+if (getNumber (_uniformCfg >> "STB73_isDress") != 1) exitWith {
 	// another uniform, forget the last state so putting the dress uniform back on fills it again
 	if (!isNil {_unit getVariable "STB73_dressState"}) then {_unit setVariable ["STB73_dressState", nil]};
 };
@@ -53,7 +52,14 @@ if (_isPlayer) then {
 		default {"None"};
 	};
 };
-private _rankTexture = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "white");
+
+// --- The rank decides where it goes, not the uniform: officers on the shoulder straps, enlisted on the sleeves
+private _isOfficer = (_grade select [0, 1]) in ["O", "W"];
+private _dressRanks = configFile >> "CfgSTB73Dress" >> "Ranks";
+private _rankTexture = getText (_dressRanks >> ([_affiliation, "Officer"] select _isOfficer) >> _grade);
+if (_rankTexture isEqualTo "") then {
+	_rankTexture = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "white");
+};
 
 // --- Roster entry, a Steam ID wins over a name
 private _entry = configNull;
@@ -87,7 +93,7 @@ if (_font isEqualTo "Default") then {_font = "IndustryBold"};
 
 // --- The loadout event also comes for every shot, only go on when something is different.
 //     The container is part of it because a respawn or a new uniform starts with empty textures
-private _state = [uniformContainer _unit, uniform _unit, _name, _font, _rankTexture, _entry];
+private _state = [uniformContainer _unit, uniform _unit, _name, _font, _isOfficer, _rankTexture, _entry];
 if (_state isEqualTo (_unit getVariable ["STB73_dressState", []])) exitWith {};
 _unit setVariable ["STB73_dressState", _state];
 
@@ -104,10 +110,9 @@ if (_name isNotEqualTo "") then {
 _textures set ["nameplate", _plate];
 _textures set ["nameplate_text", _text];
 
-// --- Enlisted ranks go on the sleeves, officer ranks on the shoulder straps
 _textures set ["rank_sleeve", ""];
 _textures set ["rank_shoulder", ""];
-_textures set [_rankSelection, _rankTexture];
+_textures set [["rank_sleeve", "rank_shoulder"] select _isOfficer, _rankTexture];
 
 // --- Ribbons, three in a row. The highest award is top left, the rest follow left to right, then down.
 //     The last row always sits right above the name plate
