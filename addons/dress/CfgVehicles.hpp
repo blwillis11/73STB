@@ -123,7 +123,6 @@ class CfgVehicles {
         uniformClass = "STB73_dress_navy";
         hiddenSelections[] = {
             "camo",
-            "cord",
             "nameplate",
             "nameplate_text",
             "rank_sleeve",
@@ -156,44 +155,6 @@ class CfgVehicles {
             "cuff_stripes"
         };
         hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_navy_co.paa",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\chest_badge_ca.paa",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-        };
-    };
-    class STB73_Dress_Navy_cord: STB73_Dress_Navy {
-        uniformClass = "STB73_dress_navy_cord";
-        hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_navy_co.paa",
             "z\73STB\addons\dress\data\dress_navy_co.paa",
             "",
             "",
@@ -235,44 +196,6 @@ class CfgVehicles {
             "",
             "",
             "",
-            "",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\chest_badge_ca.paa",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-        };
-    };
-    class STB73_Dress_Navy_white_cord: STB73_Dress_Navy {
-        uniformClass = "STB73_dress_navy_white_cord";
-        hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_navy_white_co.paa",
-            "z\73STB\addons\dress\data\dress_navy_white_co.paa",
-            "",
-            "",
-            "",
-            "",
             "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\patch_light_ca.paa",
             "z\73STB\addons\dress\data\chest_badge_ca.paa",
@@ -304,44 +227,6 @@ class CfgVehicles {
     class STB73_Dress_Navy_blue: STB73_Dress_Navy {
         uniformClass = "STB73_dress_navy_blue";
         hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_navy_blue_co.paa",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\chest_badge_ca.paa",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-        };
-    };
-    class STB73_Dress_Navy_blue_cord: STB73_Dress_Navy {
-        uniformClass = "STB73_dress_navy_blue_cord";
-        hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_navy_blue_co.paa",
             "z\73STB\addons\dress\data\dress_navy_blue_co.paa",
             "",
             "",

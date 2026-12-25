@@ -10,11 +10,8 @@ class CfgPatches {
             "STB73_dress_officer",
             "STB73_dress_officer_cord",
             "STB73_dress_navy",
-            "STB73_dress_navy_cord",
             "STB73_dress_navy_white",
-            "STB73_dress_navy_white_cord",
             "STB73_dress_navy_blue",
-            "STB73_dress_navy_blue_cord",
             "STB73_dress_cap"
         };
         requiredVersion = REQUIRED_VERSION;

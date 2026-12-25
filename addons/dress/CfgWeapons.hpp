@@ -46,12 +46,6 @@ class CfgWeapons {
             uniformClass = "STB73_Dress_Navy";
         };
     };
-    class STB73_dress_navy_cord: STB73_dress_navy {
-        displayName = "[73] Dress Uniform (Navy, Cord)";
-        class ItemInfo: ItemInfo {
-            uniformClass = "STB73_Dress_Navy_cord";
-        };
-    };
     class STB73_dress_navy_white: STB73_dress_navy {
         displayName = "[73] Dress Uniform (Navy, White Trousers)";
         picture = "z\73STB\addons\dress\data\icon_dress_navy_white_ca.paa";
@@ -59,25 +53,11 @@ class CfgWeapons {
             uniformClass = "STB73_Dress_Navy_white";
         };
     };
-    class STB73_dress_navy_white_cord: STB73_dress_navy {
-        displayName = "[73] Dress Uniform (Navy, White Trousers, Cord)";
-        picture = "z\73STB\addons\dress\data\icon_dress_navy_white_ca.paa";
-        class ItemInfo: ItemInfo {
-            uniformClass = "STB73_Dress_Navy_white_cord";
-        };
-    };
     class STB73_dress_navy_blue: STB73_dress_navy {
         displayName = "[73] Dress Uniform (Navy, Blue Trousers)";
         picture = "z\73STB\addons\dress\data\icon_dress_navy_blue_ca.paa";
         class ItemInfo: ItemInfo {
             uniformClass = "STB73_Dress_Navy_blue";
-        };
-    };
-    class STB73_dress_navy_blue_cord: STB73_dress_navy {
-        displayName = "[73] Dress Uniform (Navy, Blue Trousers, Cord)";
-        picture = "z\73STB\addons\dress\data\icon_dress_navy_blue_ca.paa";
-        class ItemInfo: ItemInfo {
-            uniformClass = "STB73_Dress_Navy_blue_cord";
         };
     };
 
