@@ -95,7 +95,7 @@ if (_font isEqualTo "Default") then {_font = "IndustryBold"};
 
 // --- The loadout event also comes for every shot, only go on when something is different.
 //     The container is part of it because a respawn or a new uniform starts with empty textures
-private _state = [uniformContainer _unit, uniform _unit, _name, _font, _isOfficer, _rankTexture, _entry];
+private _state = [uniformContainer _unit, uniform _unit, _name, _font, _isOfficer, _rankTexture, _affiliation, _entry];
 if (_state isEqualTo (_unit getVariable ["STB73_dressState", []])) exitWith {};
 _unit setVariable ["STB73_dressState", _state];
 
@@ -142,9 +142,26 @@ private _first = (7 - ceil (count _awards / 3)) * 3 + 1;
 	_textures set [format ["ribbon_%1%2", ["", "0"] select (_slot < 10), _slot], getText (_x >> "texture")];
 } forEach _awards;
 
-// --- ODST drop badge, everyone wears it unless the roster says 0
-private _badge = !isNumber (_entry >> "badge") || {getNumber (_entry >> "badge") > 0};
-_textures set ["chest_badge", ["", "z\73STB\addons\dress\data\chest_badge_ca.paa"] select _badge];
+// --- Silver chest pin of the wearer's branch, everyone wears it unless the roster says 0
+private _pin = "";
+if (!isNumber (_entry >> "badge") || {getNumber (_entry >> "badge") > 0}) then {
+	private _pins = configFile >> "CfgSTB73Dress" >> "BranchPins";
+	_pin = getText (_pins >> _affiliation);
+	if (_pin isEqualTo "") then {
+		// Branches that are not listed are found by the name TCP shows for them
+		private _branch = toLower getText (_ranksCfg >> _affiliation >> "displayName");
+		private _key = switch (true) do {
+			case ("intel" in _branch): {"UNSC_ONI"};
+			case ("marine" in _branch): {"UNSC_MC"};
+			case ("navy" in _branch): {"UNSC_NC"};
+			case ("army" in _branch): {"Army"};
+			case ("air force" in _branch): {"AirForce"};
+			default {"Default"};
+		};
+		_pin = getText (_pins >> _key);
+	};
+};
+_textures set ["chest_badge", _pin];
 
 private _selections = getArray (_vehicleCfg >> "hiddenSelections");
 {

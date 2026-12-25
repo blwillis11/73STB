@@ -48,5 +48,6 @@ class CfgFunctions {
 class CfgSTB73Dress {
     #include "awards.hpp"
     #include "ranks.hpp"
+    #include "pins.hpp"
     #include "roster.hpp"
 };
