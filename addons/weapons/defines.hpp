@@ -19,11 +19,11 @@ class asdg_MuzzleSlot_5: asdg_MuzzleSlot
 {
 	class compatibleItems; // Allows inheritance to add weapon-specific attachments
 };
-class asdg_MuzzleSlot_65: asdg_MuzzleSlot
+class asdg_MuzzleSlot_762: asdg_MuzzleSlot
 {
 	class compatibleItems; // Allows inheritance to add weapon-specific attachments
 };
-class asdg_MuzzleSlot_762: asdg_MuzzleSlot
+class asdg_MuzzleSlot_65: asdg_MuzzleSlot_762 // as in CBA, 6.5 mm also takes 7.62 suppressors
 {
 	class compatibleItems; // Allows inheritance to add weapon-specific attachments
 };

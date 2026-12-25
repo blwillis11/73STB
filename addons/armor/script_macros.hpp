@@ -201,7 +201,7 @@ class HitpointsProtectionInfo {  \
 #define STB73_TEXPATH(PIECE,FILE) P(data\##PIECE\##FILE)
 
 
-#define VEST_ITEM_M43A_INFO                                        \
+#define VEST_ITEM_M43A_INFO(CAMO,PLATOON)                                        \
   class ItemInfo: ItemInfo {                                          \
     vestType="Rebreather";                                            \
     mass=VEST_MASS;                                                   \
@@ -209,19 +209,19 @@ class HitpointsProtectionInfo {  \
     uniformModel="\TCP\Characters\BLUFOR\UNSC\Army\Vests\M43A\M43A_BaseSec_3.p3d"; \
     hiddenSelectionsTextures[]=\
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
       Q(STB73_TEXPATH(vest,vest_Shoulders_BaseSec_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43_DecalSheet_CA.paa))\
     };\
   };
 
 #define UNIFORM_XtdGI(CAMO,SHIRT) 						               \
     class TCP_U_B_CBUU_##SHIRT##_Base;                           \
   
-#define NEW_VEST_M43D_NONE(CAMO,PLATOON,DECAL) \
-  class STB73_M43D_Light_##CAMO##_##PLATOON## : STB73_M43D_Light_Base { \
+#define NEW_VEST_M43D_NONE(CAMO,PLATOON,DECAL,ROLE,SHOULDERDIR,DECALDIR,NAME) \
+  class STB73_M43D_Light_##CAMO##_##NAME## : STB73_M43D_Light_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
@@ -231,12 +231,13 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(None); \
@@ -247,8 +248,8 @@ class HitpointsProtectionInfo {  \
     }; \
   };
 
-#define NEW_VEST_M43D_LIGHT(CAMO,PLATOON,DECAL) \
-  class STB73_M43D_Light_4_##CAMO##_##PLATOON## : STB73_M43D_Light_4_Base { \
+#define NEW_VEST_M43D_LIGHT(CAMO,PLATOON,DECAL,ROLE,SHOULDERDIR,DECALDIR,NAME) \
+  class STB73_M43D_Light_4_##CAMO##_##NAME## : STB73_M43D_Light_4_Base { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -258,18 +259,19 @@ class HitpointsProtectionInfo {  \
     }; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_##CAMO##_##NAME##); \
 		}; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -279,12 +281,12 @@ class HitpointsProtectionInfo {  \
       Arms=Q(Gauntlets);\
     }; \
   }; \
-  class STB73_M43D_Light_4_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_Light_4_Base_TACPAD { \
+  class STB73_M43D_Light_4_##CAMO##_##NAME##_TACPAD : STB73_M43D_Light_4_Base_TACPAD { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -292,19 +294,19 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Light_4_##CAMO##_##PLATOON##_UGPS : STB73_M43D_Light_4_Base_UGPS { \
+  class STB73_M43D_Light_4_##CAMO##_##NAME##_UGPS : STB73_M43D_Light_4_Base_UGPS { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -312,20 +314,20 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Light_4_1_##CAMO##_##PLATOON## : STB73_M43D_Light_4_1_Base { \
+  class STB73_M43D_Light_4_1_##CAMO##_##NAME## : STB73_M43D_Light_4_1_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -333,14 +335,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -350,12 +353,12 @@ class HitpointsProtectionInfo {  \
       Arms=Q(Gauntlets);\
     }; \
   }; \
-  class STB73_M43D_Light_4_1_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_Light_4_1_Base_TACPAD { \
+  class STB73_M43D_Light_4_1_##CAMO##_##NAME##_TACPAD : STB73_M43D_Light_4_1_Base_TACPAD { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -363,20 +366,20 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Light_4_1_##CAMO##_##PLATOON##_UGPS : STB73_M43D_Light_4_1_Base_UGPS { \
+  class STB73_M43D_Light_4_1_##CAMO##_##NAME##_UGPS : STB73_M43D_Light_4_1_Base_UGPS { \
     scope=1; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -384,20 +387,20 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Light_4_2_##CAMO##_##PLATOON## : STB73_M43D_Light_4_2_Base { \
+  class STB73_M43D_Light_4_2_##CAMO##_##NAME## : STB73_M43D_Light_4_2_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -405,6 +408,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -415,19 +419,19 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Light_4_2_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_Light_4_2_Base_TACPAD { \
+  class STB73_M43D_Light_4_2_##CAMO##_##NAME##_TACPAD : STB73_M43D_Light_4_2_Base_TACPAD { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -435,6 +439,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Variant=Q(Light);\
@@ -442,19 +447,19 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Light_4_2_##CAMO##_##PLATOON##_UGPS : STB73_M43D_Light_4_2_Base_UGPS { \
+  class STB73_M43D_Light_4_2_##CAMO##_##NAME##_UGPS : STB73_M43D_Light_4_2_Base_UGPS { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Light_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -485,7 +490,7 @@ class HitpointsProtectionInfo {  \
       }; \
     }; \
   };\
-  class STB73_M43D_Light_3_##CAMO##_##PLATOON## : STB73_M43D_Light_3_Base { \
+  class STB73_M43D_Light_3_##CAMO##_##NAME## : STB73_M43D_Light_3_Base { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -505,14 +510,15 @@ class HitpointsProtectionInfo {  \
 		}; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -522,7 +528,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_Light_3_1_##CAMO##_##PLATOON## : STB73_M43D_Light_3_1_Base { \
+  class STB73_M43D_Light_3_1_##CAMO##_##NAME## : STB73_M43D_Light_3_1_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
@@ -532,6 +538,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -542,14 +549,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Light_3_2_##CAMO##_##PLATOON## : STB73_M43D_Light_3_2_Base { \
+  class STB73_M43D_Light_3_2_##CAMO##_##NAME## : STB73_M43D_Light_3_2_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
@@ -559,6 +566,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -569,20 +577,20 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Light_2_##CAMO##_##PLATOON## : STB73_M43D_Light_2_Base { \
+  class STB73_M43D_Light_2_##CAMO##_##NAME## : STB73_M43D_Light_2_Base { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -590,6 +598,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -600,14 +609,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Light_2_1_##CAMO##_##PLATOON## : STB73_M43D_Light_2_1_Base { \
+  class STB73_M43D_Light_2_1_##CAMO##_##NAME## : STB73_M43D_Light_2_1_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
@@ -617,6 +626,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -627,14 +637,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Light_2_2_##CAMO##_##PLATOON## : STB73_M43D_Light_2_2_Base { \
+  class STB73_M43D_Light_2_2_##CAMO##_##NAME## : STB73_M43D_Light_2_2_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
@@ -644,6 +654,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -654,20 +665,20 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Light_1_##CAMO##_##PLATOON## : STB73_M43D_Light_1_Base { \
+  class STB73_M43D_Light_1_##CAMO##_##NAME## : STB73_M43D_Light_1_Base { \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Light_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Light_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -675,13 +686,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -691,7 +703,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_Light_1_1_##CAMO##_##PLATOON## : STB73_M43D_Light_1_1_Base { \
+  class STB73_M43D_Light_1_1_##CAMO##_##NAME## : STB73_M43D_Light_1_1_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
@@ -701,6 +713,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -711,13 +724,13 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Light_1_2_##CAMO##_##PLATOON## : STB73_M43D_Light_1_2_Base { \
+  class STB73_M43D_Light_1_2_##CAMO##_##NAME## : STB73_M43D_Light_1_2_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Light] [##PLATOON##] [##CAMO##]); \
@@ -727,6 +740,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -737,21 +751,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };
 
-#define NEW_VEST_M43D_PADS(CAMO,PLATOON,DECAL) \
-  class STB73_M43D_Pads_4_##CAMO##_##PLATOON## : STB73_M43D_Pads_4_Base { \
+#define NEW_VEST_M43D_PADS(CAMO,PLATOON,DECAL,ROLE,SHOULDERDIR,DECALDIR,NAME) \
+  class STB73_M43D_Pads_4_##CAMO##_##NAME## : STB73_M43D_Pads_4_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Pads_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Pads_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -759,14 +773,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -776,45 +791,45 @@ class HitpointsProtectionInfo {  \
       Arms=Q(Gauntlets);\
     }; \
   }; \
-  class STB73_M43D_Pads_4_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_Pads_4_Base_TACPAD { \
+  class STB73_M43D_Pads_4_##CAMO##_##NAME##_TACPAD : STB73_M43D_Pads_4_Base_TACPAD { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_##CAMO##_##NAME##);\
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
         decalColor=Q(##DECAL##); \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Pads_4_##CAMO##_##PLATOON##_UGPS : STB73_M43D_Pads_4_Base_UGPS { \
+  class STB73_M43D_Pads_4_##CAMO##_##NAME##_UGPS : STB73_M43D_Pads_4_Base_UGPS { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_##CAMO##_##NAME##);\
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
         decalColor=Q(##DECAL##); \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_4_1_##CAMO##_##PLATOON## : STB73_M43D_Pads_4_1_Base { \
+  class STB73_M43D_Pads_4_1_##CAMO##_##NAME## : STB73_M43D_Pads_4_1_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Pads_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Pads_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -822,6 +837,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -832,19 +848,19 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_4_1_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_Pads_4_1_Base_TACPAD { \
+  class STB73_M43D_Pads_4_1_##CAMO##_##NAME##_TACPAD : STB73_M43D_Pads_4_1_Base_TACPAD { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Pads_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Pads_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -852,19 +868,19 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Pads_4_1_##CAMO##_##PLATOON##_UGPS : STB73_M43D_Pads_4_1_Base_UGPS { \
+  class STB73_M43D_Pads_4_1_##CAMO##_##NAME##_UGPS : STB73_M43D_Pads_4_1_Base_UGPS { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Pads_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Pads_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -872,20 +888,20 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Pads_4_2_##CAMO##_##PLATOON## : STB73_M43D_Pads_4_2_Base { \
+  class STB73_M43D_Pads_4_2_##CAMO##_##NAME## : STB73_M43D_Pads_4_2_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Pads_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Pads_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -893,6 +909,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -903,19 +920,19 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_4_2_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_Pads_4_2_Base_TACPAD { \
+  class STB73_M43D_Pads_4_2_##CAMO##_##NAME##_TACPAD : STB73_M43D_Pads_4_2_Base_TACPAD { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Pads_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Pads_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -923,6 +940,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Variant=Q(Pads);\
@@ -930,19 +948,19 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Pads_4_2_##CAMO##_##PLATOON##_UGPS : STB73_M43D_Pads_4_2_Base_UGPS { \
+  class STB73_M43D_Pads_4_2_##CAMO##_##NAME##_UGPS : STB73_M43D_Pads_4_2_Base_UGPS { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_Pads_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_Pads_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_Pads_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -950,14 +968,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_Pads_3_##CAMO##_##PLATOON## : STB73_M43D_Pads_3_Base { \
+  class STB73_M43D_Pads_3_##CAMO##_##NAME## : STB73_M43D_Pads_3_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -967,14 +985,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -984,7 +1003,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_Pads_3_1_##CAMO##_##PLATOON## : STB73_M43D_Pads_3_1_Base { \
+  class STB73_M43D_Pads_3_1_##CAMO##_##NAME## : STB73_M43D_Pads_3_1_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -994,6 +1013,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1004,14 +1024,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_3_2_##CAMO##_##PLATOON## : STB73_M43D_Pads_3_2_Base { \
+  class STB73_M43D_Pads_3_2_##CAMO##_##NAME## : STB73_M43D_Pads_3_2_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1021,6 +1041,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1031,14 +1052,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_2_##CAMO##_##PLATOON## : STB73_M43D_Pads_2_Base { \
+  class STB73_M43D_Pads_2_##CAMO##_##NAME## : STB73_M43D_Pads_2_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1048,6 +1069,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1058,14 +1080,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_2_1_##CAMO##_##PLATOON## : STB73_M43D_Pads_2_1_Base { \
+  class STB73_M43D_Pads_2_1_##CAMO##_##NAME## : STB73_M43D_Pads_2_1_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1075,6 +1097,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1085,14 +1108,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_2_2_##CAMO##_##PLATOON## : STB73_M43D_Pads_2_2_Base { \
+  class STB73_M43D_Pads_2_2_##CAMO##_##NAME## : STB73_M43D_Pads_2_2_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1102,6 +1125,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1112,14 +1136,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_1_##CAMO##_##PLATOON## : STB73_M43D_Pads_1_Base { \
+  class STB73_M43D_Pads_1_##CAMO##_##NAME## : STB73_M43D_Pads_1_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1129,13 +1153,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1145,7 +1170,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_Pads_1_1_##CAMO##_##PLATOON## : STB73_M43D_Pads_1_1_Base { \
+  class STB73_M43D_Pads_1_1_##CAMO##_##NAME## : STB73_M43D_Pads_1_1_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1155,6 +1180,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1165,13 +1191,13 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_Pads_1_2_##CAMO##_##PLATOON## : STB73_M43D_Pads_1_2_Base { \
+  class STB73_M43D_Pads_1_2_##CAMO##_##NAME## : STB73_M43D_Pads_1_2_Base { \
     displayName = Q([73] M43/D [Pads] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1181,6 +1207,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1191,21 +1218,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };
 
-#define NEW_VEST_M43D_ODST(CAMO,PLATOON,DECAL) \
-  class STB73_M43D_ODST_4_##CAMO##_##PLATOON## : STB73_M43D_ODST_4_Base { \
+#define NEW_VEST_M43D_ODST(CAMO,PLATOON,DECAL,ROLE,SHOULDERDIR,DECALDIR,NAME) \
+  class STB73_M43D_ODST_4_##CAMO##_##NAME## : STB73_M43D_ODST_4_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_ODST_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_ODST_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1213,15 +1240,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1231,47 +1259,47 @@ class HitpointsProtectionInfo {  \
       Arms=Q(Gauntlets);\
     }; \
   }; \
-  class STB73_M43D_ODST_4_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_ODST_4_Base_TACPAD { \
+  class STB73_M43D_ODST_4_##CAMO##_##NAME##_TACPAD : STB73_M43D_ODST_4_Base_TACPAD { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_##CAMO##_##NAME##);\
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
         decalColor=Q(##DECAL##); \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_ODST_4_##CAMO##_##PLATOON##_UGPS : STB73_M43D_ODST_4_Base_UGPS { \
+  class STB73_M43D_ODST_4_##CAMO##_##NAME##_UGPS : STB73_M43D_ODST_4_Base_UGPS { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_##CAMO##_##NAME##);\
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
         decalColor=Q(##DECAL##); \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_4_1_##CAMO##_##PLATOON## : STB73_M43D_ODST_4_1_Base { \
+  class STB73_M43D_ODST_4_1_##CAMO##_##NAME## : STB73_M43D_ODST_4_1_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_ODST_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_ODST_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1279,6 +1307,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1289,41 +1318,41 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_4_1_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_ODST_4_1_Base_TACPAD { \
+  class STB73_M43D_ODST_4_1_##CAMO##_##NAME##_TACPAD : STB73_M43D_ODST_4_1_Base_TACPAD { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_1_##CAMO##_##NAME##);\
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
         decalColor=Q(##DECAL##); \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_ODST_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_ODST_4_1_##CAMO##_##NAME##); \
 		}; \
   }; \
-  class STB73_M43D_ODST_4_1_##CAMO##_##PLATOON##_UGPS : STB73_M43D_ODST_4_1_Base_UGPS { \
+  class STB73_M43D_ODST_4_1_##CAMO##_##NAME##_UGPS : STB73_M43D_ODST_4_1_Base_UGPS { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_ODST_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_ODST_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1331,21 +1360,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_ODST_4_2_##CAMO##_##PLATOON## : STB73_M43D_ODST_4_2_Base { \
+  class STB73_M43D_ODST_4_2_##CAMO##_##NAME## : STB73_M43D_ODST_4_2_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_ODST_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_ODST_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1353,6 +1382,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1363,20 +1393,20 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_4_2_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_ODST_4_2_Base_TACPAD { \
+  class STB73_M43D_ODST_4_2_##CAMO##_##NAME##_TACPAD : STB73_M43D_ODST_4_2_Base_TACPAD { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_ODST_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_ODST_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1384,6 +1414,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Variant=Q(ODST);\
@@ -1391,32 +1422,32 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_ODST_4_2_##CAMO##_##PLATOON##_UGPS : STB73_M43D_ODST_4_2_Base_UGPS { \
+  class STB73_M43D_ODST_4_2_##CAMO##_##NAME##_UGPS : STB73_M43D_ODST_4_2_Base_UGPS { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_ODST_4_2_##CAMO##_##NAME##);\
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
         decalColor=Q(##DECAL##); \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_ODST_3_##CAMO##_##PLATOON## : STB73_M43D_ODST_3_Base { \
+  class STB73_M43D_ODST_3_##CAMO##_##NAME## : STB73_M43D_ODST_3_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1426,15 +1457,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1444,7 +1476,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_ODST_3_1_##CAMO##_##PLATOON## : STB73_M43D_ODST_3_1_Base { \
+  class STB73_M43D_ODST_3_1_##CAMO##_##NAME## : STB73_M43D_ODST_3_1_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1454,6 +1486,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1464,15 +1497,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_3_2_##CAMO##_##PLATOON## : STB73_M43D_ODST_3_2_Base { \
+  class STB73_M43D_ODST_3_2_##CAMO##_##NAME## : STB73_M43D_ODST_3_2_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1482,6 +1515,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1492,15 +1526,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_2_##CAMO##_##PLATOON## : STB73_M43D_ODST_2_Base { \
+  class STB73_M43D_ODST_2_##CAMO##_##NAME## : STB73_M43D_ODST_2_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1510,6 +1544,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1520,15 +1555,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_2_1_##CAMO##_##PLATOON## : STB73_M43D_ODST_2_1_Base { \
+  class STB73_M43D_ODST_2_1_##CAMO##_##NAME## : STB73_M43D_ODST_2_1_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1538,6 +1573,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1548,15 +1584,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_2_2_##CAMO##_##PLATOON## : STB73_M43D_ODST_2_2_Base { \
+  class STB73_M43D_ODST_2_2_##CAMO##_##NAME## : STB73_M43D_ODST_2_2_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1566,6 +1602,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1576,15 +1613,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_1_##CAMO##_##PLATOON## : STB73_M43D_ODST_1_Base { \
+  class STB73_M43D_ODST_1_##CAMO##_##NAME## : STB73_M43D_ODST_1_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1594,6 +1631,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1604,14 +1642,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_1_1_##CAMO##_##PLATOON## : STB73_M43D_ODST_1_1_Base { \
+  class STB73_M43D_ODST_1_1_##CAMO##_##NAME## : STB73_M43D_ODST_1_1_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1621,6 +1659,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1631,14 +1670,14 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_ODST_1_2_##CAMO##_##PLATOON## : STB73_M43D_ODST_1_2_Base { \
+  class STB73_M43D_ODST_1_2_##CAMO##_##NAME## : STB73_M43D_ODST_1_2_Base { \
     displayName = Q([73] M43/D [ODST] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1648,6 +1687,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1658,22 +1698,22 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; 
 
-#define NEW_VEST_M43D_BREACHER(CAMO,PLATOON,DECAL) \
-  class STB73_M43D_BREACHER_4_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_4_Base { \
+#define NEW_VEST_M43D_BREACHER(CAMO,PLATOON,DECAL,ROLE,SHOULDERDIR,DECALDIR,NAME) \
+  class STB73_M43D_BREACHER_4_##CAMO##_##NAME## : STB73_M43D_BREACHER_4_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1681,16 +1721,17 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1700,12 +1741,12 @@ class HitpointsProtectionInfo {  \
       Arms=Q(Gauntlets);\
     }; \
   }; \
-  class STB73_M43D_BREACHER_4_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_BREACHER_4_Base_TACPAD { \
+  class STB73_M43D_BREACHER_4_##CAMO##_##NAME##_TACPAD : STB73_M43D_BREACHER_4_Base_TACPAD { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1713,21 +1754,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_BREACHER_4_##CAMO##_##PLATOON##_UGPS : STB73_M43D_BREACHER_4_Base_UGPS { \
+  class STB73_M43D_BREACHER_4_##CAMO##_##NAME##_UGPS : STB73_M43D_BREACHER_4_Base_UGPS { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1735,22 +1776,22 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_4_1_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_4_1_Base { \
+  class STB73_M43D_BREACHER_4_1_##CAMO##_##NAME## : STB73_M43D_BREACHER_4_1_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1758,6 +1799,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1768,21 +1810,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_4_1_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_BREACHER_4_1_Base_TACPAD { \
+  class STB73_M43D_BREACHER_4_1_##CAMO##_##NAME##_TACPAD : STB73_M43D_BREACHER_4_1_Base_TACPAD { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1790,21 +1832,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_BREACHER_4_1_##CAMO##_##PLATOON##_UGPS : STB73_M43D_BREACHER_4_1_Base_TACPAD { \
+  class STB73_M43D_BREACHER_4_1_##CAMO##_##NAME##_UGPS : STB73_M43D_BREACHER_4_1_Base_TACPAD { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1812,22 +1854,22 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_BREACHER_4_2_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_4_2_Base { \
+  class STB73_M43D_BREACHER_4_2_##CAMO##_##NAME## : STB73_M43D_BREACHER_4_2_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1835,6 +1877,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1845,21 +1888,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_4_2_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_BREACHER_4_2_Base_TACPAD { \
+  class STB73_M43D_BREACHER_4_2_##CAMO##_##NAME##_TACPAD : STB73_M43D_BREACHER_4_2_Base_TACPAD { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1867,21 +1910,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_BREACHER_4_2_##CAMO##_##PLATOON##_UGPS : STB73_M43D_BREACHER_4_2_Base_UGPS { \
+  class STB73_M43D_BREACHER_4_2_##CAMO##_##NAME##_UGPS : STB73_M43D_BREACHER_4_2_Base_UGPS { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_BREACHER_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_BREACHER_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_BREACHER_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -1889,16 +1932,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_3_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_3_Base { \
+  class STB73_M43D_BREACHER_3_##CAMO##_##NAME## : STB73_M43D_BREACHER_3_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1908,16 +1951,17 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1927,7 +1971,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_BREACHER_3_1_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_3_1_Base { \
+  class STB73_M43D_BREACHER_3_1_##CAMO##_##NAME## : STB73_M43D_BREACHER_3_1_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1937,6 +1981,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1947,16 +1992,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_3_2_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_3_2_Base { \
+  class STB73_M43D_BREACHER_3_2_##CAMO##_##NAME## : STB73_M43D_BREACHER_3_2_Base { \
     scope=2; \
     scopeArsenal=2; \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
@@ -1966,6 +2011,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -1976,16 +2022,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_2_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_2_Base { \
+  class STB73_M43D_BREACHER_2_##CAMO##_##NAME## : STB73_M43D_BREACHER_2_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -1995,6 +2041,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2005,16 +2052,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_2_1_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_2_1_Base { \
+  class STB73_M43D_BREACHER_2_1_##CAMO##_##NAME## : STB73_M43D_BREACHER_2_1_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2024,6 +2071,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2034,16 +2082,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_2_2_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_2_2_Base { \
+  class STB73_M43D_BREACHER_2_2_##CAMO##_##NAME## : STB73_M43D_BREACHER_2_2_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2053,6 +2101,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2063,16 +2112,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_BREACHER_1_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_1_Base { \
+  class STB73_M43D_BREACHER_1_##CAMO##_##NAME## : STB73_M43D_BREACHER_1_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2082,15 +2131,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2100,7 +2150,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_BREACHER_1_1_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_1_1_Base { \
+  class STB73_M43D_BREACHER_1_1_##CAMO##_##NAME## : STB73_M43D_BREACHER_1_1_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2110,15 +2160,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2128,7 +2179,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_BREACHER_1_2_##CAMO##_##PLATOON## : STB73_M43D_BREACHER_1_2_Base { \
+  class STB73_M43D_BREACHER_1_2_##CAMO##_##NAME## : STB73_M43D_BREACHER_1_2_Base { \
     displayName = Q([73] M43/D [BREACHER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2138,15 +2189,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_BREACHER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_BREACHER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2157,14 +2209,14 @@ class HitpointsProtectionInfo {  \
     }; \
   };
 
-#define NEW_VEST_M43D_SHARPSHOOTER(CAMO,PLATOON,DECAL) \
-  class STB73_M43D_SHARPSHOOTER_4_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_4_Base { \
+#define NEW_VEST_M43D_SHARPSHOOTER(CAMO,PLATOON,DECAL,ROLE,SHOULDERDIR,DECALDIR,NAME) \
+  class STB73_M43D_SHARPSHOOTER_4_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_4_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2172,16 +2224,17 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2191,12 +2244,12 @@ class HitpointsProtectionInfo {  \
       Arms=Q(Gauntlets);\
     }; \
   }; \
-  class STB73_M43D_SHARPSHOOTER_4_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_SHARPSHOOTER_4_Base_TACPAD { \
+  class STB73_M43D_SHARPSHOOTER_4_##CAMO##_##NAME##_TACPAD : STB73_M43D_SHARPSHOOTER_4_Base_TACPAD { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2204,21 +2257,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_SHARPSHOOTER_4_##CAMO##_##PLATOON##_UGPS : STB73_M43D_SHARPSHOOTER_4_Base_UGPS { \
+  class STB73_M43D_SHARPSHOOTER_4_##CAMO##_##NAME##_UGPS : STB73_M43D_SHARPSHOOTER_4_Base_UGPS { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2226,22 +2279,22 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_4_1_Base { \
+  class STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_4_1_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2249,6 +2302,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2259,21 +2313,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_SHARPSHOOTER_4_1_Base_TACPAD { \
+  class STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##NAME##_TACPAD : STB73_M43D_SHARPSHOOTER_4_1_Base_TACPAD { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2281,21 +2335,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##PLATOON##_UGPS : STB73_M43D_SHARPSHOOTER_4_1_Base_UGPS { \
+  class STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##NAME##_UGPS : STB73_M43D_SHARPSHOOTER_4_1_Base_UGPS { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_1_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2303,22 +2357,22 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_4_2_Base { \
+  class STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_4_2_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2326,6 +2380,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2336,21 +2391,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##PLATOON##_TACPAD : STB73_M43D_SHARPSHOOTER_4_2_Base_TACPAD { \
+  class STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##NAME##_TACPAD : STB73_M43D_SHARPSHOOTER_4_2_Base_TACPAD { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2358,21 +2413,21 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##PLATOON##_UGPS : STB73_M43D_SHARPSHOOTER_4_2_Base_UGPS { \
+  class STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##NAME##_UGPS : STB73_M43D_SHARPSHOOTER_4_2_Base_UGPS { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
-    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##PLATOON##);\
+    ace_arsenal_uniqueBase = QUOTE(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##NAME##);\
     class TCP_equipmentTypes: TCP_equipmentTypes \
 		{ \
-			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##PLATOON##); \
+			baseEquipment=Q(STB73_M43D_SHARPSHOOTER_4_2_##CAMO##_##NAME##); \
 		}; \
     class TCP_uniformDecals: TCP_uniformDecals \
     { \
@@ -2380,16 +2435,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };\
-  class STB73_M43D_SHARPSHOOTER_3_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_3_Base { \
+  class STB73_M43D_SHARPSHOOTER_3_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_3_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2399,16 +2454,17 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2418,7 +2474,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_SHARPSHOOTER_3_1_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_3_1_Base { \
+  class STB73_M43D_SHARPSHOOTER_3_1_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_3_1_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2428,6 +2484,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2438,16 +2495,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_SHARPSHOOTER_3_2_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_3_2_Base { \
+  class STB73_M43D_SHARPSHOOTER_3_2_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_3_2_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2457,6 +2514,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2467,16 +2525,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_SHARPSHOOTER_2_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_2_Base { \
+  class STB73_M43D_SHARPSHOOTER_2_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_2_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2486,6 +2544,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2496,16 +2555,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_SHARPSHOOTER_2_1_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_2_1_Base { \
+  class STB73_M43D_SHARPSHOOTER_2_1_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_2_1_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2515,6 +2574,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2525,16 +2585,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_SHARPSHOOTER_2_2_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_2_2_Base { \
+  class STB73_M43D_SHARPSHOOTER_2_2_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_2_2_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2544,6 +2604,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2554,16 +2615,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_SHARPSHOOTER_1_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_1_Base { \
+  class STB73_M43D_SHARPSHOOTER_1_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_1_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2573,15 +2634,16 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2591,7 +2653,7 @@ class HitpointsProtectionInfo {  \
       Arms=Q(None);\
     }; \
   }; \
-  class STB73_M43D_SHARPSHOOTER_1_1_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_1_1_Base { \
+  class STB73_M43D_SHARPSHOOTER_1_1_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_1_1_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2601,6 +2663,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2611,15 +2674,15 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   }; \
-  class STB73_M43D_SHARPSHOOTER_1_2_##CAMO##_##PLATOON## : STB73_M43D_SHARPSHOOTER_1_2_Base { \
+  class STB73_M43D_SHARPSHOOTER_1_2_##CAMO##_##NAME## : STB73_M43D_SHARPSHOOTER_1_2_Base { \
     displayName = Q([73] M43/D [SHARPSHOOTER] [##PLATOON##] [##CAMO##]); \
     scope=2; \
     scopeArsenal=2; \
@@ -2629,6 +2692,7 @@ class HitpointsProtectionInfo {  \
     }; \
     class XtdGearInfo { \
       Model="STB73_ACE_M43D_Vest"; \
+      Role=Q(##ROLE##); \
       Billet=Q(##PLATOON##); \
       Camo=Q(##CAMO##); \
       Belt=Q(Belt); \
@@ -2639,48 +2703,78 @@ class HitpointsProtectionInfo {  \
     }; \
     hiddenSelectionsTextures[]= \
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43D_ODST_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##SHOULDERDIR##\vest_Shoulders_SHARPSHOOTER_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43D_ODST_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##DECALDIR##\vest_M43_DecalSheet_CA.paa))\
     };\
   };
 
 #define VEST_M43D_CAMOS(PLATOON) \
-  NEW_VEST_M43D_NONE(Black,PLATOON,White) \
-  NEW_VEST_M43D_LIGHT(Black,PLATOON,White) \
-  NEW_VEST_M43D_PADS(Black,PLATOON,White) \
-  NEW_VEST_M43D_ODST(Black,PLATOON,White) \
-  NEW_VEST_M43D_SHARPSHOOTER(Black,PLATOON,White) \
-  NEW_VEST_M43D_BREACHER(Black,PLATOON,White) \
-  NEW_VEST_M43D_NONE(Brown,PLATOON,White) \
-  NEW_VEST_M43D_LIGHT(Brown,PLATOON,White) \
-  NEW_VEST_M43D_PADS(Brown,PLATOON,White) \
-  NEW_VEST_M43D_ODST(Brown,PLATOON,White) \
-  NEW_VEST_M43D_SHARPSHOOTER(Brown,PLATOON,White) \
-  NEW_VEST_M43D_BREACHER(Brown,PLATOON,White) \
-  NEW_VEST_M43D_NONE(Olive,PLATOON,White) \
-  NEW_VEST_M43D_LIGHT(Olive,PLATOON,White) \
-  NEW_VEST_M43D_PADS(Olive,PLATOON,White) \
-  NEW_VEST_M43D_ODST(Olive,PLATOON,White) \
-  NEW_VEST_M43D_SHARPSHOOTER(Olive,PLATOON,White) \
-  NEW_VEST_M43D_BREACHER(Olive,PLATOON,White) \
-  NEW_VEST_M43D_NONE(Tan,PLATOON,Black) \
-  NEW_VEST_M43D_LIGHT(Tan,PLATOON,Black) \
-  NEW_VEST_M43D_PADS(Tan,PLATOON,Black) \
-  NEW_VEST_M43D_ODST(Tan,PLATOON,Black) \
-  NEW_VEST_M43D_SHARPSHOOTER(Tan,PLATOON,Black) \
-  NEW_VEST_M43D_BREACHER(Tan,PLATOON,Black) \
-  NEW_VEST_M43D_NONE(White,PLATOON,Black) \
-  NEW_VEST_M43D_LIGHT(White,PLATOON,Black) \
-  NEW_VEST_M43D_PADS(White,PLATOON,Black) \
-  NEW_VEST_M43D_ODST(White,PLATOON,Black) \
-  NEW_VEST_M43D_SHARPSHOOTER(White,PLATOON,Black) \
-  NEW_VEST_M43D_BREACHER(White,PLATOON,Black) \
+  NEW_VEST_M43D_NONE(Black,PLATOON,White,Standard,PLATOON\Black,PLATOON\Black,PLATOON) \
+  NEW_VEST_M43D_LIGHT(Black,PLATOON,White,Standard,PLATOON\Black,PLATOON\Black,PLATOON) \
+  NEW_VEST_M43D_PADS(Black,PLATOON,White,Standard,PLATOON\Black,PLATOON\Black,PLATOON) \
+  NEW_VEST_M43D_ODST(Black,PLATOON,White,Standard,PLATOON\Black,PLATOON\Black,PLATOON) \
+  NEW_VEST_M43D_SHARPSHOOTER(Black,PLATOON,White,Standard,PLATOON\Black,PLATOON\Black,PLATOON) \
+  NEW_VEST_M43D_BREACHER(Black,PLATOON,White,Standard,PLATOON\Black,PLATOON\Black,PLATOON) \
+  NEW_VEST_M43D_NONE(Black,PLATOON,White,SORC,PLATOON\SORC\Black,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_LIGHT(Black,PLATOON,White,SORC,PLATOON\SORC\Black,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_PADS(Black,PLATOON,White,SORC,PLATOON\SORC\Black,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_ODST(Black,PLATOON,White,SORC,PLATOON\SORC\Black,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_SHARPSHOOTER(Black,PLATOON,White,SORC,PLATOON\SORC\Black,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_BREACHER(Black,PLATOON,White,SORC,PLATOON\SORC\Black,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_NONE(Brown,PLATOON,White,Standard,PLATOON\Brown,PLATOON\Brown,PLATOON) \
+  NEW_VEST_M43D_LIGHT(Brown,PLATOON,White,Standard,PLATOON\Brown,PLATOON\Brown,PLATOON) \
+  NEW_VEST_M43D_PADS(Brown,PLATOON,White,Standard,PLATOON\Brown,PLATOON\Brown,PLATOON) \
+  NEW_VEST_M43D_ODST(Brown,PLATOON,White,Standard,PLATOON\Brown,PLATOON\Brown,PLATOON) \
+  NEW_VEST_M43D_SHARPSHOOTER(Brown,PLATOON,White,Standard,PLATOON\Brown,PLATOON\Brown,PLATOON) \
+  NEW_VEST_M43D_BREACHER(Brown,PLATOON,White,Standard,PLATOON\Brown,PLATOON\Brown,PLATOON) \
+  NEW_VEST_M43D_NONE(Brown,PLATOON,White,SORC,PLATOON\SORC\Brown,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_LIGHT(Brown,PLATOON,White,SORC,PLATOON\SORC\Brown,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_PADS(Brown,PLATOON,White,SORC,PLATOON\SORC\Brown,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_ODST(Brown,PLATOON,White,SORC,PLATOON\SORC\Brown,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_SHARPSHOOTER(Brown,PLATOON,White,SORC,PLATOON\SORC\Brown,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_BREACHER(Brown,PLATOON,White,SORC,PLATOON\SORC\Brown,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_NONE(Olive,PLATOON,White,Standard,PLATOON\Olive,PLATOON\Olive,PLATOON) \
+  NEW_VEST_M43D_LIGHT(Olive,PLATOON,White,Standard,PLATOON\Olive,PLATOON\Olive,PLATOON) \
+  NEW_VEST_M43D_PADS(Olive,PLATOON,White,Standard,PLATOON\Olive,PLATOON\Olive,PLATOON) \
+  NEW_VEST_M43D_ODST(Olive,PLATOON,White,Standard,PLATOON\Olive,PLATOON\Olive,PLATOON) \
+  NEW_VEST_M43D_SHARPSHOOTER(Olive,PLATOON,White,Standard,PLATOON\Olive,PLATOON\Olive,PLATOON) \
+  NEW_VEST_M43D_BREACHER(Olive,PLATOON,White,Standard,PLATOON\Olive,PLATOON\Olive,PLATOON) \
+  NEW_VEST_M43D_NONE(Olive,PLATOON,White,SORC,PLATOON\SORC\Olive,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_LIGHT(Olive,PLATOON,White,SORC,PLATOON\SORC\Olive,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_PADS(Olive,PLATOON,White,SORC,PLATOON\SORC\Olive,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_ODST(Olive,PLATOON,White,SORC,PLATOON\SORC\Olive,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_SHARPSHOOTER(Olive,PLATOON,White,SORC,PLATOON\SORC\Olive,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_BREACHER(Olive,PLATOON,White,SORC,PLATOON\SORC\Olive,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_NONE(Tan,PLATOON,Black,Standard,PLATOON\Tan,PLATOON\Tan,PLATOON) \
+  NEW_VEST_M43D_LIGHT(Tan,PLATOON,Black,Standard,PLATOON\Tan,PLATOON\Tan,PLATOON) \
+  NEW_VEST_M43D_PADS(Tan,PLATOON,Black,Standard,PLATOON\Tan,PLATOON\Tan,PLATOON) \
+  NEW_VEST_M43D_ODST(Tan,PLATOON,Black,Standard,PLATOON\Tan,PLATOON\Tan,PLATOON) \
+  NEW_VEST_M43D_SHARPSHOOTER(Tan,PLATOON,Black,Standard,PLATOON\Tan,PLATOON\Tan,PLATOON) \
+  NEW_VEST_M43D_BREACHER(Tan,PLATOON,Black,Standard,PLATOON\Tan,PLATOON\Tan,PLATOON) \
+  NEW_VEST_M43D_NONE(Tan,PLATOON,Black,SORC,PLATOON\SORC\Tan,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_LIGHT(Tan,PLATOON,Black,SORC,PLATOON\SORC\Tan,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_PADS(Tan,PLATOON,Black,SORC,PLATOON\SORC\Tan,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_ODST(Tan,PLATOON,Black,SORC,PLATOON\SORC\Tan,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_SHARPSHOOTER(Tan,PLATOON,Black,SORC,PLATOON\SORC\Tan,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_BREACHER(Tan,PLATOON,Black,SORC,PLATOON\SORC\Tan,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_NONE(White,PLATOON,Black,Standard,PLATOON\White,PLATOON\White,PLATOON) \
+  NEW_VEST_M43D_LIGHT(White,PLATOON,Black,Standard,PLATOON\White,PLATOON\White,PLATOON) \
+  NEW_VEST_M43D_PADS(White,PLATOON,Black,Standard,PLATOON\White,PLATOON\White,PLATOON) \
+  NEW_VEST_M43D_ODST(White,PLATOON,Black,Standard,PLATOON\White,PLATOON\White,PLATOON) \
+  NEW_VEST_M43D_SHARPSHOOTER(White,PLATOON,Black,Standard,PLATOON\White,PLATOON\White,PLATOON) \
+  NEW_VEST_M43D_BREACHER(White,PLATOON,Black,Standard,PLATOON\White,PLATOON\White,PLATOON) \
+  NEW_VEST_M43D_NONE(White,PLATOON,Black,SORC,PLATOON\SORC\White,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_LIGHT(White,PLATOON,Black,SORC,PLATOON\SORC\White,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_PADS(White,PLATOON,Black,SORC,PLATOON\SORC\White,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_ODST(White,PLATOON,Black,SORC,PLATOON\SORC\White,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_SHARPSHOOTER(White,PLATOON,Black,SORC,PLATOON\SORC\White,PLATOON\SORC,PLATOON##_SORC) \
+  NEW_VEST_M43D_BREACHER(White,PLATOON,Black,SORC,PLATOON\SORC\White,PLATOON\SORC,PLATOON##_SORC) \
 
-#define NEW_VEST_43A(CAMO,ROLE)                          \
+#define NEW_VEST_43A(CAMO,PLATOON,ROLE)                          \
   class STB73_M43A_##ROLE##_##CAMO: STB73_M43D_BaseSec_Base {   \
     scope=2; \
     scopeArsenal=2; \
@@ -2688,21 +2782,21 @@ class HitpointsProtectionInfo {  \
     maximumLoad = VEST_MAXLOAD; \
     hiddenSelectionsTextures[]=\
     { \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_01_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_01_CO.paa)),\
       Q(STB73_TEXPATH(vest,vest_Shoulders_BaseSec_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_02_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43A_03_CO.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa))\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_02_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43A_03_CO.paa)),\
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43_DecalSheet_CA.paa))\
     };\
-    VEST_ITEM_M43A_INFO \
+    VEST_ITEM_M43A_INFO(CAMO,PLATOON) \
   };
 
 #define VEST_M43A_CAMOS(ROLE) \
-  NEW_VEST_43A(Black,ROLE) \
-  NEW_VEST_43A(Brown,ROLE) \
-  NEW_VEST_43A(Tan,ROLE) \
-  NEW_VEST_43A(Olive,ROLE) \
-  NEW_VEST_43A(White,ROLE)
+  NEW_VEST_43A(Black,Standard,ROLE) \
+  NEW_VEST_43A(Brown,Standard,ROLE) \
+  NEW_VEST_43A(Tan,Standard,ROLE) \
+  NEW_VEST_43A(Olive,Standard,ROLE) \
+  NEW_VEST_43A(White,Standard,ROLE)
 
 #define HELMET_HITPOINT_INFO       \
   class HitpointsProtectionInfo \
@@ -2763,7 +2857,7 @@ class HitpointsProtectionInfo {  \
     { \
       Q(STB73_TEXPATH(helmets,##PLATOON##\##CAMO##\ECH55D_##TYPE##_helmet_co.paa)), \
       Q(STB73_TEXPATH(helmets,ECH55D_##VISOR##_visor_co.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa)) \
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43_DecalSheet_CA.paa)) \
       }; \
   }; \
   class STB73_H_ECH55D_##PLATOON##_##CAMO##_##VISOR##_DP : STB73_Helmet_ECH55D_DP_Base { \
@@ -2781,7 +2875,7 @@ class HitpointsProtectionInfo {  \
     { \
       Q(STB73_TEXPATH(helmets,##PLATOON##\##CAMO##\ECH55D_standard_helmet_co.paa)),\
       "\TCP\Characters\BLUFOR\UNSC\Marines\Headgear\helmet_ECH55D\data\camo\Black\helmet_ECH55D_Visor_CA.paa", \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa)) \
+      Q(STB73_TEXPATH(vest,##PLATOON##\##CAMO##\vest_M43_DecalSheet_CA.paa)) \
       }; \
   };
 
@@ -2820,7 +2914,7 @@ class HitpointsProtectionInfo {  \
     { \
       Q(STB73_TEXPATH(helmets,custom\##WHO##\##CAMO##\ECH55D_##WHO##_helmet_co.paa)), \
       Q(STB73_TEXPATH(helmets,ECH55D_##VISOR##_visor_co.paa)),\
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa)) \
+      Q(STB73_TEXPATH(vest,Standard\##CAMO##\vest_M43_DecalSheet_CA.paa)) \
       }; \
   }; \
   class STB73_H_ECH55D_##CAMO##_##WHO##_##VISOR##_DP : STB73_Helmet_ECH55D_DP_Base { \
@@ -2838,7 +2932,7 @@ class HitpointsProtectionInfo {  \
     { \
       Q(STB73_TEXPATH(helmets,custom\##WHO##\##CAMO##\ECH55D_##WHO##_helmet_co.paa)),\
       "\TCP\Characters\BLUFOR\UNSC\Marines\Headgear\helmet_ECH55D\data\camo\Black\helmet_ECH55D_Visor_CA.paa", \
-      Q(STB73_TEXPATH(vest,##CAMO##\vest_M43_DecalSheet_CA.paa)) \
+      Q(STB73_TEXPATH(vest,Standard\##CAMO##\vest_M43_DecalSheet_CA.paa)) \
       }; \
   };
 

@@ -231,6 +231,7 @@ class XtdGearModels
             options[]=
             {
                 "Billet",
+				"Role",
                 "Camo",
 				"Belt",
 				"Collar",
@@ -244,6 +245,20 @@ class XtdGearModels
                 changeingame=0;
                 changedelay=0;
                 label= "Billet";
+                values[]=
+                {
+                    "Standard",
+					"Company",
+					"Atlas",
+					"Hades"
+                };
+            };
+            class Role : STB73_BilletColors
+            {
+                alwaysSelectable=1;
+                changeingame=0;
+                changedelay=0;
+                label= "Role";
                 values[]=
                 {
                     "Standard",
@@ -455,6 +470,25 @@ class XtdGearModels
 		            "Sr Aviator"
 		        };
 		    };
+		};
+        class STB73_ACE_Utility_Cover
+		{
+		    label="[73] Utility Cover";
+			author= AUTHOR;
+			options[] =
+			{
+				"camo"
+			};
+			class camo: STB73_CamoFabric
+			{
+				values[]=
+				{
+					"Arid",
+					"Arctic",
+					"Urban",
+					"Woodland"
+				};
+			};
 		};
 
         // Uniforms

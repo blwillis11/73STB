@@ -18,7 +18,7 @@ class CfgPatches {
         }; 
         weapons[] = {
         };
-        requiredVersion = REQUIRED_VERSION;
+        requiredVersion = 2.10;
         requiredAddons[] = {
 			"STB73_Main",
 			"OPTRE_UNSC_Units_Army",

@@ -1,154 +1,123 @@
+// Swaps a weapon for the class that matches the attachments fitted to it (hand position, extra muzzle, ...).
+// Overrides TCP_fnc_weaponTypeChange and reads the same config:
+//
+//   class TCP_weaponTypes { class <slot> { class <suffix> { class compatibleItems { <item> = 1; }; }; }; };
+//
+// The new class is <baseWeapon>_<suffix>, with one suffix per slot in the order the slots are listed in TCP_weaponTypes.
+// Example: M301 on the AUG A7 Top Handle gives STB73_arifle_AUGA7_TH_M301.
+// All slots are checked on every change, so attachments in different slots combine and removing the last one goes back to the base weapon.
+
 params ["_unit", "_name", "_slot", "_assigned", "_weapon"];
 
-// --- Because slotItemChanged is a global eventHandler, we need to make sure we are only updating this once clientSide!
+// --- slotItemChanged is a global eventHandler, only update where the unit is local
 if !(local _unit) exitWith {};
 
 // --- A weapon will always be considered in this EH if the slotItem is a weapon accessory
 if (_weapon isEqualTo "") exitWith {};
 
-// --- get weapon accessories
-private _weaponAccessories = _unit weaponAccessories _weapon;
+// --- Swapping the weapon below triggers this EH again
+if (_unit getVariable ["STB73_weaponTypeChanging", false]) exitWith {};
 
-// --- If weapon has no accessories, there's no need to run this function
-// --- This stops the script from running a second time when the weapon is added before the attachments are brought back
-private _weaponAccessoriesExisting = [];
+// --- [class, muzzle, pointer, optic, [magazine, ammo], [second muzzle magazine, ammo], underbarrel]
+// --- Not weaponsItems: that one moves the launcher round to the first place when the rifle has no magazine
+private _items = (getUnitLoadout _unit) select [0, 3];
+private _index = _items findIf {(_x param [0, ""]) == _weapon};
+if (_index < 0) exitWith {};
+(_items # _index) params ["", "_muzzleItem", "_pointerItem", "_opticItem", "_magazine", "_magazine2", "_underItem"];
+
+private _cfgWeapons = configFile >> "CfgWeapons";
+private _slotConfigs = "true" configClasses (_cfgWeapons >> _weapon >> "TCP_weaponTypes");
+if (_slotConfigs isEqualTo []) exitWith {};
+
+// --- Slots that are not listed in the config can't change the weapon. -1 checks the weapon as it is (loadout applied)
+private _slotName = switch (_slot) do {
+	case 101: {"MuzzleSlot"};
+	case 201: {"CowsSlot"};
+	case 301: {"PointerSlot"};
+	case 302: {"UnderBarrelSlot"};
+	default {""};
+};
+if (_slot != -1 && {(_slotConfigs findIf {configName _x == _slotName}) < 0}) exitWith {};
+
+// --- Suffix for each slot. An item matches by class name, or by inheriting from a listed class
+private _newWeapon = getText (_cfgWeapons >> _weapon >> "baseWeapon");
 {
-	if !(_x isEqualTo "") then
-	{
-		_weaponAccessoriesExisting pushBack _x
+	private _item = switch (toLower configName _x) do {
+		case "muzzleslot": {_muzzleItem};
+		case "cowsslot": {_opticItem};
+		case "pointerslot": {_pointerItem};
+		case "underbarrelslot": {_underItem};
+		default {""};
 	};
-} forEach _weaponAccessories;
 
-if ((count _weaponAccessoriesExisting) isEqualTo 0) exitWith {};
-
-// --- Path to weaponTypes class
-private _weaponTypesPath = (configFile >> "CfgWeapons" >> _weapon >> "TCP_weaponTypes");
-
-// --- get all slot paths that can manipulate the weapon
-private _weaponTypeTriggersConfigs = "true" configClasses _weaponTypesPath;
-
-// --- if there are no slot paths returned, we can exit now
-if !((count _weaponTypeTriggersConfigs) > 0) exitWith {};
-
-// --- get names for each slot path
-private _weaponTypeTriggers = _weaponTypeTriggersConfigs apply {
-	configName _x
-};
-
-// --- Map of slot numbers and strings
-private _slotMap = createHashMapFromArray
-[
-	[101, "MuzzleSlot"],
-	[201, "CowsSlot"],
-	[301, "PointerSlot"],
-	[302, "UnderBarrelSlot"]
-];
-
-// --- get path for slotType according to EH
-private _slotType = _slotMap get _slot;
-
-// --- If the slotType doesn't correspond with a class in the weaponTypes config, we can exit
-if !(_slotType in _weaponTypeTriggers) exitWith {};
-
-// --- get slotCfg from slotType
-private _slotCfg = (_weaponTypesPath >> _slotType);
-
-// --- find all weaponType suffixes compatible with _weapon
-private _weaponTypesConfigs = configProperties [_slotCfg, "isClass _x"];
-private _weaponTypes = _weaponTypesConfigs apply {
-	configName _x
-};
-
-// --- find all weaponTypes using the compatibleItems class and add to array
-private _weaponTypesTrue = [];
-if (_assigned) then {
-	{
-		private _compatibleItemsConfigs = configProperties [(_slotCfg >> _x >> "compatibleItems"), "true", true];
-		private _compatibleItems = _compatibleItemsConfigs apply {
-			configName _x
+	if (_item isNotEqualTo "") then {
+		private _types = "true" configClasses _x;
+		private _names = _types apply {(configProperties [_x >> "compatibleItems", "true", true]) apply {configName _x}};
+		private _type = _names findIf {(_x findIf {_x == _item}) > -1};
+		if (_type < 0) then {
+			_type = _names findIf {(_x findIf {_item isKindOf [_x, _cfgWeapons]}) > -1};
 		};
-
-		if (_name in _compatibleItems) exitWith {
-			_weaponTypesTrue pushBack _x;
+		if (_type > -1) then {
+			_newWeapon = _newWeapon + "_" + configName (_types # _type);
 		};
+	};
+} forEach _slotConfigs;
 
-		       // --- Check for indirect / inherited compatibility
-		private _isKindOfCompatible =
-		{
-			if (_name isKindOf [_x, (configFile >> "CfgWeapons")]) exitWith {
-				true
-			};
-		} forEach _compatibleItems;
-
-		if _isKindOfCompatible exitWith
-		{
-			_weaponTypesTrue pushBack _x;
-		};
-	} forEach _weaponTypes;
-};
-// --- Construct className for new weapon using suffix from weaponType
-private _baseWeapon = getText (configFile >> "CfgWeapons" >> _weapon >> "baseWeapon");
-
-// 
-// --- When swapping the equipment, this function will be called again by the EH!
-// 
-
-// --- Check to see if any of the potentially added suffixes already exist
-private _suffixesPresent = _weaponTypes apply {
-	_x in _weapon
-};
-private _suffixPresent = true in _suffixesPresent;
-private _itemCompatible = (count _weaponTypesTrue) > 0;
-
-// --- if a compatible item has been assigned, and the suffix is present, the weapon class has already been updated!
-if (_assigned and _itemCompatible and _suffixPresent) exitWith {
-	// systemChat "Compatible Item; Class already updated!"
+if (_newWeapon == _weapon) exitWith {};
+if !(isClass (_cfgWeapons >> _newWeapon)) exitWith {
+	diag_log text format ["[73STB] weaponTypeChange: %1 has no class %2", _weapon, _newWeapon];
 };
 
-// --- if an incompatible item has been assigned, and the suffix is not present, the weapon class has already been updated!
-if (_assigned and !(_itemCompatible) and !(_suffixPresent)) exitWith {
-	// systemChat "Incompatible Item; No update!";
-};
+_unit setVariable ["STB73_weaponTypeChanging", true];
 
-// --- if item is unassigned, and the suffix is not present, the weapon class has already been updated!
-if (!(_assigned) and !(_suffixPresent)) exitWith {
-	// systemChat "Unassigned Compatible Item; Class already updated!";
-};
+// --- Second muzzle of the new class (launcher), "" if it has none
+private _muzzle2 = (getArray (_cfgWeapons >> _newWeapon >> "muzzles")) param [1, ""];
 
-systemChat str [_assigned, _suffixPresent];
+private _selected = currentWeapon _unit == _weapon;
 
-// --- Return new equipment className using true types, if none present use base
-_weaponTypesTrue insert [0, [_baseWeapon]];
-systemChat str _weaponTypesTrue;
-private _newWeapon = _weaponTypesTrue joinString "_";
-
-// --- Collect weapon accessories for copying to new weapon
-private _weaponInfo = (_unit weaponsInfo [_weapon, true]) # 0;
-private _magazine = (_weaponInfo # 5);
-if !(isNil "_magazine") then
-{
-	private _ammo = (_weaponInfo # 6);
-	_weaponAccessories pushBack [_magazine, _ammo];
-};
-
-// --- Remove old weapon
 _unit removeWeapon _weapon;
-
-// --- Add new weapon and select it
 _unit addWeapon _newWeapon;
-_unit selectWeapon _newWeapon;
 
-// --- Remove automatically loaded magazine from weapon, and store information to re-add later
-private _autoMagAmmo = _unit ammo _newWeapon;
-private _autoMagClass = currentMagazine _unit;
-// _unit removeWeaponItem [_newWeapon, _autoMagClass]; // Overwritten below, so technically doesn't need to occur
+// --- addWeapon loads magazines from the inventory by itself, put those back
+private _loaded = (getUnitLoadout _unit) select [0, 3];
+_loaded = _loaded # (_loaded findIf {(_x param [0, ""]) == _newWeapon});
+{
+	_x params ["_muzzle", "_loadedMagazine"];
+	if (_loadedMagazine isNotEqualTo []) then {
+		_unit removeWeaponItem [_muzzle, _loadedMagazine # 0];
+		_unit addMagazine _loadedMagazine;
+	};
+} forEach [[_newWeapon, _loaded # 4], [_muzzle2, _loaded # 5]];
 
-// --- Replace all accessories (and original magazine!)
+// --- Same attachments and magazines as before
 {
 	if (_x isNotEqualTo "") then {
 		_unit addWeaponItem [_newWeapon, _x, true];
 	};
-} forEach _weaponAccessories;
+} forEach [_muzzleItem, _pointerItem, _opticItem, _underItem];
 
-// --- Re-add the magazine removed earlier
-_unit addMagazine [_autoMagClass, _autoMagAmmo];
+if (_magazine isNotEqualTo []) then {
+	_unit addWeaponItem [_newWeapon, _magazine, true];
+};
+
+if (_magazine2 isNotEqualTo []) then {
+	if (_muzzle2 isNotEqualTo "" && {(_magazine2 # 0) in compatibleMagazines [_newWeapon, _muzzle2]}) then {
+		_unit addWeaponItem [_newWeapon, _magazine2 + [_muzzle2], true];
+	} else {
+		// --- Launcher was taken off, keep its rounds. On the ground if there is no room for them
+		_magazine2 params ["_class", "_rounds"];
+		if (_unit canAdd _class) then {
+			_unit addMagazine _magazine2;
+		} else {
+			private _holder = createVehicle ["GroundWeaponHolder", getPosATL _unit, [], 0, "CAN_COLLIDE"];
+			_holder setPosATL getPosATL _unit;
+			_holder addMagazineAmmoCargo [_class, 1, _rounds];
+		};
+	};
+};
+
+if (_selected) then {
+	_unit selectWeapon _newWeapon;
+};
+
+_unit setVariable ["STB73_weaponTypeChanging", nil];
