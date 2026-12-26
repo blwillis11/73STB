@@ -75,6 +75,18 @@ class CfgFunctions{
             class EngageForwardThruster { file = "z\73STB\addons\functions\thrusters\fn_EngageForwardThruster.sqf"; description = "Thrusters - engage forward thruster"; };
             
         };
+        class VT37X
+        {
+            file = "z\73STB\addons\functions\vt37x";
+            class VtolModeSwap { file = "z\73STB\addons\functions\vt37x\fn_VtolModeSwap.sqf"; description = "VTOL - swap hover and forward flight"; };
+            class SightLock { file = "z\73STB\addons\functions\vt37x\fn_SightLock.sqf"; description = "Gunner - lock sight on a spot"; };
+            class VT37XDisplays { file = "z\73STB\addons\functions\vt37x\fn_VT37XDisplays.sqf"; description = "VT-37X - live cockpit screens"; };
+            class VT37XStore { file = "z\73STB\addons\functions\vt37x\fn_VT37XStore.sqf"; description = "VT-37X - stores leave from their own rack"; };
+            class HoverAssist { file = "z\73STB\addons\functions\vt37x\fn_HoverAssist.sqf"; description = "VT-37X - steady nose in hover"; };
+            class LiftFan { file = "z\73STB\addons\functions\vt37x\fn_LiftFan.sqf"; description = "VT-37X - lift fan"; };
+            class VT37XEject { file = "z\73STB\addons\functions\vt37x\fn_VT37XEject.sqf"; description = "VT-37X - ejection"; };
+            class VT37XEjectSeat { file = "z\73STB\addons\functions\vt37x\fn_VT37XEjectSeat.sqf"; description = "VT-37X - one ejection seat"; };
+        };
         class Jumpack
         {
             file = "z\73STB\addons\functions\jumpack";

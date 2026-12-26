@@ -34,6 +34,8 @@ class CfgPatches {
             "STB73_AV22C_Sparrowhawk",
             "STB73_AV18_Dragonfly",
             "STB73_F29_Nandao_VTOL",
+            "STB73_VT37X",
+            "STB73_VT37X_CAS",
             "STB73_YSS_1000_A_VTOL_Single",
             "STB73_Shortsword_01_F",
             "STB73_JT_RM2_Longsword_dynamicLoadout_F",
@@ -57,6 +59,8 @@ class CfgPatches {
     };
 };
 class EventHandlers;
+#include "data\VT37X_ui.hpp"
+#include "data\VT37X_moves.hpp"
 
 // configs go here
 #include "CfgEventHandlers.hpp"

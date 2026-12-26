@@ -1,0 +1,78 @@
+// Written by arma_veh.py: seated animations for the VT-37X (files made by poses.py).
+class SensorTemplateActiveRadar;
+class STB73_VT37X_SensorActiveRadar: SensorTemplateActiveRadar {};
+class SensorTemplateIR;
+class STB73_VT37X_SensorIR: SensorTemplateIR {};
+class SensorTemplateLaser;
+class STB73_VT37X_SensorLaser: SensorTemplateLaser {};
+class SensorTemplateNV;
+class STB73_VT37X_SensorNV: SensorTemplateNV {};
+class SensorTemplatePassiveRadar;
+class STB73_VT37X_SensorPassiveRadar: SensorTemplatePassiveRadar {};
+class SensorTemplateVisual;
+class STB73_VT37X_SensorVisual: SensorTemplateVisual {};
+class CfgMagazines
+{
+    class 4Rnd_Bomb_04_F;
+    class STB73_VT37X_2Rnd_Bombs: 4Rnd_Bomb_04_F
+    {
+        author="73rd STB";
+        count=2;
+    };
+};
+class CfgMovesBasic
+{
+    class DefaultDie;
+    class ManActions
+    {
+        STB73_VT37X_Pilot="STB73_VT37X_Pilot_SettleIn";
+        STB73_VT37X_Gunner="STB73_VT37X_Gunner";
+        STB73_VT37X_Eject="STB73_VT37X_Eject";
+    };
+};
+class CfgMovesMaleSdr: CfgMovesBasic
+{
+    class States
+    {
+        class Crew;
+        class STB73_VT37X_Pilot: Crew
+        {
+            file="\z\73STB\addons\vehicles\data\VT37X\ANIM\vt37x_pilot_idle.rtm";
+            speed=0.1;
+            interpolateTo[]={"KIA_Pilot_Plane_Fighter",1};
+            leftHandIKCurve[]={1};
+            rightHandIKCurve[]={1};
+        };
+        class STB73_VT37X_Pilot_SettleIn: Crew
+        {
+            file="\z\73STB\addons\vehicles\data\VT37X\ANIM\vt37x_pilot_settlein.rtm";
+            speed=0.2;
+            looped=0;
+            connectTo[]={"STB73_VT37X_Pilot",1};
+            interpolateTo[]={"KIA_Pilot_Plane_Fighter",1};
+            variantsAI[]={"STB73_VT37X_Pilot",1};
+            variantsPlayer[]={"STB73_VT37X_Pilot",1};
+            variantAfter[]={5,5,5};
+            useIdles=0;
+            leftHandIKCurve[]={0};
+            rightHandIKCurve[]={0};
+        };
+        class STB73_VT37X_Gunner: Crew
+        {
+            file="\z\73STB\addons\vehicles\data\VT37X\ANIM\vt37x_gunner_idle.rtm";
+            speed=0.09;
+            interpolateTo[]={"KIA_Pilot_Plane_Fighter",1};
+            leftHandIKCurve[]={0};
+            rightHandIKCurve[]={0};
+        };
+        class STB73_VT37X_Eject: Crew
+        {
+            file="\z\73STB\addons\vehicles\data\VT37X\ANIM\vt37x_eject.rtm";
+            speed=1;
+            interpolateTo[]={"KIA_Pilot_Plane_Fighter_Ejection",1};
+            leaning="empty";
+            leftHandIKCurve[]={0};
+            rightHandIKCurve[]={0};
+        };
+    };
+};

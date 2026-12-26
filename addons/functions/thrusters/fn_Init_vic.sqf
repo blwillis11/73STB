@@ -4,6 +4,7 @@ private ["_configs", "_vehicle", "_type", "_icon", "_liveriesData", "_data", "_t
 if (isDedicated) exitWith {};
 
 STB73_ThrusterMultiplier = 20;
+addMissionEventHandler ["EachFrame", {call STB73_fnc_HoverAssist}];
 
 ["73rd Vehicles", "STB73_Vehicles_ThrustersUp", ["Thrusters Up", "Thrusters go up a tier (none > forward > afterburners)"], {
 	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
@@ -50,3 +51,26 @@ STB73_ThrusterMultiplier = 20;
 		hint "MANUAL FIRE ACTIVATED";
 	};
 }, {}, [nil, [false, false, false]]] call CBA_fnc_addKeybind;
+
+["73rd Vehicles", "STB73_Vehicles_VtolSwap", ["VTOL Mode Swap", "Swaps between hover and forward flight with one press"], {
+	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
+	private _vic = (vehicle _unit);
+	if (_vic == _unit or _unit != currentPilot _vic or !(_vic getVariable ["STB73_VtolSwap_Usable", false])) exitWith {};
+	[_vic] call STB73_fnc_VtolModeSwap;
+}, {}, [DIK_V, [false, false, false]]] call CBA_fnc_addKeybind;
+
+["73rd Vehicles", "STB73_Vehicles_SightLock", ["Gunner Sight Lock", "Holds the gunner sight on the spot you are aiming at, press again to free it"], {
+	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
+	private _vic = (vehicle _unit);
+	private _turret = _vic unitTurret _unit;
+	if (_vic == _unit or !(_turret isEqualTo [0]) or !(_vic getVariable ["STB73_VtolSwap_Usable", false])) exitWith {};
+	[_vic, _turret] call STB73_fnc_SightLock;
+}, {}, [DIK_V, [false, false, false]]] call CBA_fnc_addKeybind;
+
+["73rd Vehicles", "STB73_Vehicles_VT37X_Eject", ["VT-37X Eject", "Blows the canopy and fires the seats. In the seat: opens the parachute early"], {
+	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
+	private _vic = (vehicle _unit);
+	if (_vic isKindOf "STB73_VT37X_EjectionSeat") exitWith {_vic setVariable ["STB73_Release", true]};
+	if (_vic == _unit or !(_vic isKindOf "STB73_VT37X_Base") or {((getPos _vic) select 2) < 2 and {abs (speed _vic) < 15}}) exitWith {};
+	[_vic] call STB73_fnc_VT37XEject;
+}, {}, [DIK_V, [false, true, false]]] call CBA_fnc_addKeybind;
