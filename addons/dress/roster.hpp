@@ -1,5 +1,6 @@
 // Who wears which ribbons on the dress uniform. A change needs a mod update.
-// The website's awards are in roster_website.hpp. Entries here are for exceptions and win over it.
+// The website's awards are in roster_website.hpp, which tools/update_dress_roster.py makes on your PC (not in git, it has names).
+// Entries here are for exceptions and win over it.
 //
 // Copy the example, give the class any unique name and fill in:
 //   name     initial and last name, as in the player's TCP rank settings (upper or lower case does not matter)
