@@ -5,6 +5,7 @@ private _other = ["73rd Aux Mod", "TCP HUD - Tracker, health and DUI"];
 
 STB73_tcpHud_layoutVersion = 0;
 STB73_tcpHud_shownHealth = 1;
+STB73_tcpHud_barMovedTime = 0;
 STB73_tcpHud_nearby = [];
 STB73_tcpHud_nearbyTime = -1;
 STB73_tcpHud_duiHidden = false;
