@@ -35,12 +35,19 @@ if (diag_tickTime > STB73_tcpHud_nearbyTime + 0.5) then {
             private _icon = if (_x isEqualTo _person) then {
                 [_person] call STB73_tcpHud_fnc_getRoleIcon
             } else {
-                getText (configOf _x >> "icon")
+                private _name = getText (configOf _x >> "icon"); // a path, or a name from CfgVehicleIcons
+                if ("\" in _name) then {_name} else {getText (configFile >> "CfgVehicleIcons" >> _name)}
             };
             STB73_tcpHud_nearby pushBack [_x, _person, _color, _icon];
         };
     } forEach (_unit nearEntities [["Man", "Air", "Car", "Motorcycle", "Tank"], _range]);
 };
+
+private _group = _tracker getVariable ["STB73_tcpHud_symbolGroup", controlNull];
+private _symbols = _group getVariable ["STB73_tcpHud_symbols", []];
+private _used = 0;
+ctrlPosition _group params ["_groupX", "_groupY"];
+private _pixel = (safeZoneH min (safeZoneW / sqrt (16 / 9))) / 1080; // height of a pixel on a 1080p VISR
 
 {
     _x params ["_entity", "_person", "_color", "_icon"];
@@ -48,29 +55,40 @@ if (diag_tickTime > STB73_tcpHud_nearbyTime + 0.5) then {
 
     if (alive _person && {_distance <= _range} && {!isObjectHidden _entity}) then {
         private _onFoot = _entity isEqualTo _person;
-        private _size = 24 * ([1.5, 1] select _onFoot) * 25 / _range;
         private _dir = (_unit getDir _entity) - _viewDir;
         private _position = [_distance * sin _dir, _distance * cos _dir, 0];
         private _angle = getDir _entity - _viewDir;
 
         if (TCP_VISR_MOTIONTRACKER_ICONS) then {
-            if (_onFoot) then {
-                // Larger than TCP's blips so the role can be read, on a dark
-                // backing so TCP's own blip does not show through the symbol
-                _size = _size * 2;
-                _tracker drawIcon ["\a3\ui_f\data\map\vehicleicons\iconMan_ca.paa", [0, 0.1, 0.1, 1], _position, _size, _size, _angle];
-            };
-        } else {
-            _icon = "TCP_iconCircle";
-        };
+            // Picture controls, as drawIcon leaves jagged edges at this size. New ones are made by updateTracker
+            if (_used >= count _symbols) exitWith {};
+            private _pictures = _symbols select _used;
+            _used = _used + 1;
 
-        _tracker drawIcon [
-            _icon,
-            _color,
-            _position,
-            _size,
-            _size,
-            _angle
-        ];
+            private _size = 30 * sqrt (50 / _range) * _pixel;
+            (_tracker ctrlMapWorldToScreen _position) params ["_screenX", "_screenY"];
+            {
+                // A dark outline, which also keeps TCP's own blip from showing through, and the symbol
+                _x params ["_picture", "_scale"];
+                private _height = _size * _scale;
+                private _width = _height * 0.75; // square on screen
+                _picture ctrlSetPosition [_screenX - _groupX - _width / 2, _screenY - _groupY - _height / 2, _width, _height];
+                _picture ctrlSetAngle [_angle, 0.5, 0.5, false];
+                _picture ctrlCommit 0;
+                _picture ctrlShow true;
+            } forEach _pictures;
+
+            // Vehicle icons have too much fine detail for an outline
+            _pictures select 0 select 0 ctrlSetText (["", "\a3\ui_f\data\map\vehicleicons\iconMan_ca.paa"] select _onFoot);
+            _pictures select 1 select 0 ctrlSetText _icon;
+            _pictures select 1 select 0 ctrlSetTextColor _color;
+        } else {
+            private _size = 24 * ([1.5, 1] select _onFoot) * 25 / _range;
+            _tracker drawIcon ["TCP_iconCircle", _color, _position, _size, _size, _angle];
+        };
     };
 } forEach STB73_tcpHud_nearby;
+
+for "_i" from _used to count _symbols - 1 do {
+    {_x select 0 ctrlShow false} forEach (_symbols select _i);
+};
