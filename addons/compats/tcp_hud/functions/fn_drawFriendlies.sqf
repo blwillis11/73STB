@@ -1,7 +1,7 @@
 /*
  * Draws squad members and units on the player's side on TCP's motion tracker,
  * whether or not they move. TCP only draws what moves or fires, so this covers
- * its blips, with the same size and position maths.
+ * its blips, with the same position maths. People show their role, as in the squad list.
  *
  * Arguments: 0: Friendlies layer <CONTROL>
  * Return: None
@@ -30,31 +30,47 @@ if (diag_tickTime > STB73_tcpHud_nearbyTime + 0.5) then {
                 TCP_VISR_MOTIONTRACKER_FRIEND_COLOR
             });
             _color set [3, 1];
-            STB73_tcpHud_nearby pushBack [_x, _person, _color];
+
+            // People on foot show their role, vehicles their own icon
+            private _icon = if (_x isEqualTo _person) then {
+                [_person] call STB73_tcpHud_fnc_getRoleIcon
+            } else {
+                getText (configOf _x >> "icon")
+            };
+            STB73_tcpHud_nearby pushBack [_x, _person, _color, _icon];
         };
     } forEach (_unit nearEntities [["Man", "Air", "Car", "Motorcycle", "Tank"], _range]);
 };
 
 {
-    _x params ["_entity", "_person", "_color"];
+    _x params ["_entity", "_person", "_color", "_icon"];
     private _distance = _unit distance _entity;
 
     if (alive _person && {_distance <= _range} && {!isObjectHidden _entity}) then {
-        private _icon = if (TCP_VISR_MOTIONTRACKER_ICONS) then {
-            getText (configOf _entity >> "icon")
-        } else {
-            "TCP_iconCircle"
-        };
-        private _size = 24 * ([1.5, 1] select (_entity isKindOf "CAManBase")) * 25 / _range;
+        private _onFoot = _entity isEqualTo _person;
+        private _size = 24 * ([1.5, 1] select _onFoot) * 25 / _range;
         private _dir = (_unit getDir _entity) - _viewDir;
+        private _position = [_distance * sin _dir, _distance * cos _dir, 0];
+        private _angle = getDir _entity - _viewDir;
+
+        if (TCP_VISR_MOTIONTRACKER_ICONS) then {
+            if (_onFoot) then {
+                // Larger than TCP's blips so the role can be read, on a dark
+                // backing so TCP's own blip does not show through the symbol
+                _size = _size * 2;
+                _tracker drawIcon ["\a3\ui_f\data\map\vehicleicons\iconMan_ca.paa", [0, 0.1, 0.1, 1], _position, _size, _size, _angle];
+            };
+        } else {
+            _icon = "TCP_iconCircle";
+        };
 
         _tracker drawIcon [
             _icon,
             _color,
-            [_distance * sin _dir, _distance * cos _dir, 0],
+            _position,
             _size,
             _size,
-            getDir _entity - _viewDir
+            _angle
         ];
     };
 } forEach STB73_tcpHud_nearby;

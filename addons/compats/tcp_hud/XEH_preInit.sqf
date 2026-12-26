@@ -18,7 +18,7 @@ private _fnc_rebuild = {STB73_tcpHud_layoutVersion = STB73_tcpHud_layoutVersion 
     _squad, true, 0] call CBA_fnc_addSetting;
 
 ["STB73_tcpHud_showHeartRate", "CHECKBOX",
-    ["Show heart rate number", "Adds each member's ACE heart rate next to the distance. The symbol turns yellow when it is abnormal."],
+    ["Show heart rate number", "Adds each member's ACE heart rate next to the distance. The numbers turn yellow when it is abnormal."],
     _squad, false, 0] call CBA_fnc_addSetting;
 
 ["STB73_tcpHud_maxMembers", "SLIDER",
@@ -42,7 +42,7 @@ private _fnc_rebuild = {STB73_tcpHud_layoutVersion = STB73_tcpHud_layoutVersion 
     _squad, [0.5, 2, 1, 2], 0, _fnc_rebuild] call CBA_fnc_addSetting;
 
 ["STB73_tcpHud_trackFriendlies", "CHECKBOX",
-    ["Always track friendlies", "Shows squad members and units on your side on the motion tracker even when they stand still. Squad members use their ACE team colour."],
+    ["Always track friendlies", "Shows squad members and units on your side on the motion tracker even when they stand still. Squad members use their ACE team colour. With TCP's Motion Tracker Icons on, people show their role symbol."],
     _other, true, 0] call CBA_fnc_addSetting;
 
 ["STB73_tcpHud_syncHealth", "CHECKBOX",

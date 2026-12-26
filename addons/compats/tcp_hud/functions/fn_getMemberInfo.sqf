@@ -2,10 +2,11 @@
  * Reads everything the squad list shows about one squad member.
  *
  * Arguments: 0: Squad member <OBJECT>, 1: Viewing unit <OBJECT>, 2: HUD text colour <ARRAY>
- * Return: [name, team colour, icon, icon colour, detail text] <ARRAY>
+ * Return: [name, team colour, icon, icon colour, detail text, detail colour] <ARRAY>
  */
 params ["_member", "_viewer", "_hudColor"];
 
+private _teamColor = [_member] call STB73_tcpHud_fnc_getTeamColor;
 private _heartRate = round (_member getVariable ["ace_medical_heartRate", 80]);
 
 // The HUD only knows that the heart has stopped, so the dead look the same as cardiac arrest
@@ -18,8 +19,7 @@ private _statusIcon = "\z\73STB\addons\compats\tcp_hud\data\status_%1_ca.paa";
     case (_noPulse): {[format [_statusIcon, "arrest"], [1, 0.15, 0.15, 1]]};
     case (_member getVariable ["ACE_isUnconscious", false]
         || {lifeState _member == "INCAPACITATED"}): {[format [_statusIcon, "unconscious"], [1, 0.5, 0, 1]]};
-    case (_heartRate < 50 || _heartRate > 120): {[[_member] call STB73_tcpHud_fnc_getRoleIcon, [1, 0.9, 0.2, 1]]};
-    default {[[_member] call STB73_tcpHud_fnc_getRoleIcon, _hudColor]};
+    default {[[_member] call STB73_tcpHud_fnc_getRoleIcon, _teamColor]};
 }) params ["_icon", "_iconColor"];
 
 private _distance = _viewer distance _member;
@@ -34,8 +34,10 @@ if (STB73_tcpHud_showHeartRate) then {
 
 [
     [_member] call ace_common_fnc_getName,
-    [_member] call STB73_tcpHud_fnc_getTeamColor,
+    _teamColor,
     _icon,
     _iconColor,
-    _detail
+    _detail,
+    // Yellow for an abnormal heart rate. The symbol keeps the team colour, as there is a yellow team
+    [_hudColor, [1, 0.9, 0.2, 1]] select (!_noPulse && {_heartRate < 50 || _heartRate > 120})
 ]
