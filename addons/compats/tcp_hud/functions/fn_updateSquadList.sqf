@@ -38,7 +38,7 @@ private _hudColor = ctrlTextColor ((_display displayCtrl 300) controlsGroupCtrl 
 
 {
     (_rows select _forEachIndex) params ["_iconControl", "_nameControl", "_detailControl"];
-    ([_x, _unit, _hudColor] call STB73_tcpHud_fnc_getMemberInfo) params ["_name", "_teamColor", "_icon", "_iconColor", "_detail"];
+    ([_x, _unit, _hudColor] call STB73_tcpHud_fnc_getMemberInfo) params ["_name", "_teamColor", "_icon", "_iconColor", "_detail", "_detailColor"];
 
     _iconControl ctrlSetText _icon;
     _iconControl ctrlSetTextColor _iconColor;
@@ -47,7 +47,7 @@ private _hudColor = ctrlTextColor ((_display displayCtrl 300) controlsGroupCtrl 
     _nameControl ctrlSetTextColor _teamColor;
     _detailControl ctrlSetFontHeight (_fullHeight * 0.9);
     _detailControl ctrlSetText _detail;
-    _detailControl ctrlSetTextColor _hudColor;
+    _detailControl ctrlSetTextColor _detailColor;
 
     // Measured at full size, as text does not shrink evenly. Columns only grow, so they do not wobble as distances change
     private _column = floor (_forEachIndex / _perColumn);

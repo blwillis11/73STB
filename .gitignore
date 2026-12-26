@@ -10,3 +10,6 @@ pngs
 
 # Member names and awards, made by tools/update_dress_roster.py. The repo is public, so never commit it
 addons/dress/roster_website.hpp
+
+# Archives made by hemtt release
+releases/

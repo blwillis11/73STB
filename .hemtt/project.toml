@@ -10,6 +10,9 @@ include = [
     "logo_co.paa",
 ]
 
+[hemtt.publish]
+changelog = "CHANGELOG.md"
+
 [hemtt.launch.default]
 workshop = [
     "450814997",  # CBA_A3
@@ -50,5 +53,6 @@ mission = "73rdTesting.flat_green_terrain"
 
 [version]
 path = "addons/main/script_version.hpp"
+git_hash = 0
 [files]
 exclude = ["**/*.png"] # source images, the game only uses the .paa files
