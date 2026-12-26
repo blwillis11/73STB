@@ -1,0 +1,171 @@
+/*
+ * Sets the name plate, rank and ribbons on a unit that wears the 73rd dress uniform.
+ * Name and rank come from the TCP rank settings, ribbons and badge from roster.hpp.
+ *
+ * Parameter(s):
+ *  0: OBJECT - Unit, must be local
+ *
+ * Example:
+ * [player] call STB73_fnc_dressUpdate;
+ */
+
+params [["_unit", objNull, [objNull]]];
+if (isNull _unit || {!local _unit}) exitWith {};
+
+private _uniformCfg = configFile >> "CfgWeapons" >> uniform _unit;
+if (getNumber (_uniformCfg >> "STB73_isDress") != 1) exitWith {
+	// another uniform, forget the last state so putting the dress uniform back on fills it again
+	if (!isNil {_unit getVariable "STB73_dressState"}) then {_unit setVariable ["STB73_dressState", nil]};
+};
+
+private _isPlayer = isPlayer _unit;
+
+// --- Name, same source as the TCP vest and helmet decals
+private _name = if (_isPlayer) then {
+	missionNamespace getVariable ["TCP_RANKS_NAME", ""]
+} else {
+	private _parts = (name _unit) splitString " ";
+	if (_parts isEqualTo []) then {""} else {_parts select (count _parts - 1)}
+};
+_name = toUpper (((_name splitString """") joinString "") select [0, 20]);
+
+// --- Branch and pay grade
+private _ranksCfg = configFile >> "CfgTCPRanks";
+private _affiliation = "None";
+private _grade = "None";
+if (_isPlayer) then {
+	_affiliation = missionNamespace getVariable ["TCP_RANKS_AFFILIATION", "None"];
+	_grade = missionNamespace getVariable [format ["TCP_RANKS_PAYGRADE_%1", _affiliation], "None"];
+} else {
+	private _faction = faction _unit;
+	{
+		if (configName _x in _faction) exitWith {_affiliation = configName _x};
+	} forEach ("true" configClasses _ranksCfg);
+	_grade = switch (rank _unit) do {
+		case "PRIVATE": {"E2"};
+		case "CORPORAL": {"E4"};
+		case "SERGEANT": {"E5"};
+		case "LIEUTENANT": {"O2"};
+		case "CAPTAIN": {"O3"};
+		case "MAJOR": {"O4"};
+		case "COLONEL": {"O6"};
+		default {"None"};
+	};
+};
+
+// --- The rank decides where it goes, not the uniform: officers on the shoulder straps, enlisted on the sleeves
+private _isOfficer = (_grade select [0, 1]) in ["O", "W"];
+//     Chevrons are dark on the white Navy jacket. Its shoulder boards are white too, so officer pins there get a dark rim
+private _dark = !_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1};
+private _dressRanks = configFile >> "CfgSTB73Dress" >> (["Ranks", "RanksDark"] select _dark);
+private _rankTexture = getText (_dressRanks >> ([_affiliation, "Officer"] select _isOfficer) >> _grade);
+if (_rankTexture isEqualTo "") then {
+	_rankTexture = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> (["white", "black"] select _dark));
+};
+
+// --- Roster entry, a Steam ID wins over a name
+private _entry = configNull;
+if (_isPlayer) then {
+	private _uid = getPlayerUID _unit;
+	private _roster = "true" configClasses (configFile >> "CfgSTB73Dress" >> "Roster");
+	private _index = _roster findIf {private _id = getText (_x >> "uid"); _id isNotEqualTo "" && {_id isEqualTo _uid}};
+	if (_index < 0 && {_name isNotEqualTo ""}) then {
+		// "B. Smith" and "Bob Smith" both become ["B", "SMITH"], "Smith" becomes ["", "SMITH"]
+		private _split = {
+			private _words = (toUpper _this) splitString " .";
+			private _last = _words param [((count _words) - 1) max 0, ""];
+			[if (count _words > 1) then {(_words select 0) select [0, 1]} else {""}, _last]
+		};
+		(_name call _split) params ["_initial", "_last"];
+		// Without an initial the last name is enough, unless the website has two people with it
+		_index = _roster findIf {
+			((getText (_x >> "name")) call _split) params ["_entryInitial", "_entryLast"];
+			getText (_x >> "uid") isEqualTo ""
+			&& {_entryLast isNotEqualTo "" && {_entryLast isEqualTo _last}}
+			&& {_entryInitial isEqualTo _initial || {
+				(_entryInitial isEqualTo "" || {_initial isEqualTo ""}) && {getNumber (_x >> "shared") == 0}
+			}}
+		};
+	};
+	if (_index >= 0) then {_entry = _roster select _index};
+};
+
+private _font = missionNamespace getVariable ["TCP_RANKS_FONT", "Default"];
+if (_font isEqualTo "Default") then {_font = "IndustryBold"};
+
+// --- The loadout event also comes for every shot, only go on when something is different.
+//     The container is part of it because a respawn or a new uniform starts with empty textures
+private _state = [uniformContainer _unit, uniform _unit, _name, _font, _isOfficer, _rankTexture, _affiliation, _entry];
+if (_state isEqualTo (_unit getVariable ["STB73_dressState", []])) exitWith {};
+_unit setVariable ["STB73_dressState", _state];
+
+private _textures = createHashMap;
+
+private _vehicleCfg = configFile >> "CfgVehicles" >> getText (_uniformCfg >> "ItemInfo" >> "uniformClass");
+
+// --- Name plate, the text shrinks after 10 letters like on the TCP decals
+private _plate = "";
+private _text = "";
+if (_name isNotEqualTo "") then {
+	private _size = (0.2 - ((count toArray _name) max 10 - 10) * 0.01) max 0.1;
+	_plate = getArray (_vehicleCfg >> "hiddenSelectionsTextures") select 0;
+	_text = format ["#(rgb,512,256,3)text(1,1,%1,%2,""#44444400"",""#C9C9C5FC"",""%3"")", _font, _size, _name];
+};
+_textures set ["nameplate", _plate];
+_textures set ["nameplate_text", _text];
+
+_textures set ["rank_sleeve", ""];
+_textures set ["rank_shoulder", ""];
+_textures set [["rank_sleeve", "rank_shoulder"] select _isOfficer, _rankTexture];
+// The Navy jacket shows every rank on the collar as well, white TCP art would not show up there
+private _collar = _rankTexture;
+if (_isOfficer) then {
+	_collar = getText (configFile >> "CfgSTB73Dress" >> "RanksCollar" >> _grade);
+	if (_collar isEqualTo "") then {_collar = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "black")};
+};
+_textures set ["rank_collar", _collar];
+if (_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1}) then {_textures set ["rank_shoulder", _collar]};
+// Sleeve stripes show the officer's rank, enlisted ranks have no entry and stay without
+_textures set ["cuff_stripes", getText (configFile >> "CfgSTB73Dress" >> "CuffStripes" >> _grade)];
+
+// --- Ribbons, three in a row. The highest award is top left, the rest follow left to right, then down.
+//     The last row always sits right above the name plate
+for "_i" from 1 to 21 do {
+	_textures set [format ["ribbon_%1%2", ["", "0"] select (_i < 10), _i], ""];
+};
+private _wanted = (getArray (_entry >> "awards")) apply {toLower _x};
+private _awards = ("true" configClasses (configFile >> "CfgSTB73Dress" >> "Awards")) select {toLower configName _x in _wanted};
+if (count _awards > 21) then {_awards resize 21};
+private _first = (7 - ceil (count _awards / 3)) * 3 + 1;
+{
+	private _slot = _first + _forEachIndex;
+	_textures set [format ["ribbon_%1%2", ["", "0"] select (_slot < 10), _slot], getText (_x >> "texture")];
+} forEach _awards;
+
+// --- Silver chest pin of the wearer's branch, everyone wears it unless the roster says 0
+private _pin = "";
+if (!isNumber (_entry >> "badge") || {getNumber (_entry >> "badge") > 0}) then {
+	private _pins = configFile >> "CfgSTB73Dress" >> "BranchPins";
+	_pin = getText (_pins >> _affiliation);
+	if (_pin isEqualTo "") then {
+		// Branches that are not listed are found by the name TCP shows for them
+		private _branch = toLower getText (_ranksCfg >> _affiliation >> "displayName");
+		private _key = switch (true) do {
+			case ("intel" in _branch): {"UNSC_ONI"};
+			case ("marine" in _branch): {"UNSC_MC"};
+			case ("navy" in _branch): {"UNSC_NC"};
+			case ("army" in _branch): {"Army"};
+			case ("air force" in _branch): {"AirForce"};
+			default {"Default"};
+		};
+		_pin = getText (_pins >> _key);
+	};
+};
+_textures set ["chest_badge", _pin];
+
+private _selections = getArray (_vehicleCfg >> "hiddenSelections");
+{
+	if (_x in _textures) then {
+		_unit setObjectTextureGlobal [_forEachIndex, _textures get _x];
+	};
+} forEach _selections;
