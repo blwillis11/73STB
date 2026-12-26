@@ -9,9 +9,9 @@
 }, true, [], true] call CBA_fnc_addClassEventHandler;
 
 ["CAManBase", "SlotItemChanged", {
-	params ["_unit", "", "_slot", "_assigned"];
-	if !(_slot in [605, 801]) exitWith {};    // headgear and uniform
-	if (!_assigned || {!local _unit}) exitWith {};
+	// every slot, also when something is taken off: changing the cap resets the textures of the uniform
+	params ["_unit"];
+	if (!local _unit) exitWith {};
 	[{_this call STB73_fnc_dressUpdate}, [_unit]] call CBA_fnc_execNextFrame;
 }] call CBA_fnc_addClassEventHandler;
 

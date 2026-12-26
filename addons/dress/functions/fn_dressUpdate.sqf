@@ -55,11 +55,25 @@ private _font = missionNamespace getVariable ["TCP_RANKS_FONT", "Default"];
 if (_font isEqualTo "Default") then {_font = "IndustryBold"};
 
 // --- The loadout event also comes for every shot, so stop here when nothing changed, before the roster is searched.
-//     The container is part of it because a respawn or a new uniform starts with the textures from the config
+//     The container is part of it because a respawn or a new uniform starts with the textures from the config.
+//     The other gear is part of it because Arma puts the config textures back a moment after the headgear changes
 private _container = uniformContainer _unit;
-private _state = [_container, uniform _unit, _name, _font, _affiliation, _grade, getPlayerUID _unit];
-private _lastState = _unit getVariable ["STB73_dressState", []];
-if (_state isEqualTo _lastState) exitWith {};
+private _state = [
+	_container, uniform _unit, _name, _font, _affiliation, _grade, getPlayerUID _unit,
+	headgear _unit, vest _unit, backpack _unit, goggles _unit, hmd _unit
+];
+private _plain = {
+	private _path = toLower _this;
+	if (_path select [0, 1] isEqualTo "\") then {_path select [1]} else {_path}
+};
+private _shown = (getObjectTextures _unit) apply {_x call _plain};
+(_unit getVariable ["STB73_dressState", [[], [], []]]) params ["_lastState", "_lastKeys", "_lastShown"];
+private _isSame = _state isEqualTo _lastState;
+//     A difference that was already there last time is not sent again, so nothing can repeat with every shot
+if (_isSame && {
+	_shown isEqualTo _lastShown
+	|| {(_lastKeys findIf {(_shown param [_x select 0, "?"]) isNotEqualTo (_x select 1)}) < 0}
+}) exitWith {};
 
 // --- The rank decides where it goes, not the uniform: officers on the shoulder straps, enlisted on the sleeves
 private _isOfficer = (_grade select [0, 1]) in ["O", "W"];
@@ -151,23 +165,25 @@ _textures set ["chest_badge", _pin];
 // --- Only send what is different from what the unit already shows. A new uniform starts with the config textures on
 //     every machine, so there everything that is not from the config is sent as well.
 //     setObjectTextureGlobal also reaches players who join later
-private _plain = {
-	private _path = toLower _this;
-	if (_path select [0, 1] isEqualTo "\") then {_path select [1]} else {_path}
-};
 private _isNew = _container isNotEqualTo (_lastState param [0, objNull]);
-private _shown = getObjectTextures _unit;
 private _default = getArray (_vehicleCfg >> "hiddenSelectionsTextures");
+private _keys = [];
 {
 	if (_x in _textures) then {
 		private _texture = _textures get _x;
 		private _key = _texture call _plain;
+		_keys pushBack [_forEachIndex, _key];
 		if (
-			_key isNotEqualTo ((_shown param [_forEachIndex, "?"]) call _plain)
+			_key isNotEqualTo (_shown param [_forEachIndex, "?"])
 			|| {_isNew && {_key isNotEqualTo ((_default param [_forEachIndex, ""]) call _plain)}}
 		) then {
 			_unit setObjectTextureGlobal [_forEachIndex, _texture];
 		};
 	};
 } forEach getArray (_vehicleCfg >> "hiddenSelections");
-_unit setVariable ["STB73_dressState", _state];
+_unit setVariable ["STB73_dressState", [_state, _keys, [[], _shown] select _isSame]];
+
+// --- Look again after Arma has put the config textures back. Nothing is sent when they are still right
+if (!_isSame) then {
+	{[{_this call STB73_fnc_dressUpdate}, [_unit], _x] call CBA_fnc_waitAndExecute} forEach [0.5, 2];
+};
