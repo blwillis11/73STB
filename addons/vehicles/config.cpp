@@ -36,6 +36,7 @@ class CfgPatches {
             "STB73_F29_Nandao_VTOL",
             "STB73_VT37X",
             "STB73_VT37X_CAS",
+            "STB73_VT37X_EW",
             "STB73_YSS_1000_A_VTOL_Single",
             "STB73_Shortsword_01_F",
             "STB73_JT_RM2_Longsword_dynamicLoadout_F",

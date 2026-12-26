@@ -83,6 +83,8 @@ class CfgFunctions{
             class VT37XDisplays { file = "z\73STB\addons\functions\vt37x\fn_VT37XDisplays.sqf"; description = "VT-37X - live cockpit screens"; };
             class VT37XStore { file = "z\73STB\addons\functions\vt37x\fn_VT37XStore.sqf"; description = "VT-37X - stores leave from their own rack"; };
             class HoverAssist { file = "z\73STB\addons\functions\vt37x\fn_HoverAssist.sqf"; description = "VT-37X - steady nose in hover"; };
+            class VT37XJammer { file = "z\73STB\addons\functions\vt37x\fn_VT37XJammer.sqf"; description = "VT-37X EW - jammer pods"; };
+            class VT37XJammerToggle { file = "z\73STB\addons\functions\vt37x\fn_VT37XJammerToggle.sqf"; description = "VT-37X EW - jammer on or off"; };
             class LiftFan { file = "z\73STB\addons\functions\vt37x\fn_LiftFan.sqf"; description = "VT-37X - lift fan"; };
             class VT37XEject { file = "z\73STB\addons\functions\vt37x\fn_VT37XEject.sqf"; description = "VT-37X - ejection"; };
             class VT37XEjectSeat { file = "z\73STB\addons\functions\vt37x\fn_VT37XEjectSeat.sqf"; description = "VT-37X - one ejection seat"; };

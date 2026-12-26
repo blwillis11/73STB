@@ -16,8 +16,11 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 	// the single-seat CAS version has no turret: its gun is fixed and belongs to the pilot
 	private _fixed = allTurrets _vic isEqualTo [];
 	private _gunName = ["gatling_30mm_VTOL_02", "Gatling_30mm_Plane_CAS_01_F"] select _fixed;
-	private _stores = [["_30mm_", [500, 1000] select _fixed], ["80mm_rockets", 38], ["scalpel", 8], ["AAA_missiles", 4], ["2Rnd_Bombs", 2], ["CMFlare", 168]];
-	private _weapons = createHashMapFromArray [["gatling_30mm_VTOL_02", [0, "CANNON 30 MM"]], ["Gatling_30mm_Plane_CAS_01_F", [0, "CANNON 30 MM"]], ["rockets_Skyfire", [1, "ROCKETS"]], ["missiles_SCALPEL", [2, "ANTI-TANK MISSILES"]], ["missiles_ASRAAM", [3, "AIR-TO-AIR MISSILES"]], ["STB73_VT37X_Bombs", [4, "GUIDED BOMBS"]], ["CMFlareLauncher", [5, "FLARES"]], ["Laserdesignator_mounted", [9, "LASER"]], ["Laserdesignator_pilotCamera", [9, "LASER"]]];
+	// the EW version shows its jammers in the rows of the stores it does not carry
+	private _ew = isClass ((configOf _vic) >> "UserActions" >> "STB73_VT37X_JammerOn");
+	private _emp = "WNZ_EMP_DAGR" in (_vic weaponsTurret [-1]);
+	private _stores = [["_30mm_", [500, 1000] select _fixed], [["80mm_rockets", "EMPDAGR"] select _emp, 38], ["scalpel", 8], ["AAA_missiles", 4], ["2Rnd_Bombs", 2], ["CMFlare", 168]];
+	private _weapons = createHashMapFromArray [["gatling_30mm_VTOL_02", [0, "CANNON 30 MM"]], ["Gatling_30mm_Plane_CAS_01_F", [0, "CANNON 30 MM"]], ["rockets_Skyfire", [1, "ROCKETS"]], ["WNZ_EMP_DAGR", [1, "EMP ROCKETS"]], ["missiles_SCALPEL", [2, "ANTI-TANK MISSILES"]], ["missiles_ASRAAM", [3, "AIR-TO-AIR MISSILES"]], ["STB73_VT37X_Bombs", [4, "GUIDED BOMBS"]], ["CMFlareLauncher", [5, "FLARES"]], ["Laserdesignator_mounted", [9, "LASER"]], ["Laserdesignator_pilotCamera", [9, "LASER"]]];
 
 	while {!isNull _vic} do {
 		waitUntil {sleep 0.5; isNull _vic || {alive _vic && {(call _me) in _vic}}};
@@ -202,6 +205,14 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 					[50 + _forEachIndex, (_n / _max) min 1] call _u;
 					[12 + _forEachIndex, str _n] call _t;
 				} forEach _stores;
+				private _jam = _ew && {_vic getVariable ["STB73_Jammer", false]};
+				if (_ew) then {
+					private _drones = _jam && {!isNil "crowsEW_main_jamMap"} && {(crowsEW_main_jamMap getOrDefault [netId _vic, []]) param [3, false]};	// that mod only jams in multiplayer
+					[52, parseNumber _jam] call _u;
+					[14, ["OFF", "ON"] select _jam] call _t;
+					[54, parseNumber _drones] call _u;
+					[16, ["OFF", "ON"] select _drones] call _t;
+				};
 				(_weapons getOrDefault [_vic currentWeaponTurret [-1], [9, "NONE"]]) params ["_i", "_name"];
 				[56, _i] call _u;
 				[18, _name] call _t;
@@ -227,13 +238,15 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 					[1, "GEAR IS UP"],
 					[1, "ENGINE DAMAGE"],
 					[2, "HULL CRITICAL"],
-					[2, "MISSILE INCOMING"]
+					[2, "MISSILE INCOMING"],
+					[0, "JAMMING"]
 				] select (switch (true) do {
 					case (time - (_vic getVariable ["STB73_MissileTime", -99]) < 6): {5};
 					case (_hull < 0.4): {4};
 					case (_left min _right < 0.7): {3};
 					case (_gear < 0.05 && {_agl < 12} && {_speed < 150} && {_vel select 2 < -0.3}): {2};
 					case (fuel _vic < 0.15): {1};
+					case _jam: {6};
 					default {0};
 				})) params ["_level", "_warn"];
 				[49, _level] call _u;

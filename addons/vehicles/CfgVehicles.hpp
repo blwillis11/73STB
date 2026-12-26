@@ -36,6 +36,7 @@ class CfgVehicles {
     #include "data\VT37X_eject.hpp"
     #include "data\VT37X.hpp"
     #include "data\VT37X_cas.hpp"
+    #include "data\VT37X_ew.hpp"
     #include "data\Drone.hpp"
     #include "data\Aquatic.hpp"
     #include "data\Utility.hpp"

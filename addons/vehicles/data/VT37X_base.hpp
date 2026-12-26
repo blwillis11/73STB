@@ -269,6 +269,14 @@ class STB73_VT37X_Base: VTOL_02_base_F
             {
                 initAngleX=-6; minAngleX=-65; maxAngleX=85; initAngleY=0; minAngleY=-150; maxAngleY=150; initFov=0.75; minFov=0.25; maxFov=1.25; minMoveX=-0.15; maxMoveX=0.15; minMoveY=-0.05; maxMoveY=0.1; minMoveZ=-0.1; maxMoveZ=0.15;
             };
+            class OpticsOut
+            {
+                class Monocular
+                {
+                    initAngleX=-6; minAngleX=-65; maxAngleX=85; initAngleY=0; minAngleY=-150; maxAngleY=150; initFov=0.75; minFov=0.25; maxFov=1.25;
+                    gunnerOpticsModel=""; gunnerOpticsEffect[]={}; visionMode[]={"Normal","NVG"};
+                };
+            };
             class OpticsIn
             {
                 class Wide
