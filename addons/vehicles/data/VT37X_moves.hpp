@@ -19,6 +19,25 @@ class CfgMagazines
         author="73rd STB";
         count=2;
     };
+    class magazine_Fighter01_Gun20mm_AA_x450;
+    class STB73_VT37X_600Rnd_20mm: magazine_Fighter01_Gun20mm_AA_x450
+    {
+        author="73rd STB"; displayName="20 mm"; count=600;
+    };
+    class magazine_Missile_AMRAAM_D_x1;
+    class STB73_VT37X_6Rnd_LRM: magazine_Missile_AMRAAM_D_x1
+    {
+        author="73rd STB"; displayName="LRM-7 long-range missile"; displayNameShort="LRM-7"; ammo="STB73_VT37X_LRM7"; count=6;
+    };
+};
+class CfgAmmo
+{
+    class ammo_Missile_AMRAAM_D;
+    class STB73_VT37X_LRM7: ammo_Missile_AMRAAM_D
+    {
+        model="\z\73STB\addons\vehicles\data\VT37X\CAP\VT37X_LRM7.p3d";
+        proxyShape="\z\73STB\addons\vehicles\data\VT37X\CAP\VT37X_LRM7.p3d";
+    };
 };
 class CfgMovesBasic
 {

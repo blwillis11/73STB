@@ -97,7 +97,12 @@ private _top = safeZoneY + (_spot select 0) / 1080 * _visrHeight + STB73_tcpHud_
     private _detailWidth = ctrlTextWidth _detailControl;
     _columnEnd = _columnEnd max (_detailX + _detailWidth + _height * 0.3);
 
-    _iconControl ctrlSetPosition [_x0, _y0, _iconWidth, _height];
+    // The base game's role symbols have empty space around them, so draw them larger than the status icons
+    private _grow = [0, 0.15] select ("vehicleicons" in ctrlText _iconControl);
+    _iconControl ctrlSetPosition [
+        _x0 - _iconWidth * _grow, _y0 - _height * _grow,
+        _iconWidth * (1 + 2 * _grow), _height * (1 + 2 * _grow)
+    ];
     _nameControl ctrlSetPosition [_x0 + _iconWidth, _y0, _nameWidth, _height];
     _detailControl ctrlSetPosition [_detailX, _y0, _detailWidth, _height];
     {_x ctrlCommit 0} forEach _x;

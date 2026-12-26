@@ -11,6 +11,7 @@ private _kind = switch (_weapon) do {
 	case "missiles_SCALPEL": {["agm", 8]};
 	case "missiles_ASRAAM": {["aam", 4]};
 	case "STB73_VT37X_Bombs": {["gbu", 2]};
+	case "STB73_VT37X_LRM": {["lrm", 6]};
 	default {[]};
 };
 if (_kind isEqualTo []) exitWith {};

@@ -14,8 +14,12 @@ private _fullWidth = ctrlPosition _bar select 2;
 if (_fullWidth <= 0) exitWith {};
 private _shown = (ctrlPosition (_bar controlsGroupCtrl 501) select 2) / _fullWidth;
 
-// Still moving: leave TCP's fill animation to finish first
-if (_shown != STB73_tcpHud_shownHealth) exitWith {STB73_tcpHud_shownHealth = _shown};
+// Leave TCP's fill animation to finish first. It moves the bar once per TCP refresh rate, so wait longer than that
+if (_shown != STB73_tcpHud_shownHealth) exitWith {
+    STB73_tcpHud_shownHealth = _shown;
+    STB73_tcpHud_barMovedTime = time;
+};
+if (time < STB73_tcpHud_barMovedTime + TCP_VISR_REFRESHRATE + 0.2) exitWith {};
 
 // Pain the player feels, so painkillers count as treatment
 private _pain = (_unit getVariable ["ace_medical_pain", 0]) - (_unit getVariable ["ace_medical_painSuppress", 0]);

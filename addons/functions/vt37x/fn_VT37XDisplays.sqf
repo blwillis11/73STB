@@ -15,12 +15,23 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 	private _t = {if ((_txts getOrDefault [_this select 0, 0]) isNotEqualTo (_this#1)) then {_txts set _this; _vic setUserMFDText _this}};
 	// the single-seat CAS version has no turret: its gun is fixed and belongs to the pilot
 	private _fixed = allTurrets _vic isEqualTo [];
+	// the CAP version's gun is fixed too, its back seat turns the search ball on the nose instead: that is what the camera and the angles follow
+	private _cap = "STB73_VT37X_Gun20" in (_vic weaponsTurret [-1]);
 	private _gunName = ["gatling_30mm_VTOL_02", "Gatling_30mm_Plane_CAS_01_F"] select _fixed;
+	// world direction of the gun, or of the search ball: that one has no barrel, so it is read from two points on the model
+	private _look = if (_cap) then {{
+		params ["_vic"];
+		(_vic modelToWorldVisualWorld (_vic selectionPosition ["Cannon_barrel_beg", "Memory"])) vectorFromTo (_vic modelToWorldVisualWorld (_vic selectionPosition ["Cannon_barrel_end", "Memory"]))
+	}} else {{
+		params ["_vic", "_gunName"];
+		_vic weaponDirection _gunName
+	}};
 	// the EW version shows its jammers in the rows of the stores it does not carry
 	private _ew = isClass ((configOf _vic) >> "UserActions" >> "STB73_VT37X_JammerOn");
 	private _emp = "WNZ_EMP_DAGR" in (_vic weaponsTurret [-1]);
 	private _stores = [["_30mm_", [500, 1000] select _fixed], [["80mm_rockets", "EMPDAGR"] select _emp, 38], ["scalpel", 8], ["AAA_missiles", 4], ["2Rnd_Bombs", 2], ["CMFlare", 168]];
-	private _weapons = createHashMapFromArray [["gatling_30mm_VTOL_02", [0, "CANNON 30 MM"]], ["Gatling_30mm_Plane_CAS_01_F", [0, "CANNON 30 MM"]], ["rockets_Skyfire", [1, "ROCKETS"]], ["WNZ_EMP_DAGR", [1, "EMP ROCKETS"]], ["missiles_SCALPEL", [2, "ANTI-TANK MISSILES"]], ["missiles_ASRAAM", [3, "AIR-TO-AIR MISSILES"]], ["STB73_VT37X_Bombs", [4, "GUIDED BOMBS"]], ["CMFlareLauncher", [5, "FLARES"]], ["Laserdesignator_mounted", [9, "LASER"]], ["Laserdesignator_pilotCamera", [9, "LASER"]]];
+	if (_cap) then {_stores = [["600Rnd_20mm", 600], ["6Rnd_LRM", 6], ["AAA_missiles", 4], ["-", 1], ["-", 1], ["CMFlare", 168]]};
+	private _weapons = createHashMapFromArray [["STB73_VT37X_Gun20", [0, "CANNON 20 MM"]], ["STB73_VT37X_LRM", [1, "LONG-RANGE MISSILES"]], ["gatling_30mm_VTOL_02", [0, "CANNON 30 MM"]], ["Gatling_30mm_Plane_CAS_01_F", [0, "CANNON 30 MM"]], ["rockets_Skyfire", [1, "ROCKETS"]], ["WNZ_EMP_DAGR", [1, "EMP ROCKETS"]], ["missiles_SCALPEL", [2, "ANTI-TANK MISSILES"]], ["missiles_ASRAAM", [[3, "AIR-TO-AIR MISSILES"], [2, "SHORT-RANGE MISSILES"]] select _cap], ["STB73_VT37X_Bombs", [4, "GUIDED BOMBS"]], ["CMFlareLauncher", [5, "FLARES"]], ["Laserdesignator_mounted", [9, "LASER"]], ["Laserdesignator_pilotCamera", [9, "LASER"]]];
 
 	while {!isNull _vic} do {
 		waitUntil {sleep 0.5; isNull _vic || {alive _vic && {(call _me) in _vic}}};
@@ -34,9 +45,9 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 		private _camOn = false;
 		// horizon and gun camera every frame, everything else ten times a second
 		private _frame = addMissionEventHandler ["EachFrame", {
-			_thisArgs params ["_vic", "_cam", "_gunName"];
+			_thisArgs params ["_vic", "_cam", "_gunName", "_look"];
 			if (isNull _vic) exitWith {};
-			private _gun = _vic weaponDirection _gunName;
+			private _gun = [_vic, _gunName] call _look;
 			_cam setPosWorld ((_vic modelToWorldVisualWorld (_vic selectionPosition ["Cannon_pip_pos", "Memory"])) vectorAdd (_gun vectorMultiply 0.6));
 			_cam setVectorDirAndUp [_gun, vectorNormalized ((_gun vectorCrossProduct vectorUpVisual _vic) vectorCrossProduct _gun)];
 			private _up = vectorUpVisual _vic;
@@ -45,7 +56,7 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 			private _bank = (-(_side select 2)) atan2 (_up select 2);
 			_vic setUserMFDValue [47, ((_pitch * sin _bank) max -1) min 1];
 			_vic setUserMFDValue [48, ((_pitch * cos _bank) max -1) min 1];
-		}, [_vic, _cam, _gunName]];
+		}, [_vic, _cam, _gunName, _look]];
 		// moving map on the pilot's GPS screen, drawn on this machine only
 		private _gps = format ["stb73_gps_%1", floor random 1e6];
 		private _pilot = (call _me) in [driver _vic];
@@ -78,7 +89,7 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 				_lastVel = _vel;
 				_lastTime = time;
 			};
-			private _aim = _vic vectorWorldToModel (_vic weaponDirection _gunName);
+			private _aim = _vic vectorWorldToModel ([_vic, _gunName] call _look);
 			private _turn = (_aim select 0) atan2 (_aim select 1);
 			private _elev = asin (((_aim select 2) max -1) min 1);
 			private _boost = _vic getVariable ["STB73_VT37X_Boost", 0];
@@ -146,7 +157,7 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 			};
 			private _range = 1000;
 			if (_pilot) then {
-				_range = switch (true) do {case (_speed < 150): {1000}; case (_speed < 450): {2000}; default {4000}};
+				_range = switch (true) do {case (_speed < 150): {1000}; case (_speed < 450): {2000}; default {[4000, 8000] select _cap}};
 				private _map = (findDisplay _gps) displayCtrl 101;
 				if (!isNull _map) then {
 					_map ctrlMapAnimAdd [0, 2 * _range / worldSize, getPosVisual _vic];
@@ -213,6 +224,15 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 					[54, parseNumber _drones] call _u;
 					[16, ["OFF", "ON"] select _drones] call _t;
 				};
+				if (_cap) then {
+					// radar and number of contacts take the rows of the stores it does not carry
+					private _radar = isVehicleRadarOn _vic;
+					[53, parseNumber _radar] call _u;
+					[15, ["OFF", "ON"] select _radar] call _t;
+					[54, (count _contacts) / 8] call _u;
+					[16, str count _contacts] call _t;
+				};
+				[22, ["GUN CAMERA", "SEARCH CAMERA"] select _cap] call _t;
 				(_weapons getOrDefault [_vic currentWeaponTurret [-1], [9, "NONE"]]) params ["_i", "_name"];
 				[56, _i] call _u;
 				[18, _name] call _t;
@@ -223,7 +243,7 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 				[57, parseNumber _locked] call _u;
 				[20, if (_fixed) then {"FIXED AHEAD"} else {["FREE", "LOCKED ON SPOT"] select _locked}] call _t;
 				private _from = _vic modelToWorldWorld (_vic selectionPosition ["Cannon_pip_pos", "Memory"]);
-				private _hit = lineIntersectsSurfaces [_from, _from vectorAdd ((_vic weaponDirection _gunName) vectorMultiply 5000), _vic];
+				private _hit = lineIntersectsSurfaces [_from, _from vectorAdd (([_vic, _gunName] call _look) vectorMultiply 5000), _vic];
 				[21, if (_hit isEqualTo []) then {"----"} else {format ["%1 M", round (_from vectorDistance (_hit select 0 select 0))]}] call _t;
 				[3, [dayTime, "HH:MM:SS"] call BIS_fnc_timeToString] call _t;
 				[9, mapGridPosition _vic] call _t;

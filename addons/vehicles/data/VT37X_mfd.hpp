@@ -271,7 +271,7 @@ class MFD: MFD
         {
             alpha=1; color[]={1,1,1}; condition="on";
             class g1 { color[]={0.84,0.94,0.96,1}; class i { type="line"; width=4; points[]={{{0.36585,0.50000},1},{{0.46341,0.50000},1},{},{{0.53659,0.50000},1},{{0.63415,0.50000},1},{},{{0.50000,0.36585},1},{{0.50000,0.46341},1},{},{{0.50000,0.53659},1},{{0.50000,0.63415},1}}; }; };
-            class g2 { color[]={0.84,0.94,0.96,1}; class i { type="text"; source="static"; text="GUN CAMERA"; scale=1; align="center"; pos[]={{0.50000,0.02683},1}; right[]={{0.56707,0.02683},1}; down[]={{0.50000,0.08049},1}; }; };
+            class g2 { color[]={0.84,0.94,0.96,1}; class i { type="text"; source="userText"; sourceIndex=22; sourceScale=1; scale=1; align="center"; pos[]={{0.50000,0.02683},1}; right[]={{0.56707,0.02683},1}; down[]={{0.50000,0.08049},1}; }; };
             class g3 { color[]={0.27,0.8,0.92,1}; condition="user57<0.5"; class i { type="text"; source="userText"; sourceIndex=20; sourceScale=1; scale=1; align="center"; pos[]={{0.50000,0.92927},1}; right[]={{0.56707,0.92927},1}; down[]={{0.50000,0.98293},1}; }; };
             class g4 { color[]={0.38,0.89,0.52,1}; condition="user57>=0.5"; class i { type="text"; source="userText"; sourceIndex=20; sourceScale=1; scale=1; align="center"; pos[]={{0.50000,0.92927},1}; right[]={{0.56707,0.92927},1}; down[]={{0.50000,0.98293},1}; }; };
         };

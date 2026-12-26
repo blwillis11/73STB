@@ -4,7 +4,7 @@
     memoryPointRMissile="Rocket_2_pos";
     weapons[]={"CMFlareLauncher","missiles_ASRAAM","rockets_Skyfire"};      // rockets become EMP rockets when Fire Support Plus is loaded, see compats
     magazines[]={"168Rnd_CMFlare_Chaff_Magazine","4Rnd_AAA_missiles","38Rnd_80mm_rockets"};
-    hiddenSelections[]={"camo_hull","camo_wings","camo_mechanical","camo_weapons","camo_cockpit","camo_gps","camo_ew"};
+    hiddenSelections[]={"camo_hull","camo_wings","camo_mechanical","camo_weapons","camo_cockpit","camo_gps","camo_ew","camo_aero","camo_hull2","camo_hull3","camo_wings2"};
     hiddenSelectionsTextures[]=
     {
         "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_hull_co.paa",
@@ -13,7 +13,11 @@
         "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_weapons_co.paa",
         "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_cockpit_co.paa",
         "#(argb,8,8,3)color(0.01,0.04,0.05,1,CO)",
-        "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_ew_co.paa"
+        "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_ew_co.paa",
+        "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_aero_co.paa",
+        "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_hull2_co.paa",
+        "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_hull3_co.paa",
+        "\z\73STB\addons\vehicles\data\VT37X\tex\vt37x_wings2_co.paa"
     };
     class Turrets: Turrets
     {
@@ -45,6 +49,18 @@
             "z\73STB\addons\vehicles\data\VT37X\vt37x_destruct.rvmat",
             "z\73STB\addons\vehicles\data\VT37X\vt37x_ew.rvmat",
             "z\73STB\addons\vehicles\data\VT37X\vt37x_ew_damage.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_destruct.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_aero.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_aero_damage.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_destruct.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_hull2.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_hull2_damage.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_destruct.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_hull3.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_hull3_damage.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_destruct.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_wings2.rvmat",
+            "z\73STB\addons\vehicles\data\VT37X\vt37x_wings2_damage.rvmat",
             "z\73STB\addons\vehicles\data\VT37X\vt37x_destruct.rvmat",
             "z\73STB\addons\vehicles\data\VT37X\vt37x_glass.rvmat",
             "z\73STB\addons\vehicles\data\VT37X\vt37x_glass_damage.rvmat",
