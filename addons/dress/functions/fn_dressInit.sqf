@@ -10,7 +10,8 @@
 
 ["CAManBase", "SlotItemChanged", {
 	params ["_unit", "", "_slot", "_assigned"];
-	if (_slot != 801 || {!_assigned} || {!local _unit}) exitWith {};
+	if !(_slot in [605, 801]) exitWith {};    // headgear and uniform
+	if (!_assigned || {!local _unit}) exitWith {};
 	[{_this call STB73_fnc_dressUpdate}, [_unit]] call CBA_fnc_execNextFrame;
 }] call CBA_fnc_addClassEventHandler;
 

@@ -12,6 +12,9 @@
 params [["_unit", objNull, [objNull]]];
 if (isNull _unit || {!local _unit}) exitWith {};
 
+// --- The cap follows the branch too, with any uniform
+[_unit] call STB73_fnc_dressCap;
+
 private _uniformCfg = configFile >> "CfgWeapons" >> uniform _unit;
 if (getNumber (_uniformCfg >> "STB73_isDress") != 1) exitWith {
 	// another uniform, forget the last state so putting the dress uniform back on fills it again
@@ -31,16 +34,11 @@ _name = toUpper (((_name splitString """") joinString "") select [0, 20]);
 
 // --- Branch and pay grade
 private _ranksCfg = configFile >> "CfgTCPRanks";
-private _affiliation = "None";
+([_unit] call STB73_fnc_dressBranch) params ["_affiliation", "_branchKey"];
 private _grade = "None";
 if (_isPlayer) then {
-	_affiliation = missionNamespace getVariable ["TCP_RANKS_AFFILIATION", "None"];
 	_grade = missionNamespace getVariable [format ["TCP_RANKS_PAYGRADE_%1", _affiliation], "None"];
 } else {
-	private _faction = faction _unit;
-	{
-		if (configName _x in _faction) exitWith {_affiliation = configName _x};
-	} forEach ("true" configClasses _ranksCfg);
 	_grade = switch (rank _unit) do {
 		case "PRIVATE": {"E2"};
 		case "CORPORAL": {"E4"};
@@ -52,6 +50,16 @@ if (_isPlayer) then {
 		default {"None"};
 	};
 };
+
+private _font = missionNamespace getVariable ["TCP_RANKS_FONT", "Default"];
+if (_font isEqualTo "Default") then {_font = "IndustryBold"};
+
+// --- The loadout event also comes for every shot, so stop here when nothing changed, before the roster is searched.
+//     The container is part of it because a respawn or a new uniform starts with the textures from the config
+private _container = uniformContainer _unit;
+private _state = [_container, uniform _unit, _name, _font, _affiliation, _grade, getPlayerUID _unit];
+private _lastState = _unit getVariable ["STB73_dressState", []];
+if (_state isEqualTo _lastState) exitWith {};
 
 // --- The rank decides where it goes, not the uniform: officers on the shoulder straps, enlisted on the sleeves
 private _isOfficer = (_grade select [0, 1]) in ["O", "W"];
@@ -89,15 +97,6 @@ if (_isPlayer) then {
 	};
 	if (_index >= 0) then {_entry = _roster select _index};
 };
-
-private _font = missionNamespace getVariable ["TCP_RANKS_FONT", "Default"];
-if (_font isEqualTo "Default") then {_font = "IndustryBold"};
-
-// --- The loadout event also comes for every shot, only go on when something is different.
-//     The container is part of it because a respawn or a new uniform starts with empty textures
-private _state = [uniformContainer _unit, uniform _unit, _name, _font, _isOfficer, _rankTexture, _affiliation, _entry];
-if (_state isEqualTo (_unit getVariable ["STB73_dressState", []])) exitWith {};
-_unit setVariable ["STB73_dressState", _state];
 
 private _textures = createHashMap;
 
@@ -145,27 +144,30 @@ private _first = (7 - ceil (count _awards / 3)) * 3 + 1;
 // --- Silver chest pin of the wearer's branch, everyone wears it unless the roster says 0
 private _pin = "";
 if (!isNumber (_entry >> "badge") || {getNumber (_entry >> "badge") > 0}) then {
-	private _pins = configFile >> "CfgSTB73Dress" >> "BranchPins";
-	_pin = getText (_pins >> _affiliation);
-	if (_pin isEqualTo "") then {
-		// Branches that are not listed are found by the name TCP shows for them
-		private _branch = toLower getText (_ranksCfg >> _affiliation >> "displayName");
-		private _key = switch (true) do {
-			case ("intel" in _branch): {"UNSC_ONI"};
-			case ("marine" in _branch): {"UNSC_MC"};
-			case ("navy" in _branch): {"UNSC_NC"};
-			case ("army" in _branch): {"Army"};
-			case ("air force" in _branch): {"AirForce"};
-			default {"Default"};
-		};
-		_pin = getText (_pins >> _key);
-	};
+	_pin = getText (configFile >> "CfgSTB73Dress" >> "BranchPins" >> _branchKey);
 };
 _textures set ["chest_badge", _pin];
 
-private _selections = getArray (_vehicleCfg >> "hiddenSelections");
+// --- Only send what is different from what the unit already shows. A new uniform starts with the config textures on
+//     every machine, so there everything that is not from the config is sent as well.
+//     setObjectTextureGlobal also reaches players who join later
+private _plain = {
+	private _path = toLower _this;
+	if (_path select [0, 1] isEqualTo "\") then {_path select [1]} else {_path}
+};
+private _isNew = _container isNotEqualTo (_lastState param [0, objNull]);
+private _shown = getObjectTextures _unit;
+private _default = getArray (_vehicleCfg >> "hiddenSelectionsTextures");
 {
 	if (_x in _textures) then {
-		_unit setObjectTextureGlobal [_forEachIndex, _textures get _x];
+		private _texture = _textures get _x;
+		private _key = _texture call _plain;
+		if (
+			_key isNotEqualTo ((_shown param [_forEachIndex, "?"]) call _plain)
+			|| {_isNew && {_key isNotEqualTo ((_default param [_forEachIndex, ""]) call _plain)}}
+		) then {
+			_unit setObjectTextureGlobal [_forEachIndex, _texture];
+		};
 	};
-} forEach _selections;
+} forEach getArray (_vehicleCfg >> "hiddenSelections");
+_unit setVariable ["STB73_dressState", _state];
