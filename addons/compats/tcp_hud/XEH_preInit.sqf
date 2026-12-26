@@ -14,11 +14,11 @@ STB73_tcpHud_duiHidden = false;
 private _fnc_rebuild = {STB73_tcpHud_layoutVersion = STB73_tcpHud_layoutVersion + 1};
 
 ["STB73_tcpHud_enabled", "CHECKBOX",
-    ["Show squad list", "Lists your squad on the VISR with ACE team colour, status icon and distance."],
+    ["Show squad list", "Lists your squad on the VISR with ACE team colour, role symbol and distance. The symbol changes to a status icon when someone is down."],
     _squad, true, 0] call CBA_fnc_addSetting;
 
 ["STB73_tcpHud_showHeartRate", "CHECKBOX",
-    ["Show heart rate number", "Adds each member's ACE heart rate next to the distance. The icon always shows their status."],
+    ["Show heart rate number", "Adds each member's ACE heart rate next to the distance. The symbol turns yellow when it is abnormal."],
     _squad, false, 0] call CBA_fnc_addSetting;
 
 ["STB73_tcpHud_maxMembers", "SLIDER",

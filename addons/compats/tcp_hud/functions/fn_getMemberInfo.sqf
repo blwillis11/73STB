@@ -12,13 +12,15 @@ private _heartRate = round (_member getVariable ["ace_medical_heartRate", 80]);
 private _noPulse = !alive _member || {_member getVariable ["ace_medical_inCardiacArrest", false]};
 if (_noPulse) then {_heartRate = 0};
 
+// The role symbol gives way to a status icon when someone is down
+private _statusIcon = "\z\73STB\addons\compats\tcp_hud\data\status_%1_ca.paa";
 (switch (true) do {
-    case (_noPulse): {["arrest", [1, 0.15, 0.15, 1]]};
+    case (_noPulse): {[format [_statusIcon, "arrest"], [1, 0.15, 0.15, 1]]};
     case (_member getVariable ["ACE_isUnconscious", false]
-        || {lifeState _member == "INCAPACITATED"}): {["unconscious", [1, 0.5, 0, 1]]};
-    case (_heartRate < 50 || _heartRate > 120): {["conscious", [1, 0.9, 0.2, 1]]};
-    default {["conscious", _hudColor]};
-}) params ["_status", "_iconColor"];
+        || {lifeState _member == "INCAPACITATED"}): {[format [_statusIcon, "unconscious"], [1, 0.5, 0, 1]]};
+    case (_heartRate < 50 || _heartRate > 120): {[[_member] call STB73_tcpHud_fnc_getRoleIcon, [1, 0.9, 0.2, 1]]};
+    default {[[_member] call STB73_tcpHud_fnc_getRoleIcon, _hudColor]};
+}) params ["_icon", "_iconColor"];
 
 private _distance = _viewer distance _member;
 private _detail = if (_distance < 1000) then {
@@ -33,7 +35,7 @@ if (STB73_tcpHud_showHeartRate) then {
 [
     [_member] call ace_common_fnc_getName,
     [_member] call STB73_tcpHud_fnc_getTeamColor,
-    format ["\z\73STB\addons\compats\tcp_hud\data\status_%1_ca.paa", _status],
+    _icon,
     _iconColor,
     _detail
 ]
