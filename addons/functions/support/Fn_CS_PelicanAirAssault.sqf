@@ -476,12 +476,15 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 
 	{
 		private _group = _x select 0;
-		// not if they are still aboard, or Zeus has already sent them somewhere
-		if (
-			units _group findIf {alive _x && {!(_x in _pelican)}} >= 0
-			&& {count waypoints _group <= (_squadWaypointCounts select _forEachIndex)}
-		) then {
-			_x call _sendSquad;
+		private _firstOrder = _squadWaypointCounts select _forEachIndex;
+		// not if they are still aboard
+		if (units _group findIf {alive _x && {!(_x in _pelican)}} >= 0) then {
+			if (count waypoints _group > _firstOrder) then {
+				// Zeus sent them somewhere during the flight. That can count as reached already, so start it again
+				_group setCurrentWaypoint [_group, _firstOrder];
+			} else {
+				_x call _sendSquad;
+			};
 		};
 		// The order to get out leaves each man standing on his own until he is told to follow again
 		{
