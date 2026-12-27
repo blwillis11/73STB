@@ -259,94 +259,72 @@ _group1 = [[0, 0, 0], _side, _squad] call BIS_fnc_spawnGroup;
 	_x moveInCargo _pelican;
 } forEach units _group1;
 
-_exitLeftWP = _group1 addWaypoint [([_pos, _moveOffDistance, _squadBearings select 0] call OPTRE_fnc_MathsTriangulatePos), 0];
-_exitLeftWP setWaypointFormation "LINE";
-// _exitLeftWP setWaypointCompletionRadius 0;
-_exitLeftWP setWaypointTimeout [20, 20, 20];
-_exitLeftWP setWaypointType "MOVE";
-_exitLeftWP setWaypointBehaviour "COMBAT";
-_exitLeftWP setWaypointCombatMode "RED";
-_exitLeftWP setWaypointSpeed "FULL";
-
-/*_exitLeftWP1 = _group1 addWaypoint [([_pos, 75, 270] call OPTRE_fnc_MathsTriangulatePos), 0];
-	_exitLeftWP1 setWaypointBehaviour "AWARE";
-_exitLeftWP1 setWaypointTimeout [0, 0, 0];*/
-
 _group2 = [[0, 0, 0], _side, _squad2] call BIS_fnc_spawnGroup;
 {
 	_x assignAsCargo _pelican;
 	_x moveInCargo _pelican;
 } forEach units _group2;
 
-_exitRightWP = _group2 addWaypoint [([_pos, _moveOffDistance, _squadBearings select 1] call OPTRE_fnc_MathsTriangulatePos), 0];
-_exitRightWP setWaypointFormation "LINE";
-// _exitRightWP setWaypointCompletionRadius 0;
-_exitRightWP setWaypointTimeout [20, 20, 20];
-_exitRightWP setWaypointType "MOVE";
-_exitRightWP setWaypointBehaviour "COMBAT";
-_exitRightWP setWaypointCombatMode "RED";
-_exitRightWP setWaypointSpeed "FULL";
-
-/*_exitRightWP1 = _group2 addWaypoint [([_pos, 75, 90] call OPTRE_fnc_MathsTriangulatePos), 0];
-	_exitRightWP1 setWaypointBehaviour "AWARE";
-_exitRightWP1 setWaypointTimeout [0, 0, 0];*/
-
 {
 	_x setUnitAbility (0.5 + (random 0.5));
 } forEach (units _group2 + units _group1);
 
-{
-	private ["_MarkerPos"];
-	_MarkerPos = getMarkerPos _x;
-	if (_MarkerPos isNotEqualTo [0, 0, 0]) then {
-		_x1 = _group1 addWaypoint [([_MarkerPos, 50, 90 ] call OPTRE_fnc_MathsTriangulatePos), 0];
-		_x1 setWaypointBehaviour "COMBAT";
-		_x1 setWaypointCombatMode "RED";
-		_x2 = _group2 addWaypoint [([_MarkerPos, 50, 270] call OPTRE_fnc_MathsTriangulatePos), 0];
-		_x2 setWaypointBehaviour "COMBAT";
-		_x2 setWaypointCombatMode "RED";
-		if _isVehicleDrop then {
-			_VehWPPosArray pushBack ([_MarkerPos, 100, 270] call OPTRE_fnc_MathsTriangulatePos);
-		};
-	};
-} forEach _waypointsMapMarkers;
-
-private _lastPos = _pos;
-if (_waypointsMapMarkers isNotEqualTo []) then {
-	private _markerPos = getMarkerPos (_waypointsMapMarkers select (count _waypointsMapMarkers - 1));
-	if (_markerPos isNotEqualTo [0, 0, 0]) then {
-		_lastPos = _markerPos;
-	};
+// Places to go on to after the first stop, without markers that don't exist
+private _markerPositions = (_waypointsMapMarkers apply {getMarkerPos _x}) select {_x isNotEqualTo [0, 0, 0]};
+if _isVehicleDrop then {
+	_VehWPPosArray = _markerPositions apply {[_x, 100, 270] call OPTRE_fnc_MathsTriangulatePos};
 };
 
 // With no markers there is nothing to cycle through, so the squads stay where they stopped and wait for orders
-if (_endWaypoint == "cycle" && {_waypointsMapMarkers findIf {getMarkerPos _x isNotEqualTo [0, 0, 0]} < 0}) then {
+if (_endWaypoint == "cycle" && {_markerPositions isEqualTo []}) then {
 	_endWaypoint = "";
 };
 
-switch (_endWaypoint) do {
-	case "cycle": {
-		{
-			_wpX = _x addWaypoint [_pos, 0];
-			_wpX setWaypointType "CYCLE";
-		} forEach [_group1, _group2];
-	};
-	case "garrison": {
-		{
-			_wpX = _x addWaypoint [_lastPos, 0];
-			_wpX setWaypointType "MOVE";
-			_wpX setWaypointStatements ["true", "0 = [(group this), (getPos this), 100, 2, true] call CBA_fnc_taskDefend"];
-		} forEach [_group1, _group2];
-	};
-	case "patrol": {
-		{
-			_wpX = _x addWaypoint [_lastPos, 0];
-			_wpX setWaypointType "MOVE";
-			_wpX setWaypointStatements ["true", "[(group this), (getPos this), 300, 7, 'MOVE', 'AWARE', 'YELLOW', 'LIMITED', 'STAG COLUMN', 'this spawn CBA_fnc_searchNearby', [3, 6, 9]] call CBA_fnc_taskPatrol;
+// Called once the squads are out. A waypoint given in the air counts as reached while they are still aboard
+private _sendSquad = {
+	params ["_group", "_pos", "_firstStop", "_markerPositions", "_markerBearing", "_endWaypoint"];
+
+	private _wp = _group addWaypoint [_firstStop, 0];
+	_wp setWaypointType "MOVE";
+	_wp setWaypointFormation "LINE";
+	_wp setWaypointBehaviour "AWARE"; // in COMBAT they creep from cover to cover, and the vehicle waits for them
+	_wp setWaypointCombatMode "RED";
+	_wp setWaypointSpeed "FULL";
+	_wp setWaypointTimeout [20, 20, 20];
+	_group setCurrentWaypoint _wp;
+
+	{
+		private _markerWp = _group addWaypoint [([_x, 50, _markerBearing] call OPTRE_fnc_MathsTriangulatePos), 0];
+		_markerWp setWaypointBehaviour "COMBAT";
+		_markerWp setWaypointCombatMode "RED";
+	} forEach _markerPositions;
+
+	private _lastPos = if (_markerPositions isEqualTo []) then {_pos} else {_markerPositions select (count _markerPositions - 1)};
+	switch (_endWaypoint) do {
+		case "cycle": {
+			private _endWp = _group addWaypoint [_pos, 0];
+			_endWp setWaypointType "CYCLE";
+		};
+		case "garrison": {
+			private _endWp = _group addWaypoint [_lastPos, 0];
+			_endWp setWaypointType "MOVE";
+			_endWp setWaypointStatements ["true", "0 = [(group this), (getPos this), 100, 2, true] call CBA_fnc_taskDefend"];
+		};
+		case "patrol": {
+			private _endWp = _group addWaypoint [_lastPos, 0];
+			_endWp setWaypointType "MOVE";
+			_endWp setWaypointStatements ["true", "[(group this), (getPos this), 300, 7, 'MOVE', 'AWARE', 'YELLOW', 'LIMITED', 'STAG COLUMN', 'this spawn CBA_fnc_searchNearby', [3, 6, 9]] call CBA_fnc_taskPatrol;
 			"];
-		} forEach [_group1, _group2];
+		};
 	};
 };
+
+// The markers are followed 50 m apart: the first squad to the east of them, the second to the west
+private _squadOrders = [
+	[_group1, _pos, ([_pos, _moveOffDistance, _squadBearings select 0] call OPTRE_fnc_MathsTriangulatePos), _markerPositions, 90, _endWaypoint],
+	[_group2, _pos, ([_pos, _moveOffDistance, _squadBearings select 1] call OPTRE_fnc_MathsTriangulatePos), _markerPositions, 270, _endWaypoint]
+];
+private _squadWaypointCounts = [count waypoints _group1, count waypoints _group2];
 
 // Add all groups to curator 
 _allUnits = if _isVehicleDrop then {
@@ -395,9 +373,12 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 	([_pos, _dis, _exitDir] call OPTRE_fnc_MathsTriangulatePos),
 	_flyInHeight,
 	_moveOffDir,
-	_moveOffDistance
+	_moveOffDistance,
+	_sendSquad,
+	_squadOrders,
+	_squadWaypointCounts
 ] spawn {
-	params ["_pelican", "_pad", "_squads", "_veh", "_crewGroup", "_vehPositions", "_exitPos", "_flyInHeight", "_moveOffDir", "_moveOffDistance"];
+	params ["_pelican", "_pad", "_squads", "_veh", "_crewGroup", "_vehPositions", "_exitPos", "_flyInHeight", "_moveOffDir", "_moveOffDistance", "_sendSquad", "_squadOrders", "_squadWaypointCounts"];
 
 	private _isLost = {!alive _pelican || {!alive driver _pelican}};
 	private _getAboard = {_squads select {alive _x && {_x in _pelican}}};
@@ -454,6 +435,21 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 
 	private _landingPos = getPosATL _pad;
 	deleteVehicle _pad;
+
+	{
+		private _group = _x select 0;
+		// not if they are still aboard, or Zeus has already sent them somewhere
+		if (
+			units _group findIf {alive _x && {!(_x in _pelican)}} >= 0
+			&& {count waypoints _group <= (_squadWaypointCounts select _forEachIndex)}
+		) then {
+			_x call _sendSquad;
+		};
+		// The order to get out leaves each man standing on his own until he is told to follow again
+		{
+			_x doFollow leader _group;
+		} forEach (units _group select {alive _x && {!(_x in _pelican)}});
+	} forEach _squadOrders;
 
 	if (!isNull _veh && {!(_veh in attachedObjects _pelican)}) then {
 		[_veh, _crewGroup, _squads, _vehPositions, _landingPos, _moveOffDir, _moveOffDistance] spawn {
