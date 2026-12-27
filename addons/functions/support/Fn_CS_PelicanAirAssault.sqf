@@ -493,16 +493,20 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 	} forEach _squadOrders;
 
 	if (!isNull _veh && {!(_veh in attachedObjects _pelican)}) then {
-		[_veh, _crewGroup, _squads, _vehPositions, _landingPos, _moveOffDir, _moveOffDistance] spawn {
-			params ["_veh", "_crewGroup", "_squads", "_vehPositions", "_landingPos", "_moveOffDir", "_moveOffDistance"];
+		[_veh, _pelican, _crewGroup, _squads, _vehPositions, _landingPos, _moveOffDir, _moveOffDistance] spawn {
+			params ["_veh", "_pelican", "_crewGroup", "_squads", "_vehPositions", "_landingPos", "_moveOffDir", "_moveOffDistance"];
 
-			// Without waypoints it stays put. Wait until the squads are clear of it, so it doesn't drive through them
+			// Without waypoints it stays put. Wait until the squads are clear of it, so it doesn't drive through them,
+			// and until the Pelican is gone: LowerCargo holds it in place up to then
 			private _timeout = time + 60;
 			private _waypointCount = count waypoints _crewGroup;
 			private _hasOrders = {count waypoints _crewGroup > _waypointCount};
 			waitUntil {
 				sleep 1;
-				!alive _veh || {time > _timeout} || {call _hasOrders} || {_squads findIf {alive _x && {_x distance _veh < 25}} < 0}
+				!alive _veh || {time > _timeout} || {call _hasOrders} || {
+					_pelican distance _veh > 15
+					&& {_squads findIf {alive _x && {_x distance _veh < 25}} < 0}
+				}
 			};
 			// Zeus may have sent it somewhere already
 			if (!alive _veh || {call _hasOrders}) exitWith {};
