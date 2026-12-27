@@ -67,14 +67,14 @@ addMissionEventHandler ["EachFrame", {call STB73_fnc_HoverAssist}];
 	[_vic, _turret] call STB73_fnc_SightLock;
 }, {}, [DIK_V, [false, false, false]]] call CBA_fnc_addKeybind;
 
-["73rd Vehicles", "STB73_Vehicles_VT37X_Jammer", ["VT-37X EW Jammer", "Switches the jammer pods on or off, from either seat"], {
+["73rd Vehicles", "STB73_Vehicles_VT37X_Jammer", ["FV-37E Jackdaw Jammer", "Switches the jammer pods on or off, from either seat"], {
 	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
 	private _vic = (vehicle _unit);
 	if (_vic == _unit or !(isClass ((configOf _vic) >> "UserActions" >> "STB73_VT37X_JammerOn")) or !(_unit in [currentPilot _vic, gunner _vic])) exitWith {};
 	[_vic] call STB73_fnc_VT37XJammerToggle;
 }, {}, [DIK_J, [false, true, false]]] call CBA_fnc_addKeybind;
 
-["73rd Vehicles", "STB73_Vehicles_VT37X_Eject", ["VT-37X Eject", "Blows the canopy and fires the seats. In the seat: opens the parachute early"], {
+["73rd Vehicles", "STB73_Vehicles_VT37X_Eject", ["FV-37 Jackdaw Eject", "Blows the canopy and fires the seats. In the seat: opens the parachute early"], {
 	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
 	private _vic = (vehicle _unit);
 	if (_vic isKindOf "STB73_VT37X_EjectionSeat") exitWith {_vic setVariable ["STB73_Release", true]};

@@ -1,7 +1,7 @@
 #include "VT37X_base.hpp"
 class STB73_VT37X: STB73_VT37X_Base
 {
-    displayName="[73] VT-37X VTOL";
+    displayName="[73] FV-37 Jackdaw";
     author=AUTHOR;
     faction="STB73_STB";
     editorCategory="STB73_STB";

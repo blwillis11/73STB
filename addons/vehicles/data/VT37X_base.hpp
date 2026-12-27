@@ -15,7 +15,7 @@ class STB73_VT37X_Base: VTOL_02_base_F
 {
     scope=0;
     scopeCurator=0;
-    displayName="VT-37X";
+    displayName="FV-37 Jackdaw";
     DLC="";
     model="\z\73STB\addons\vehicles\data\VT37X\VT37X.p3d";
     destrType="DestructDefault";

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- VT-37X VTOL: two-seater, CAS, EW and CAP versions.
+- FV-37 Jackdaw VTOL: two-seater, CAS, EW and CAP versions.
 - AUG A7 rifle family with sights, suppressor, lights, grips, launchers, ammo and reloads.
 - Dress uniforms and caps, including Navy versions, with name, rank and ribbons.
 - TCP HUD squad list with ACE team colors, role symbols and distance, plus friendlies on the motion tracker.
