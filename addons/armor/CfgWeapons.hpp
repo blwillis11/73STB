@@ -359,6 +359,6 @@ class CfgWeapons
     // item above can inherit from it.
     class ItemInfo: ItemCore
     {
-        scope=0;
+        scope=1;
     };
 };
