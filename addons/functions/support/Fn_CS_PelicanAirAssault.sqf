@@ -31,6 +31,9 @@
 	6: Number: (The direction the pelican flys of to de-spawns after dropping its supplys. default is: default is Direciton of Aproach -180)
 	7: String: (This string will be turned into code and call on each "EMPTY" drop pod or any vehicle spawned. Inside the script _THIS refers to the vehicle / pod been spawned. Example: "_this addMagazineCargoGlobal ['Laserbatteries', 2]; _this addWeaponCargoGlobal ['Laserdesignator', 1];". Default is: "")
 	
+	9: String: (What the squads do after the last map marker: "cycle", "garrison", "patrol" or "". "cycle" needs at least one marker. Default is: "")
+	10: Number: (The direction the squads and the vehicle head after the landing. Each stops about 40 m from the Pelican and waits, unless there are markers to follow. Default is: -1, squads east and west, vehicle north or south)
+
 	Demo Mission: None
 	Media: None
 	Notes: All parameters are optional apart from 0. Code entered into 7 will be run on server only, commands such as addMagazineCargoGlobal should be used (not addMagazineCargo) in 7. 
@@ -137,6 +140,11 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 	_exitDir = [_this, 7, (_dir - 180)] call BIS_fnc_param;
 	_code = compile ([_this, 8, ""] call BIS_fnc_param);
 	_endWaypoint = [_this, 9, ""] call BIS_fnc_param;
+	private _moveOffDir = [_this, 10, -1] call BIS_fnc_param;
+
+	// Everyone heads about 40 m out from the Pelican, each group its own way so that the vehicle doesn't cross a squad
+	private _moveOffDistance = 40;
+	private _squadBearings = if (_moveOffDir < 0) then {[270, 90]} else {[_moveOffDir - 60, _moveOffDir + 60]};
 	
 	_VehWPPosArray = [];
 	
@@ -240,10 +248,6 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 		_veh disableCollisionWith _pelican;
 	// _veh enableSimulation false;
 		[_veh, _pelican] call STB73_fnc_PelicanAttachToPoints;
-		_VehWPPosArray pushBack ([_pos, 70, 180] call OPTRE_fnc_MathsTriangulatePos);
-	/*_exitRearWP = _crewGroup addWaypoint [([_pos, 70, 180] call OPTRE_fnc_MathsTriangulatePos), 0];
-		_exitRearWP setWaypointType "MOVE";
-	_exitRearWP setWaypointCompletionRadius 200;*/
 } else {
 	_pelican setVariable ["OPTRE_CS_SupPods", objNull, false];
 };
@@ -254,7 +258,7 @@ _group1 = [[0, 0, 0], _side, _squad] call BIS_fnc_spawnGroup;
 	_x moveInCargo _pelican;
 } forEach units _group1;
 
-_exitLeftWP = _group1 addWaypoint [([_pos, 75, 270] call OPTRE_fnc_MathsTriangulatePos), 0];
+_exitLeftWP = _group1 addWaypoint [([_pos, _moveOffDistance, _squadBearings select 0] call OPTRE_fnc_MathsTriangulatePos), 0];
 _exitLeftWP setWaypointFormation "LINE";
 // _exitLeftWP setWaypointCompletionRadius 0;
 _exitLeftWP setWaypointTimeout [20, 20, 20];
@@ -273,7 +277,7 @@ _group2 = [[0, 0, 0], _side, _squad2] call BIS_fnc_spawnGroup;
 	_x moveInCargo _pelican;
 } forEach units _group2;
 
-_exitRightWP = _group2 addWaypoint [([_pos, 75, 90] call OPTRE_fnc_MathsTriangulatePos), 0];
+_exitRightWP = _group2 addWaypoint [([_pos, _moveOffDistance, _squadBearings select 1] call OPTRE_fnc_MathsTriangulatePos), 0];
 _exitRightWP setWaypointFormation "LINE";
 // _exitRightWP setWaypointCompletionRadius 0;
 _exitRightWP setWaypointTimeout [20, 20, 20];
@@ -312,6 +316,11 @@ if (_waypointsMapMarkers isNotEqualTo []) then {
 	if (_markerPos isNotEqualTo [0, 0, 0]) then {
 		_lastPos = _markerPos;
 	};
+};
+
+// With no markers there is nothing to cycle through, so the squads stay where they stopped and wait for orders
+if (_endWaypoint == "cycle" && {_waypointsMapMarkers findIf {getMarkerPos _x isNotEqualTo [0, 0, 0]} < 0}) then {
+	_endWaypoint = "";
 };
 
 switch (_endWaypoint) do {
@@ -383,9 +392,11 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 	_crewGroup,
 	_VehWPPosArray,
 	([_pos, _dis, _exitDir] call OPTRE_fnc_MathsTriangulatePos),
-	_flyInHeight
+	_flyInHeight,
+	_moveOffDir,
+	_moveOffDistance
 ] spawn {
-	params ["_pelican", "_pad", "_squads", "_veh", "_crewGroup", "_vehPositions", "_exitPos", "_flyInHeight"];
+	params ["_pelican", "_pad", "_squads", "_veh", "_crewGroup", "_vehPositions", "_exitPos", "_flyInHeight", "_moveOffDir", "_moveOffDistance"];
 
 	private _isLost = {!alive _pelican || {!alive driver _pelican}};
 	private _getAboard = {_squads select {alive _x && {_x in _pelican}}};
@@ -440,16 +451,38 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 		(_landed >= 0 && {(call _getAboard) isEqualTo []}) || {time - _arrived > 180}
 	};
 
+	private _landingPos = getPosATL _pad;
 	deleteVehicle _pad;
 
 	if (!isNull _veh && {!(_veh in attachedObjects _pelican)}) then {
-		{
-			_wp = _crewGroup addWaypoint [_x, 0];
-			_wp setWaypointType "MOVE";
-			_wp setWaypointFormation "COLUMN";
-			_wp setWaypointBehaviour "COMBAT";
-			_wp setWaypointCombatMode "RED";
-		} forEach _vehPositions;
+		[_veh, _crewGroup, _squads, _vehPositions, _landingPos, _moveOffDir, _moveOffDistance] spawn {
+			params ["_veh", "_crewGroup", "_squads", "_vehPositions", "_landingPos", "_moveOffDir", "_moveOffDistance"];
+
+			// Without waypoints it stays put. Wait until the squads are clear of it, so it doesn't drive through them
+			private _timeout = time + 60;
+			private _waypointCount = count waypoints _crewGroup;
+			private _hasOrders = {count waypoints _crewGroup > _waypointCount};
+			waitUntil {
+				sleep 1;
+				!alive _veh || {time > _timeout} || {call _hasOrders} || {_squads findIf {alive _x && {_x distance _veh < 25}} < 0}
+			};
+			// Zeus may have sent it somewhere already
+			if (!alive _veh || {call _hasOrders}) exitWith {};
+
+			// Between the two squads when a direction was picked. Otherwise they went east and west, so it goes
+			// north or south, whichever is closer to straight ahead
+			private _bearing = if (_moveOffDir < 0) then {[180, 0] select (cos (getDir _veh) > 0)} else {_moveOffDir};
+			_vehPositions = [_landingPos getPos [_moveOffDistance, _bearing]] + _vehPositions;
+
+			{
+				private _wp = _crewGroup addWaypoint [_x, 0];
+				_wp setWaypointType "MOVE";
+				_wp setWaypointFormation "COLUMN";
+				_wp setWaypointBehaviour "COMBAT";
+				_wp setWaypointCombatMode "RED";
+				_wp setWaypointSpeed (["NORMAL", "LIMITED"] select (_forEachIndex == 0)); // slow until it is clear
+			} forEach _vehPositions;
+		};
 	};
 
 	if (call _isLost) exitWith {};

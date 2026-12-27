@@ -719,6 +719,62 @@ class CfgVehicles
                 defaultValue="180";
                 typeName="NUMBER";
             };
+            class moveOffDir
+            {
+                displayName="Move Off Direction";
+                description="The direction the squads and the vehicle head after the landing. Each stops about 40 m from the Pelican, a little apart, and waits for orders unless it has waypoints to follow.";
+                defaultValue="-1";
+                typeName="NUMBER";
+                class values
+                {
+                    class n1
+                    {
+                        name="Automatic";
+                        value=-1;
+                        default=1;
+                    };
+                    class n2
+                    {
+                        name="North";
+                        value=0;
+                    };
+                    class n3
+                    {
+                        name="North-East";
+                        value=45;
+                    };
+                    class n4
+                    {
+                        name="East";
+                        value=90;
+                    };
+                    class n5
+                    {
+                        name="South-East";
+                        value=135;
+                    };
+                    class n6
+                    {
+                        name="South";
+                        value=180;
+                    };
+                    class n7
+                    {
+                        name="South-West";
+                        value=225;
+                    };
+                    class n8
+                    {
+                        name="West";
+                        value=270;
+                    };
+                    class n9
+                    {
+                        name="North-West";
+                        value=315;
+                    };
+                };
+            };
             class distance
             {
                 displayName="Spawn / De-spawn Distance";

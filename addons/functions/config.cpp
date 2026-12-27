@@ -343,7 +343,7 @@ class STB73_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 		};
 		class RscButtonMenuOK_2600: OPTRE_ZEUS_RscButton
 		{
-			onButtonClick="_logic = (missionnamespace getvariable ['BIS_fnc_initCuratorAttributes_target',objnull]); _arrayNumber = []; {_n = lbCurSel (_x select 0); _arrayNumber pushBack _n; _d = lbData [(_x select 0), _n]; if (_d == '' AND (_x select 1) != 'code') then {_d = (lbValue [(_x select 0), _n]); }; _logic setVariable [(_x select 1), _d, true]; } forEach [ [2100,'spawnDir'],[2101,'distance'],[2102,'exitDir'],[2103,'Pelican_Unarmed_Colour'],[2104,'flyInHeight'],[2105,'side'],[2106,'code'],[2107,'gunner'],[2108,'vehicle'],[2109,'box1'],[2110,'box2'],[2112,'box4'],[2113,'box5'],[2114,'box6'] ]; profileNamespace setVariable ['OPTRE_Zeus_PelicanAirAssault',_arrayNumber]; closeDialog 0;";
+			onButtonClick="_logic = (missionnamespace getvariable ['BIS_fnc_initCuratorAttributes_target',objnull]); _arrayNumber = []; {_n = lbCurSel (_x select 0); _arrayNumber pushBack _n; _d = lbData [(_x select 0), _n]; if (_d == '' AND (_x select 1) != 'code') then {_d = (lbValue [(_x select 0), _n]); }; _logic setVariable [(_x select 1), _d, true]; } forEach [ [2100,'spawnDir'],[2101,'distance'],[2102,'exitDir'],[2103,'Pelican_Unarmed_Colour'],[2104,'flyInHeight'],[2105,'side'],[2106,'code'],[2107,'gunner'],[2108,'vehicle'],[2109,'box1'],[2110,'box2'],[2112,'box4'],[2113,'box5'],[2114,'box6'],[2115,'moveOffDir'] ]; profileNamespace setVariable ['OPTRE_Zeus_PelicanAirAssault',_arrayNumber]; closeDialog 0;";
 			idc=1002;
 			text="Ok";
 			x="0.587656 * safezoneW + safezoneX";
@@ -353,7 +353,7 @@ class STB73_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 		};
 		class RscButtonMenuCancel_2700: OPTRE_ZEUS_RscButton
 		{
-			onButtonClick="_arrayNumber = []; { _n = lbCurSel (_x select 0); _arrayNumber pushBack _n; } forEach [ [2100,'spawnDir'],[2101,'distance'],[2102,'exitDir'],[2103,'Pelican_Unarmed_Colour'],[2104,'flyInHeight'],[2105,'side'],[2106,'code'],[2107,'gunner'],[2108,'vehicle'],[2109,'box1'],[2110,'box2'],[2111,'box3'],[2112,'box4'],[2113,'box5'],[2114,'box6'] ]; profileNamespace setVariable ['OPTRE_Zeus_PelicanAirAssault',_arrayNumber]; closeDialog 0;";
+			onButtonClick="_arrayNumber = []; { _n = lbCurSel (_x select 0); _arrayNumber pushBack _n; } forEach [ [2100,'spawnDir'],[2101,'distance'],[2102,'exitDir'],[2103,'Pelican_Unarmed_Colour'],[2104,'flyInHeight'],[2105,'side'],[2106,'code'],[2107,'gunner'],[2108,'vehicle'],[2109,'box1'],[2110,'box2'],[2112,'box4'],[2113,'box5'],[2114,'box6'],[2115,'moveOffDir'] ]; profileNamespace setVariable ['OPTRE_Zeus_PelicanAirAssault',_arrayNumber]; closeDialog 0;";
 			idc=1003;
 			text="Close";
 			x="0.525781 * safezoneW + safezoneX";
@@ -548,6 +548,24 @@ class STB73_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 			onLoad="{_i = (_this select 0) lbAdd ('Squad 2: ' + _x); _i = (_this select 0) lbSetData [_i, _x]; } forEach [""73rd STB"",""10th MEB""]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 10);";
 			x="0.510312 * safezoneW + safezoneX";
 			y="0.467 * safezoneH + safezoneY";
+			w="0.128906 * safezoneW";
+			h="0.022 * safezoneH";
+		};
+		class OPTRE_ZEUS_SructuredText_1011: OPTRE_ZEUS_SructuredText
+		{
+			idc=1011;
+			text="Move Off Direction:";
+			x="0.510312 * safezoneW + safezoneX";
+			y="0.5 * safezoneH + safezoneY";
+			w="0.128906 * safezoneW";
+			h="0.022 * safezoneH";
+		};
+		class OPTRE_Zeus_RscCombo_2115: OPTRE_Zeus_RscCombo
+		{
+			idc=2115;
+			onLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['Automatic',-1],['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',315]]; (_this select 0) lbSetCurSel (((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[]]) param [14,0]) max 0);";
+			x="0.510312 * safezoneW + safezoneX";
+			y="0.52 * safezoneH + safezoneY";
 			w="0.128906 * safezoneW";
 			h="0.022 * safezoneH";
 		};

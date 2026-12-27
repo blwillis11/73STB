@@ -32,6 +32,7 @@ waitUntil {
 	} || isNull _logic
 }; // pelican colour set or module deleted 
 if (isNull _logic) exitWith {}; // exit if module is deleted
+sleep 0.5; // from Zeus the settings arrive one by one, and the Pelican style isn't the last
 
 _colour = _logic getVariable "Pelican_Unarmed_Colour";
 
@@ -73,7 +74,8 @@ _veh = _logic getVariable "vehicle";
 	_side,
 	_exitDir,
 	_code,
-	(_logic getVariable ["finalWaypoint", ""])
+	(_logic getVariable ["finalWaypoint", ""]),
+	(_logic getVariable ["moveOffDir", -1])
 ] call STB73_fnc_CS_PelicanAirAssault;
 
 if (!isNull _logic) then {
