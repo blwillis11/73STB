@@ -482,6 +482,11 @@ class RscDisplayLoadMission: RscStandardDisplay
 		{
 			colorBackground[]={0,0,0,0};
 		};
+		// The dark strip above the gold bar
+		class MapBackBottom: RscText
+		{
+			colorBackground[]={0,0,0,0};
+		};
 		class ProgressMap: RscProgress
 		{
 			PROGRESS_BAR;
@@ -517,6 +522,11 @@ class RscDisplayNotFreeze: RscStandardDisplay
 	{
 		// The black strip and green bar at the top become a thin gold bar
 		class MapBackTop: RscText
+		{
+			colorBackground[]={0,0,0,0};
+		};
+		// The dark strip above the gold bar
+		class MapBackBottom: RscText
 		{
 			colorBackground[]={0,0,0,0};
 		};
@@ -593,6 +603,11 @@ class RscDisplayClient: RscStandardDisplay
 		{
 			colorBackground[]={0,0,0,0};
 		};
+		// The dark strip above the gold bar
+		class MapBackBottom: RscText
+		{
+			colorBackground[]={0,0,0,0};
+		};
 		class ProgressMap: RscProgress
 		{
 			PROGRESS_BAR;
@@ -604,6 +619,24 @@ class RscDisplayClient: RscStandardDisplay
 // screen, which stays TCP's.
 class RscTitles
 {
+	// Lies under the logo screens and the legal screen. Fills the short gap between the two logo screens.
+	class SplashNoise
+	{
+		controls[]={"STB73_Picture","STB73_Dim"};
+		class STB73_Picture: RscPicture
+		{
+			idc=-1;
+			FULLSCREEN;
+			text=PIC(ringSplash_co);
+		};
+		// Dark enough to keep the white legal text readable
+		class STB73_Dim: RscText
+		{
+			idc=-1;
+			FULLSCREEN;
+			colorBackground[]={0,0,0,0.8};
+		};
+	};
 	class SplashBohemia
 	{
 		name="Splash screen 73rd STB 1";

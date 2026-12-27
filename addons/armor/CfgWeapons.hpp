@@ -353,4 +353,12 @@ class CfgWeapons
 			createConnectionRadius=5;
 		};
 	};
+
+    // Age of Reclamation and Naval Special Weapons leave an empty "class ItemInfo;" here. Arma reads it as a weapon
+    // and shows a "No entry" box at the main menu. ItemCore has every value Arma looks for. Keep this last, so no
+    // item above can inherit from it.
+    class ItemInfo: ItemCore
+    {
+        scope=0;
+    };
 };
