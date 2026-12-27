@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
+
 ### Changed
 
 - The trait selector is one screen in the style of the unit website. It marks the trait you have and shows the trait log beside the choices.
