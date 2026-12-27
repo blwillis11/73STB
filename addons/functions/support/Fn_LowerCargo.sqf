@@ -48,3 +48,36 @@ if (isNull _cargo) exitWith {};
 // Lie flat on the slope, and stop, before gravity takes over
 _cargo setVectorUp (surfaceNormal (getPosWorld _cargo));
 _cargo setVelocity [0, 0, 0];
+
+// A crate has nothing to keep it upright when the Pelican above it takes off and brushes it, so hold it in place until
+// the Pelican is gone. A vehicle stands on its own and has to be free to drive off
+if (isNull _carrier || {_cargo isKindOf "LandVehicle"}) exitWith {};
+
+private _up = surfaceNormal (getPosWorld _cargo);
+private _front = vectorDir _cargo;
+private _rest = getPosASL _cargo;
+_timeout = time + 120;
+
+waitUntil {
+	private _now = getPosASL _cargo;
+	private _moved = _now distance2D _rest > 2; // more than a brush: Zeus or a player put it elsewhere
+	private _upright = (vectorUp _cargo) vectorDotProduct _up > 0.9995;
+	// it may sink the last bit to the ground, but not rise again
+	if (_upright) then {
+		_rest set [2, (_rest select 2) min (_now select 2)];
+	};
+
+	if (!_moved && {!_upright || {_now vectorDistance _rest > 0.03}}) then {
+		_cargo setPosASL _rest;
+		_cargo setVectorDirAndUp [_front, _up];
+		_cargo setVelocity [0, 0, 0];
+	};
+
+	sleep 0.02;
+	isNull _cargo
+	|| {_moved}
+	|| {!isNull attachedTo _cargo} // picked up by someone
+	|| {!alive _carrier}
+	|| {_carrier distance _cargo > 15}
+	|| {time > _timeout}
+};
