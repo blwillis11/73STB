@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The trait selector is one screen in the style of the unit website. It marks the trait you have and shows the trait log beside the choices.
+
 ### Fixed
 
+- Trait log entries getting lost when two players choose a trait at the same time.
 - Navy dress uniform cuffs: officers have the gold star above their stripes, warrant officers the crossed anchors.
 
 ## [1.4.0] - 2026-12-26
