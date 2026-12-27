@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New splash screen, title and Join Server button, in the style of 73stb.com.
 - TCP's own main menu is off by default, so ours shows. It can be switched on in Addon Options.
 
+### Fixed
+
+- Main menu addon loading startup scripts that don't exist.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added

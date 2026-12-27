@@ -52,7 +52,6 @@ class CfgWorlds
 	};
 };
 
-#include "CfgEventHandlers.hpp"
 #include "menu_macros.hpp"
 
 class RscStandardDisplay;
