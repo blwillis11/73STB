@@ -549,3 +549,59 @@ class RscDisplayClient: RscStandardDisplay
 		};
 	};
 };
+
+// The two logo screens before the main menu. Arma shows each for 4 seconds, then the legal screen, which stays TCP's.
+class RscTitles
+{
+	class SplashBohemia
+	{
+		name="Splash screen 73rd STB 1";
+		fadeIn=0.8;
+		duration=4;
+		controls[]={"STB73_Picture","STB73_Lockup"};
+		class STB73_Picture: RscPicture
+		{
+			idc=-1;
+			FULLSCREEN;
+			text=PIC(ringSplash_co);
+		};
+		class STB73_Shade: STB73_Picture
+		{
+			text=PIC(shade_ca);
+		};
+		class STB73_Lockup: RscPictureKeepAspect
+		{
+			idc=-1;
+			text=PIC(splashLockup_ca);
+			x=CENTER_X(0.62,2);
+			y="safezoneY + 0.17 * safezoneH";
+			w=ART_W(0.62,2);
+			h="0.62 * safezoneH";
+		};
+	};
+	class SplashArma3
+	{
+		name="Splash screen 73rd STB 2";
+		duration=4;
+		controls[]={"STB73_Picture","STB73_Shade","STB73_Lockup"};
+		class STB73_Picture: RscPicture
+		{
+			idc=-1;
+			FULLSCREEN;
+			text=PIC(stackUpODST);
+		};
+		class STB73_Shade: STB73_Picture
+		{
+			text=PIC(shade_ca);
+		};
+		class STB73_Lockup: RscPictureKeepAspect
+		{
+			idc=-1;
+			text=PIC(splashLockup_ca);
+			x=CENTER_X(0.62,2);
+			y="safezoneY + 0.17 * safezoneH";
+			w=ART_W(0.62,2);
+			h="0.62 * safezoneH";
+		};
+	};
+};
