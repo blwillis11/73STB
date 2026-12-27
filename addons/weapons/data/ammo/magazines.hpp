@@ -501,6 +501,7 @@ class STB73_32Rnd_45ACP_Mag: 30Rnd_45ACP_Mag_SMG_01
     scope=2;
     displayName="[73] 32Rnd .45 ACP Magazine";
     descriptionShort="Caliber: .45 ACP<br/>Rounds: 32<br/>Used in: HVAP-1";
+    model="\z\73STB\addons\weapons\data\AR\HVAP1\HVAP1_mag.p3d"; // on the ground
     ammo="STB73_B_45ACP_Ball";
     count=32;
 };
