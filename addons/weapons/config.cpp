@@ -165,7 +165,6 @@ class MuzzleSlot;
 class PointerSlot;
 class UnderBarrelSlot;
 // configs go here
-#include "CfgEventHandlers.hpp"
 #include "data\XtdGearModels.hpp"
 #include "CfgWeapons.hpp"
 #include "CfgVehicles.hpp"

@@ -98,6 +98,11 @@ class RscDisplayMain: RscStandardDisplay
 		PIC(droneISR),
 		PIC(OCLFPropaganda)
 	};
+	// TCP reads its menu setting from the profile right here and takes a missing one as "on". Turn it off once per
+	// profile first, so TCP's menu doesn't show. If the player turns it on in Addon Options, CBA sets it back to on.
+	// The rest is TCP's own onLoad.
+	onLoad="if !(profileNamespace getVariable ['STB73_tcpMenuTurnedOff', false]) then {profileNamespace setVariable ['TCP_MAINMENU_ENABLED', false]; profileNamespace setVariable ['STB73_tcpMenuTurnedOff', true];}; [_this, 'onLoad'] call (uiNamespace getVariable 'TCP_fnc_chooseMenuScript'); ['onLoad', _this, 'RscDisplayMain', 'TCP_GUI'] call (uiNamespace getVariable 'BIS_fnc_initDisplay')";
+
 	onMouseMoving="_this call (uiNamespace getVariable ['STB73_fnc_menuPictures', {}]);";
 	onMouseHolding="_this call (uiNamespace getVariable ['STB73_fnc_menuPictures', {}]);";
 	class RscActiveText;
@@ -472,6 +477,15 @@ class RscDisplayLoadMission: RscStandardDisplay
 	};
 	class controls
 	{
+		// The black strip and green bar at the top become a thin gold bar
+		class MapBackTop: RscText
+		{
+			colorBackground[]={0,0,0,0};
+		};
+		class ProgressMap: RscProgress
+		{
+			PROGRESS_BAR;
+		};
 		// Shown while the game starts, in place of TCP's logo
 		class LoadingStart: RscControlsGroup
 		{
@@ -484,8 +498,32 @@ class RscDisplayLoadMission: RscStandardDisplay
 };
 class RscDisplayNotFreeze: RscStandardDisplay
 {
+	class controlsBackground
+	{
+		class LoadingPic: RscPicture
+		{
+			idc=1;
+			FULLSCREEN;
+			text=PIC(covieShipAssault);
+		};
+		class STB73_Shade: RscPicture
+		{
+			idc=-1;
+			FULLSCREEN;
+			text=PIC(shade_ca);
+		};
+	};
 	class controls
 	{
+		// The black strip and green bar at the top become a thin gold bar
+		class MapBackTop: RscText
+		{
+			colorBackground[]={0,0,0,0};
+		};
+		class ProgressMap: RscProgress
+		{
+			PROGRESS_BAR;
+		};
 		// Shown while the game starts, in place of TCP's logo
 		class LoadingStart: RscControlsGroup
 		{
@@ -548,16 +586,30 @@ class RscDisplayClient: RscStandardDisplay
 			text=PIC(shade_ca);
 		};
 	};
+	class Controls
+	{
+		// The black strip and green bar at the top become a thin gold bar
+		class MapBackTop: RscText
+		{
+			colorBackground[]={0,0,0,0};
+		};
+		class ProgressMap: RscProgress
+		{
+			PROGRESS_BAR;
+		};
+	};
 };
 
-// The two logo screens before the main menu. Arma shows each for 4 seconds, then the legal screen, which stays TCP's.
+// The two logo screens before the main menu. Arma swaps them after 4 seconds each, then shows the legal
+// screen, which stays TCP's.
 class RscTitles
 {
 	class SplashBohemia
 	{
 		name="Splash screen 73rd STB 1";
 		fadeIn=0.8;
-		duration=4;
+		// Longer than it shows, so there is no black gap before the next one
+		duration=6;
 		controls[]={"STB73_Picture","STB73_Lockup"};
 		class STB73_Picture: RscPicture
 		{
@@ -578,7 +630,8 @@ class RscTitles
 	class SplashArma3
 	{
 		name="Splash screen 73rd STB 2";
-		duration=4;
+		// Longer than it shows, so there is no black gap before the next one
+		duration=6;
 		controls[]={"STB73_Picture","STB73_Shade","STB73_Lockup"};
 		class STB73_Picture: RscPicture
 		{

@@ -20,7 +20,6 @@ class CfgPatches {
 
 // configs go here
 
-#include "CfgEventHandlers.hpp"
 
 class TCP_equipmentTypes;
 class TCP_uniformDecals;

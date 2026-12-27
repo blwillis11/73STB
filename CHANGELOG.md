@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Main menu addon loading startup scripts that don't exist.
+- "Script not found" box when the game starts.
 
 ## [1.4.0] - 2026-12-26
 
