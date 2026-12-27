@@ -9,10 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Main menu background that fades through the unit's pictures.
+- Captions, unit name and progress bar on the loading screens.
 - HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
 
 ### Changed
 
+- New splash screen, title and Join Server button, in the style of 73stb.com.
+- TCP's own main menu is off by default, so ours shows. It can be switched on in Addon Options.
 - The trait selector is one screen in the style of the unit website. It marks the trait you have and shows the trait log beside the choices.
 - AUG A7 SB: the suppressor is built into the rifle. It is always suppressed, has no muzzle flash and no muzzle slot.
 - AUG A7 with the full length barrel, including the top handle and launcher versions: the bottom rail ends at the front of the handguard.
@@ -20,6 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "Script not found" box when the game starts.
+- "No entry" error boxes on the main menu, from our own addons and from Age of Reclamation and Naval Special Weapons.
+- Creed of Phaelia backpacks and BR55HBs, which were built on items that don't exist. They now use the matching TCP and Naval Special Weapons ones.
+- OPTRE, First Contact and Age of Reclamation vehicles (Vipers, Banshees, Phantoms, Scarabs and others) get back their own radar and other sensors, which our mod had blanked.
+- Black gap between the splash screens and dark strip on the map loading screens.
 - Trait log entries getting lost when two players choose a trait at the same time.
 - Navy dress uniform cuffs: officers have the gold star above their stripes, warrant officers the crossed anchors.
 - AUG A7: iron sights no longer run into the eye when firing.

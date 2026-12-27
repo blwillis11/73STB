@@ -98,7 +98,20 @@ class CfgPatches
         requiredAddons[] =
         {
             "STB73_Main",
-            "TCP_Characters_BLUFOR_UNSC_Army_Uniforms_CBUU"
+            "TCP_Characters_BLUFOR_UNSC_Army_Uniforms_CBUU",
+            "TCP_Characters_BLUFOR_UNSC_Army_Vests_M43A",
+            "STB73_Weapons",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Autorifleman_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Autorifleman_2",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Grenadier_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Marksman_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Medic_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_NCO_2",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_RTO_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Rifleman_4",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Sapper_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Sniper_2",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_ANPRC171"
         };
     };
 };
@@ -119,7 +132,6 @@ class TCP_uniformDecals;
 #include "categories.hpp"
 class CfgWeapons
 {
-    class ItemInfo;
     #include "weapons.hpp"
     #include "uniforms.hpp"
     #include "vests.hpp"

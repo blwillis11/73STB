@@ -169,7 +169,6 @@ class CfgFunctions{
         tag = "OPTRE";
         class MenuFunctions
         {
-            file = "z\73STB\addons\functions\menufunctions";
             class HEVRoom { description = "Menus - HEV room menu"; file = "z\73STB\addons\functions\menufunctions\Fn_HEVRoom.sqf"; };
         };
     };

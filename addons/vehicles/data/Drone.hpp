@@ -58,8 +58,11 @@ class STB73_OQ40_Minibee: OPTRE_OQ40_Minibee_Black_UNSC
         };
     };
 };
-class assembleInfo;
-class OPTRE_OQ40_Minibee_Backpack_UNSC;
+class B_UAV_01_backpack_F;
+class OPTRE_OQ40_Minibee_Backpack_UNSC: B_UAV_01_backpack_F
+{
+    class assembleInfo;
+};
 class STB73_OQ40_Minibee_Backpack_UNSC: OPTRE_OQ40_Minibee_Backpack_UNSC
 {
     author= AUTHOR;

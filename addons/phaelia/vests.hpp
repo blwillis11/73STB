@@ -1,9 +1,35 @@
-class TCP_V_M43A_Light_3_Olive;
-class TCP_V_M43A_Light_3_Green;
-class TCP_V_M43A_Light_3_Black;
-class TCP_V_M43A_Light_3_White;
-class TCP_V_M43A_Light_3_Brown;
-class TCP_V_M43A_Light_Olive;
+// ItemInfo sits in these base classes, the vests below only inherit it
+class Vest_NoCamo_Base;
+class TCP_V_M43A_Light_Base: Vest_NoCamo_Base
+{
+    class ItemInfo;
+};
+class TCP_V_M43A_Light_2_Base;
+class TCP_V_M43A_Light_2_2_Base: TCP_V_M43A_Light_2_Base
+{
+    class ItemInfo;
+};
+class TCP_V_M43A_Light_3_Base: TCP_V_M43A_Light_2_Base
+{
+    class ItemInfo;
+};
+class TCP_V_M43A_BaseSec_3_Base;
+class TCP_V_M43A_BaseSec_3_2_Base: TCP_V_M43A_BaseSec_3_Base
+{
+    class ItemInfo;
+};
+class TCP_V_M43A_GungnirL_3_Base;
+class TCP_V_M43A_GungnirL_3_2_Base: TCP_V_M43A_GungnirL_3_Base
+{
+    class ItemInfo;
+};
+
+class TCP_V_M43A_Light_3_Olive: TCP_V_M43A_Light_3_Base {};
+class TCP_V_M43A_Light_3_Green: TCP_V_M43A_Light_3_Base {};
+class TCP_V_M43A_Light_3_Black: TCP_V_M43A_Light_3_Base {};
+class TCP_V_M43A_Light_3_White: TCP_V_M43A_Light_3_Base {};
+class TCP_V_M43A_Light_3_Brown: TCP_V_M43A_Light_3_Base {};
+class TCP_V_M43A_Light_Olive: TCP_V_M43A_Light_Base {};
 
 class CoP_V_M43A_Light_3_Olive: TCP_V_M43A_Light_3_Olive
 {
@@ -81,7 +107,7 @@ class CoP_V_M43A_Light_3_Brown: TCP_V_M43A_Light_3_Brown
         OPFOR_VEST_HITPOINT_INFO
     };
 };
-class TCP_V_M43A_BaseSec_3_2_Black;
+class TCP_V_M43A_BaseSec_3_2_Black: TCP_V_M43A_BaseSec_3_2_Base {};
 class CoP_V_M43A_Light_3_2_Black: TCP_V_M43A_BaseSec_3_2_Black
 {
     author=AUTHOR;
@@ -97,7 +123,7 @@ class CoP_V_M43A_Light_3_2_Black: TCP_V_M43A_BaseSec_3_2_Black
         OPFOR_VEST_HITPOINT_INFO
     };
 };
-class TCP_V_M43A_GungnirL_3_2_Black;
+class TCP_V_M43A_GungnirL_3_2_Black: TCP_V_M43A_GungnirL_3_2_Base {};
 class CoP_V_M43A_GungnirL_3_2_Black: TCP_V_M43A_GungnirL_3_2_Black
 {
     author=AUTHOR;
@@ -113,7 +139,7 @@ class CoP_V_M43A_GungnirL_3_2_Black: TCP_V_M43A_GungnirL_3_2_Black
         OPFOR_VEST_HITPOINT_INFO
     };
 };
-class TCP_V_M43A_Light_2_2_Black;
+class TCP_V_M43A_Light_2_2_Black: TCP_V_M43A_Light_2_2_Base {};
 class CoP_V_M43A_Light_2_2_Black: TCP_V_M43A_Light_2_2_Black
 {
     author=AUTHOR;

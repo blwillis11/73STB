@@ -1,7 +1,6 @@
 class CfgWeapons
 {
     class VestItem;
-    class ItemInfo;
     class TCP_V_M43A_BaseSec_3_Black;
     class TCP_V_M43D_Light_Black;
     class ItemCore;
@@ -10,13 +9,17 @@ class CfgWeapons
     class DetectorCore;
     class MineDetector: DetectorCore
     {
-        class ItemInfo : ItemInfo
+        class ItemInfo
         {
             mass=0;
         };
     };
 
-    class TCP_V_M43D_Light_Base;
+    class TCP_V_M43A_Light_Base;
+    class TCP_V_M43D_Light_Base: TCP_V_M43A_Light_Base
+    {
+        class ItemInfo;
+    };
     class STB73_M43D_Base: TCP_V_M43D_Light_Base {
         class ItemInfo: ItemInfo
         {
@@ -54,7 +57,11 @@ class CfgWeapons
     WEP_TSHIRT_CLASS(SrLeader)
     WEP_TSHIRT_CLASS(Cadre)    
 
-    class TCP_H_Helmet_ECH55D_Black_Black;
+    class TCP_H_Helmet_ECH55D_Base;
+    class TCP_H_Helmet_ECH55D_Black_Black: TCP_H_Helmet_ECH55D_Base
+    {
+        class ItemInfo;
+    };
     class TCP_H_Helmet_ECH55D_Black_Black_DP;
     class HeadgearItem;
 
@@ -103,7 +110,11 @@ class CfgWeapons
     //ECH55D_CUS_HELMET_CAMOS(Baron,Gold)
     ECH55D_CUS_HELMET_CAMOS(Ramirez,Red)
     
-    class OPTRE_FC_VX19_Helmet;
+    class OPTRE_FC_CH255_Helmet;
+    class OPTRE_FC_VX19_Helmet: OPTRE_FC_CH255_Helmet
+    {
+        class ItemInfo;
+    };
     class STB73_VX19_Helmet_Base: OPTRE_FC_VX19_Helmet
     {
         scope=2;
@@ -163,7 +174,11 @@ class CfgWeapons
         };
     };
 
-    class OPTRE_UNSC_Recon_Helmet;
+    class OPTRE_UNSC_CH252D_Helmet_Base;
+    class OPTRE_UNSC_Recon_Helmet: OPTRE_UNSC_CH252D_Helmet_Base
+    {
+        class ItemInfo;
+    };
 
     class STB73_Recon_Helmet_Base: OPTRE_UNSC_Recon_Helmet
     {
@@ -279,7 +294,11 @@ class CfgWeapons
         };
     };
 
-    class NVGoggles;
+    class Binocular;
+    class NVGoggles: Binocular
+    {
+        class ItemInfo;
+    };
     class OPTRE_NVG : NVGoggles
     {
         hoa_sling_slingWithHelmet = 0;
@@ -334,4 +353,12 @@ class CfgWeapons
 			createConnectionRadius=5;
 		};
 	};
+
+    // Age of Reclamation and Naval Special Weapons leave an empty "class ItemInfo;" here. Arma reads it as a weapon
+    // and shows a "No entry" box at the main menu. ItemCore has every value Arma looks for. Keep this last, so no
+    // item above can inherit from it.
+    class ItemInfo: ItemCore
+    {
+        scope=1;
+    };
 };

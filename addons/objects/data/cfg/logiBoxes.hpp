@@ -1,12 +1,10 @@
 
-class Land_TCP_Space_Crate_Pallet_Large_01_Olive;
 class Land_TCP_GasCanister_01_Brown;
 class ThingX;
-class UserActions;
 
 class Items_base_F : ThingX
 {
-    class UserActions : UserActions
+    class UserActions
     {
         class STB73_LoadIntoNearestVehicle
         {
@@ -25,7 +23,7 @@ class Items_base_F : ThingX
 };
 class ReammoBox_F : ThingX
 {
-    class UserActions : UserActions
+    class UserActions
     {
         class STB73_LoadIntoNearestVehicle
         {
@@ -387,6 +385,11 @@ class STB73_Crate_Small_AT_Olive : STB73_Crate_Small_Base_Olive
 };
 
 /// LARGE SPACE CRATE PALLET
+class Land_TCP_Space_Crate_Pallet_Large_01_Base;
+class Land_TCP_Space_Crate_Pallet_Large_01_Olive: Land_TCP_Space_Crate_Pallet_Large_01_Base
+{
+    class UserActions;
+};
 class STB73_Space_Crate_Pallet_Large_Base : Land_TCP_Space_Crate_Pallet_Large_01_Olive
 {
     author = AUTHOR;

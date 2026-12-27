@@ -226,14 +226,6 @@ class STB73_M232_145x114_APFSDS_TIR:STB73_M232_145x114_APFSDS
 
 
 // Launcher ammo
-class DMNS_M96_Rocket_HEAT;
-class STB73_M96_Rocket_HEAT:DMNS_M96_Rocket_HEAT
-{
-    hit = 400;
-    indirectHit = 250;
-    indirectHitRange = 9;
-};
-
 class R_MRAAWS_HEAT_F;
 class STB73_50x137_HEAT: R_MRAAWS_HEAT_F
 {
@@ -266,8 +258,6 @@ class STB73_50x137_PEN: STB73_50X137_HE
 };
 
 class TCP_M_102mm_HEAT;
-class GroundTarget;
-class AirTarget;
 
 
 class STB73_HEAT:TCP_M_102mm_HEAT{
@@ -647,4 +637,16 @@ class STB73_F_40_Signal_Yellow: STB73_F_Sub_Signal_Base
     pictureWire="TCP\Weapons\Ammo\40\HE\data\ui\icon_ammo_40_W_CA.paa";
     model="\A3\weapons_f\ammo\flare_yellow.p3d";
     submunitionAmmo="TCP_F_Signal_Yellow";
+};
+
+// Age of Reclamation's needle ammo names six sounds that it never defines, which shows a "No entry" box at the main menu.
+// They stay silent, as they were.
+class AoR_Blamite: BulletBase
+{
+    soundBlamiteHit1[]={"",1,1};
+    soundBlamiteHit2[]={"",1,1};
+    soundBlamiteHit3[]={"",1,1};
+    soundImpactBlamite1[]={"",1,1};
+    soundImpactBlamite2[]={"",1,1};
+    soundImpactBlamite3[]={"",1,1};
 };

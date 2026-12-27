@@ -10,7 +10,17 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "TCP_Characters",
-            "OPTRE_FC_Units_Marines"
+            "TCP_Characters_BLUFOR_UNSC_Marines_Headgear_helmet_ECH55D",
+            "TCP_Characters_BLUFOR_UNSC_Marines_Vests_M43D",
+            "OPTRE_UNSC_Units_Army",
+            "OPTRE_FC_Units_Marines",
+            // Load first, see class ItemInfo in CfgWeapons.hpp and class EventHandlers in CfgVehicles.hpp
+            "aor_vehicles",
+            "aor_elite_armor_optre_compat",
+            "aor_elite_armor_halo2A",
+            "aor_elite_armor_haloReach",
+            "aor_slugmen_armor",
+            "NSWep_Armours_Old"
         };
         authors[] = {"Salmon"}; // sub array of authors, considered for the specific addon, can be removed or left empty {}
         author = AUTHOR; // primary author name, either yours or your team's, considered for the whole mod
@@ -20,7 +30,6 @@ class CfgPatches {
 
 // configs go here
 
-#include "CfgEventHandlers.hpp"
 
 class TCP_equipmentTypes;
 class TCP_uniformDecals;

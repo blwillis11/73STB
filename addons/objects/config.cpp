@@ -64,6 +64,5 @@ class ACE_Actions;
 class ACE_MainActions;
 
 // configs go here
-#include "CfgEventHandlers.hpp"
 #include "CfgWeapons.hpp"
 #include "CfgVehicles.hpp"

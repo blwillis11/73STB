@@ -41,10 +41,13 @@ class STB73_M7_SMG_TCP_optic_M81ERO: STB73_M7_SMG
     };
 };
 
-class STB73_BR55HBM1_CQC;
-class STB73_BR55HBM1_CQC_NSWep_BR55M1_FlashHider_NSWep_BR55_Flashlight_TCP_optic_M81ERO: STB73_BR55HBM1_CQC
+class NSWep_BR55HBM1CQC;
+class STB73_BR55HBM1_CQC_NSWep_BR55M1_FlashHider_NSWep_BR55_Flashlight_TCP_optic_M81ERO: NSWep_BR55HBM1CQC
 {
     scope = 2;
+    displayName = "[73] BR55HB Mod 2";
+    magazineWell[] = {"STB73_36Rnd_95x40_MagWell"};
+    magazines[] = {"STB73_95x40_36Rnd_Mag_Tracer"};
     class LinkedItems
     {
          class LinkedItemsOptic
@@ -117,10 +120,13 @@ class STB73_SRS99AM_Stealth_NSWep_SRS99AM_Suppressor_Cloth_NSWep_ORACLE_N_Optic_
     };
 };
 
-class STB73_BR55HBM1_DMR;
-class STB73_BR55HBM1_DMR_NSWep_BR55M1_Suppressor_NSWep_BR55_Flashlight_TCP_optic_M27RCO: STB73_BR55HBM1_DMR
+class NSWep_BR55HBM1;
+class STB73_BR55HBM1_DMR_NSWep_BR55M1_Suppressor_NSWep_BR55_Flashlight_TCP_optic_M27RCO: NSWep_BR55HBM1
 {
     scope = 2;
+    displayName = "[73] BR55HB Mod 1";
+    magazineWell[] = {"STB73_36Rnd_95x40_MagWell"};
+    magazines[] = {"STB73_95x40_36Rnd_Mag_Tracer"};
     class LinkedItems
     {
          class LinkedItemsOptic

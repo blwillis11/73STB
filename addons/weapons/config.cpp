@@ -43,6 +43,7 @@ class CfgPatches {
 			"ACE_Javelin",
 			"ace_missileguidance",
             "NSWep_Weapons",
+            "aor_weapons_covie_blamite", // see class AoR_Blamite in ammo.hpp
             "CBA_Main",
             "STB73_Main"
         };
@@ -167,7 +168,6 @@ class MuzzleSlot;
 class PointerSlot;
 class UnderBarrelSlot;
 // configs go here
-#include "CfgEventHandlers.hpp"
 #include "data\XtdGearModels.hpp"
 #include "data\AR\HVAP1\hvap1_sounds.hpp"
 #include "CfgWeapons.hpp"
@@ -177,7 +177,11 @@ class UnderBarrelSlot;
 class SensorTemplatePassiveRadar;
 class SensorTemplateAntiRadiation;
 class SensorTemplateActiveRadar;
-class SensorTemplateIR;
+class SensorTemplateIR: SensorTemplateAntiRadiation
+{
+    class AirTarget;
+    class GroundTarget;
+};
 class SensorTemplateVisual;
 class SensorTemplateMan;
 class SensorTemplateLaser;

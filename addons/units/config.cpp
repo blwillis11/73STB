@@ -23,5 +23,4 @@ class CfgPatches {
 };
 
 // configs go here
-#include "CfgEventHandlers.hpp"
 #include "CfgWeapons.hpp"
