@@ -315,9 +315,9 @@ class CfgWeapons
         class TCP_weaponTypes {};
         AUG_XTD("Short");
 
-        // 140 mm shorter barrel: slower round, 0.8 MOA
-        ACE_barrelLength = 368;
-        initSpeed = __EVAL(-1 * (853 / DEFAULT_VELOCITY));
+        // 172 mm shorter barrel: slower round, 0.8 MOA
+        ACE_barrelLength = 336;
+        initSpeed = __EVAL(-1 * (839 / DEFAULT_VELOCITY));
         dexterity = 1.9;
         inertia = 0.45;
         class WeaponSlotsInfo
