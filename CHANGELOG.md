@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - AUG A7: iron sights no longer run into the eye when firing.
+- AUG A7: the left hand rests on the gun when holding and reloading, instead of sinking into it.
 
 ## [1.4.0] - 2026-12-26
 
