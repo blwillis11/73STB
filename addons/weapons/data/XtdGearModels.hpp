@@ -165,7 +165,7 @@ class XtdGearModels
 				};
 				class Short
 				{
-					label= "Short Barrel";
+					label= "Integral Suppressor";
 				};
 				class SMG
 				{
