@@ -1,5 +1,5 @@
-class STB73_B_Sapper_1_M43_Medium_Rucksack_Engineer_M2_Buttpack_Olive_M43A;
-class 73_COP_Cult_Bomber_backpack: STB73_B_Sapper_1_M43_Medium_Rucksack_Engineer_M2_Buttpack_Olive_M43A
+class TCP_B_Sapper_1_M43_Medium_Rucksack_Engineer_M2_Buttpack_Olive_M43A;
+class 73_COP_Cult_Bomber_backpack: TCP_B_Sapper_1_M43_Medium_Rucksack_Engineer_M2_Buttpack_Olive_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -62,8 +62,8 @@ class 73_COP_Cult_Bomber_backpack: STB73_B_Sapper_1_M43_Medium_Rucksack_Engineer
     };
 };
 
-class STB73_B_RTO_1_M43_Medium_Rucksack_Field_Olive_M43A;
-class 73_COP_Cult_Platoon_Lead_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field_Olive_M43A
+class TCP_B_RTO_1_M43_Medium_Rucksack_Field_Olive_M43A;
+class 73_COP_Cult_Platoon_Lead_backpack: TCP_B_RTO_1_M43_Medium_Rucksack_Field_Olive_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -96,8 +96,8 @@ class 73_COP_Cult_Platoon_Lead_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field
     };
 };
 
-class STB73_B_RTO_1_M43_Medium_Rucksack_Field_Black_M43A;
-class 73_COP_Friar_Lead_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field_Black_M43A
+class TCP_B_RTO_1_M43_Medium_Rucksack_Field_Black_M43A;
+class 73_COP_Friar_Lead_backpack: TCP_B_RTO_1_M43_Medium_Rucksack_Field_Black_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -130,8 +130,8 @@ class 73_COP_Friar_Lead_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field_Black_
     };
 };
 
-class STB73_B_Autorifleman_2_M43_Medium_Rucksack_Assault_Roll_Black_M43A;
-class 73_COP_Cult_SF_MG_backpack: STB73_B_Autorifleman_2_M43_Medium_Rucksack_Assault_Roll_Black_M43A
+class TCP_B_Autorifleman_2_M43_Medium_Rucksack_Assault_Roll_Black_M43A;
+class 73_COP_Cult_SF_MG_backpack: TCP_B_Autorifleman_2_M43_Medium_Rucksack_Assault_Roll_Black_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -159,8 +159,8 @@ class 73_COP_Cult_SF_MG_backpack: STB73_B_Autorifleman_2_M43_Medium_Rucksack_Ass
     };
 };
 
-class STB73_B_RTO_1_M43_Medium_Rucksack_Field_White_M43A;
-class 73_COP_Prophet_Bodyguard_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field_White_M43A
+class TCP_B_RTO_1_M43_Medium_Rucksack_Field_White_M43A;
+class 73_COP_Prophet_Bodyguard_backpack: TCP_B_RTO_1_M43_Medium_Rucksack_Field_White_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -193,8 +193,8 @@ class 73_COP_Prophet_Bodyguard_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field
     };
 };
 
-class STB73_B_Grenadier_1_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A;
-class 73_COP_Cult_Grenadier_backpack: STB73_B_Grenadier_1_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A
+class TCP_B_Grenadier_1_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A;
+class 73_COP_Cult_Grenadier_backpack: TCP_B_Grenadier_1_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -262,8 +262,8 @@ class 73_COP_Cult_Grenadier_backpack: STB73_B_Grenadier_1_M43_Medium_Rucksack_As
     };
 };
 
-class STB73_B_RTO_1_M43_Medium_Rucksack_Field_Tan_M43A;
-class 73_COP_Cult_Company_Lead_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field_Tan_M43A
+class TCP_B_RTO_1_M43_Medium_Rucksack_Field_Tan_M43A;
+class 73_COP_Cult_Company_Lead_backpack: TCP_B_RTO_1_M43_Medium_Rucksack_Field_Tan_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -296,7 +296,7 @@ class 73_COP_Cult_Company_Lead_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field
     };
 };
 
-class 73_COP_Prophet_Lead_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field_White_M43A
+class 73_COP_Prophet_Lead_backpack: TCP_B_RTO_1_M43_Medium_Rucksack_Field_White_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -329,8 +329,8 @@ class 73_COP_Prophet_Lead_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field_Whit
     };
 };
 
-class STB73_B_Sniper_2_M43_Medium_Rucksack_Field_M35_Buttpack_Olive_M43A1;
-class 73_COP_Cult_Sniper_backpack: STB73_B_Sniper_2_M43_Medium_Rucksack_Field_M35_Buttpack_Olive_M43A1
+class TCP_B_Sniper_2_M43_Medium_Rucksack_Field_M35_Buttpack_Olive_M43A1;
+class 73_COP_Cult_Sniper_backpack: TCP_B_Sniper_2_M43_Medium_Rucksack_Field_M35_Buttpack_Olive_M43A1
 {
     scope = 1;
     scopeCurator = 0;
@@ -402,8 +402,8 @@ class 73_COP_Cult_SF_TeamLead_backpack: TCP_B_ANPRC171_Patrol_Roll_Black_M43
     };
 };
 
-class STB73_B_Rifleman_4_M43_Medium_Rucksack_Field_Roll_Olive_M43A;
-class 73_COP_Cult_Rifleman_backpack: STB73_B_Rifleman_4_M43_Medium_Rucksack_Field_Roll_Olive_M43A
+class TCP_B_Rifleman_4_M43_Medium_Rucksack_Field_Roll_Olive_M43A;
+class 73_COP_Cult_Rifleman_backpack: TCP_B_Rifleman_4_M43_Medium_Rucksack_Field_Roll_Olive_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -426,8 +426,8 @@ class 73_COP_Cult_Rifleman_backpack: STB73_B_Rifleman_4_M43_Medium_Rucksack_Fiel
     };
 };
 
-class STB73_B_NCO_2_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A;
-class 73_COP_Cult_SL_backpack: STB73_B_NCO_2_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A
+class TCP_B_NCO_2_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A;
+class 73_COP_Cult_SL_backpack: TCP_B_NCO_2_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -450,8 +450,8 @@ class 73_COP_Cult_SL_backpack: STB73_B_NCO_2_M43_Medium_Rucksack_Assault_M2_Butt
     };
 };
 
-class STB73_B_Rifleman_4_M43_Medium_Rucksack_Field_Roll_Black_M43A;
-class 73_COP_Cult_SF_Rifleman_backpack: STB73_B_Rifleman_4_M43_Medium_Rucksack_Field_Roll_Black_M43A
+class TCP_B_Rifleman_4_M43_Medium_Rucksack_Field_Roll_Black_M43A;
+class 73_COP_Cult_SF_Rifleman_backpack: TCP_B_Rifleman_4_M43_Medium_Rucksack_Field_Roll_Black_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -479,8 +479,8 @@ class 73_COP_Cult_SF_Rifleman_backpack: STB73_B_Rifleman_4_M43_Medium_Rucksack_F
     };
 };
 
-class STB73_B_Marksman_1_M35_Buttpack_Black_M43A;
-class 73_COP_Cult_SF_Marksman_backpack: STB73_B_Marksman_1_M35_Buttpack_Black_M43A
+class TCP_B_Marksman_1_M35_Buttpack_Black_M43A;
+class 73_COP_Cult_SF_Marksman_backpack: TCP_B_Marksman_1_M35_Buttpack_Black_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -508,8 +508,8 @@ class 73_COP_Cult_SF_Marksman_backpack: STB73_B_Marksman_1_M35_Buttpack_Black_M4
     };
 };
 
-class STB73_B_Medic_1_M43_Medium_Rucksack_Medical_M2_Buttpack_Olive_M43A;
-class 73_COP_Cult_Medic_backpack: STB73_B_Medic_1_M43_Medium_Rucksack_Medical_M2_Buttpack_Olive_M43A
+class TCP_B_Medic_1_M43_Medium_Rucksack_Medical_M2_Buttpack_Olive_M43A;
+class 73_COP_Cult_Medic_backpack: TCP_B_Medic_1_M43_Medium_Rucksack_Medical_M2_Buttpack_Olive_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -542,8 +542,8 @@ class 73_COP_Cult_Medic_backpack: STB73_B_Medic_1_M43_Medium_Rucksack_Medical_M2
     };
 };
 
-class STB73_B_Autorifleman_1_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A;
-class 73_COP_Cult_MG_backpack: STB73_B_Autorifleman_1_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A
+class TCP_B_Autorifleman_1_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A;
+class 73_COP_Cult_MG_backpack: TCP_B_Autorifleman_1_M43_Medium_Rucksack_Assault_M2_Buttpack_Olive_M43A
 {
     scope = 1;
     scopeCurator = 0;
@@ -571,7 +571,7 @@ class 73_COP_Cult_MG_backpack: STB73_B_Autorifleman_1_M43_Medium_Rucksack_Assaul
     };
 };
 
-class 73_COP_Friar_Bodyguard_backpack: STB73_B_RTO_1_M43_Medium_Rucksack_Field_Black_M43A
+class 73_COP_Friar_Bodyguard_backpack: TCP_B_RTO_1_M43_Medium_Rucksack_Field_Black_M43A
 {
     scope = 1;
     scopeCurator = 0;

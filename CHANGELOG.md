@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Empty ItemInfo classes in our addons that caused a "No entry" box on the main menu.
 - The same box when Age of Reclamation or Naval Special Weapons causes it.
 - The next "No entry" box, for an empty Single class in the weapons addon.
+- The "No entry" box for a Phaelia backpack. Phaelia backpacks and BR55HBs now use existing TCP and Naval Special Weapons items.
+- Empty classes in the vehicles, armor, objects and weapons addons that would have caused the next boxes.
 - Black gap between the splash screens and dark strip on the map loading screens.
 
 ## [1.4.0] - 2026-12-26

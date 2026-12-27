@@ -24,10 +24,6 @@ class CfgVehicles
     VEH_TSHIRT_CLASS(SrLeader)
     VEH_TSHIRT_CLASS(Cadre)
 
-	class UniformItem;
-    class OPTRE_Rucksack;
-    class TCP_equipmentTypes;
-
     //*****************************************************************************************************************************\\	
     class OPTRE_UNSC_Rucksack;
     class STB73_Rucksack_invis: OPTRE_UNSC_Rucksack

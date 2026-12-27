@@ -173,7 +173,11 @@ class UnderBarrelSlot;
 class SensorTemplatePassiveRadar;
 class SensorTemplateAntiRadiation;
 class SensorTemplateActiveRadar;
-class SensorTemplateIR;
+class SensorTemplateIR: SensorTemplateAntiRadiation
+{
+    class AirTarget;
+    class GroundTarget;
+};
 class SensorTemplateVisual;
 class SensorTemplateMan;
 class SensorTemplateLaser;

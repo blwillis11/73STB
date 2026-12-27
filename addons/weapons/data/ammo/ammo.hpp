@@ -259,8 +259,6 @@ class STB73_50x137_PEN: STB73_50X137_HE
 };
 
 class TCP_M_102mm_HEAT;
-class GroundTarget;
-class AirTarget;
 
 
 class STB73_HEAT:TCP_M_102mm_HEAT{
