@@ -1,6 +1,8 @@
 class RscText;
 class RscPictureKeepAspect;
 class RscMapControlEmpty;
+class RscPicture;
+class RscControlsGroupNoScrollbars;
 
 // Created per row on the TCP VISR display by STB73_tcpHud_fnc_createRows.
 // The font matches TCP's own VISR text. The shadow keeps team colours readable against the sky.
@@ -14,6 +16,15 @@ class STB73_tcpHud_RscText: RscText
 class STB73_tcpHud_RscIcon: RscPictureKeepAspect
 {
     shadow = 1;
+};
+// Holds the role symbols on the motion tracker
+class STB73_tcpHud_RscSymbolGroup: RscControlsGroupNoScrollbars
+{
+    class Controls {};
+};
+class STB73_tcpHud_RscSymbol: RscPicture
+{
+    shadow = 0;
 };
 // Clear layer over TCP's motion tracker map, with the same settings.
 // The place and size have to be set here: Arma centres a map wrongly if they are changed after it is created.
