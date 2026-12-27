@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - AUG A7 SB: the suppressor is built into the rifle. It is always suppressed, has no muzzle flash and no muzzle slot.
 - AUG A7 with the full length barrel, including the top handle and launcher versions: the bottom rail ends at the front of the handguard.
+- AUG A7 underbarrel handle: sits further back, flush with the shorter bottom rail.
 
 ### Fixed
 
