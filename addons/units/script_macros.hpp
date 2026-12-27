@@ -58,6 +58,9 @@
 #define ITEM_WATCH				TCP_Watch
 #define ITEM_GPS				TCP_UGPS
 #define ITEM_TERMINAL			B_UavTerminal
+#define PARACHUTE				B_Parachute
+#define HAT_OFFICER				STB73_beret
+#define UNIFORM_NAKED			U_BasicBody
 
 #define BLOOD_IV_250             STB73_PolyHemoglobinIV_250
 #define BLOOD_IV_500             STB73_PolyHemoglobinIV_500

@@ -319,12 +319,12 @@ _wpDrop setWaypointStatements ["_pelican = vehicle this;
 		_pelican = vehicle this;
 		{
 			_pod = _x;
-			detach _pod;
+			[_pod] spawn STB73_fnc_LowerCargo;
 			{
 				_x addCuratorEditableObjects [[_pod], true];
 			} forEach allCurators;
 		} forEach (_pelican getVariable ""STB73_CS_SupPods"");
-		_pelican setVariable [""STB73_CS_SupPods"", objNull, false];
+		_pelican setVariable [""STB73_CS_SupPods"", [], false];
 		_pelican flyInHeight 60;
 		_pelican land 'none';
 	};

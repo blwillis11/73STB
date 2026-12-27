@@ -18,7 +18,9 @@ if (_offsetOPTRE isNotEqualTo []) then {
 
 // --- Check ADDON OPTIONS if CfgVehicles parameters fail
 if (!_loaded) then {
-	private _cbaVehArray = parseSimpleArray TCP_Compat_OPTRE_Maglock_Custom;
+	// This addon option only exists with TCP's OPTRE compatibility mod
+	private _custom = missionNamespace getVariable ["TCP_Compat_OPTRE_Maglock_Custom", ""];
+	private _cbaVehArray = if (_custom isEqualTo "") then {[]} else {parseSimpleArray _custom};
 	{
 		_x params [["_class", ""], ["_offset", [0, 0, 0]], ["_reversed", false], ["_gearInterlock", false]];
 		if (_vehClass isKindOf _class) exitWith {

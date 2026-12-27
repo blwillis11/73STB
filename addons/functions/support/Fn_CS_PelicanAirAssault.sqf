@@ -97,6 +97,7 @@
 
 private ["_pos", "_crew", "_crewGroup", "_group1", "_group2"];
 private _veh = objNull;
+_crewGroup = grpNull;
 
 // Variables 
 _pos = switch (typeName (_this select 0)) do {
@@ -209,9 +210,12 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 	
 	
 // spawn group and vehicle in / attachTo Pelican 
-	// Every faction name uses our own ODSTs, the mod has no 10th MEB units
+	// The 10th MEB are Marines from TCP, every other faction name uses our own ODSTs
 	private _getSquad = {
 		if (_this isEqualType []) exitWith {_this};
+		if (toLower _this in ["10th meb", "marines"]) exitWith {
+			["TCP_B_UNSC_MC_Soldier_TL", "TCP_B_UNSC_MC_Soldier_Medic", "TCP_B_UNSC_MC_Soldier_AT", "TCP_B_UNSC_MC_Soldier", "TCP_B_UNSC_MC_Soldier_AR"]
+		};
 		["STB73_ODST_U_Soldier_TL", "STB73_ODST_U_Soldier_Medic", "STB73_ODST_U_Soldier_AT", "STB73_ODST_U_Soldier", "STB73_ODST_U_Soldier_AR"]
 	};
 	_squad = _squadsFactions call _getSquad;
@@ -235,7 +239,7 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 		_veh call _code;
 		_veh disableCollisionWith _pelican;
 	// _veh enableSimulation false;
-		[_veh, _pelican] call OPTRE_fnc_PelicanAttachToPoints;
+		[_veh, _pelican] call STB73_fnc_PelicanAttachToPoints;
 		_VehWPPosArray pushBack ([_pos, 70, 180] call OPTRE_fnc_MathsTriangulatePos);
 	/*_exitRearWP = _crewGroup addWaypoint [([_pos, 70, 180] call OPTRE_fnc_MathsTriangulatePos), 0];
 		_exitRearWP setWaypointType "MOVE";
@@ -340,10 +344,6 @@ _allUnits = if _isVehicleDrop then {
 } else {
 	units _group1 + units _group2
 };
-if _isVehicleDrop then {
-	_pelican setVariable ["OPTRE_CS_VehWP", _VehWPPosArray, false];
-	_pelican setVariable ["OPTRE_CS_VehGrp", _crewGroup, false];
-};
 {
 	_x addCuratorEditableObjects [_allUnits, true];
 } forEach allCurators;
@@ -362,45 +362,118 @@ _wpDropAproach setWaypointBehaviour "CARELESS";
 _wpDropAproach setWaypointCombatMode "RED";
 
 _wpUnLoad = _pelicanGroup addWaypoint [_posFinal, 1];
-_wpUnLoad setWaypointStatements ["vehicle this land 'GET OUT';
-	true",
-	"
-	if isServer then {
-		_pelican = vehicle this;
-		detach (_pelican getVariable [""OPTRE_CS_SupPods"", objNull]);
-		_pelican setVariable [""OPTRE_CS_SupPods"", objNull, false];
-		_pelican animate ['cargodoor_1', 0];
-		_pelican animate ['cargodoor_2', 0];
-		_pelican land 'none';
-		{
-			_wp = (_pelican getVariable [""OPTRE_CS_VehGrp"", grpNull]) addWaypoint [_x, 0];
-			_wp setWaypointType 'MOVE';
-			_wp setWaypointFormation 'COLUMN';
-			_wp setWaypointBehaviour 'COMBAT';
-			_wp setWaypointCombatMode 'RED';
-		} forEach (_pelican getVariable [""OPTRE_CS_VehWP"", [] ]);
-	};
-	"
-];
-_wpUnLoad setWaypointType "TR UNLOAD";
+_wpUnLoad setWaypointStatements ["true", "if isServer then {
+	(vehicle this) setVariable ['STB73_CS_AtLandingZone', true];
+};
+"];
+_wpUnLoad setWaypointType "MOVE";
 _wpUnLoad setWaypointBehaviour "CARELESS";
 _wpUnLoad setWaypointCombatMode "RED";
 _wpUnLoad setWaypointSpeed "LIMITED";
-// _wpUnLoad waypointAttachVehicle _pad;
-_wpUnLoad setWaypointTimeout [10, 10, 10];
 
-_wpFinal = _pelicanGroup addWaypoint [([_pos, _dis, _exitDir] call OPTRE_fnc_MathsTriangulatePos), 2];
-_wpFinal setWaypointStatements ["true", "if isServer then {
-	_veh = vehicle this;
-	{
-		deleteVehicle _x;
-	} forEach [_veh] + thisList;
+// Its own landing pad. Without one the Pelican goes to the nearest pad, which can belong to another flight or a base
+private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFinal select 1, 0], [], 0, "CAN_COLLIDE"];
+
+// The rest of the flight. The way out is only added once everyone is off, so the Pelican has no reason to leave early
+[
+	_pelican,
+	_pad,
+	units _group1 + units _group2,
+	_veh,
+	_crewGroup,
+	_VehWPPosArray,
+	([_pos, _dis, _exitDir] call OPTRE_fnc_MathsTriangulatePos),
+	_flyInHeight
+] spawn {
+	params ["_pelican", "_pad", "_squads", "_veh", "_crewGroup", "_vehPositions", "_exitPos", "_flyInHeight"];
+
+	private _isLost = {!alive _pelican || {!alive driver _pelican}};
+	private _getAboard = {_squads select {alive _x && {_x in _pelican}}};
+
+	waitUntil {
+		sleep 0.5;
+		call _isLost || {_pelican getVariable ["STB73_CS_AtLandingZone", false]}
+	};
+
+	private _arrived = time;
+	private _lastOrder = -100;
+	private _landed = -1; // when it first came down low enough, -1 before that
+
+	waitUntil {
+		sleep 0.5;
+		if (call _isLost) exitWith {true};
+
+		private _height = (getPos _pelican) select 2;
+		// after a minute settle for a little higher, in case the ground is too rough to get lower
+		private _isLow = isTouchingGround _pelican || {_height < ([3, 5] select (time - _arrived > 60))};
+
+		// repeat the order until it is down, and again if it lifts off before everyone is out
+		if (!isTouchingGround _pelican && {time - _lastOrder > 8}) then {
+			_lastOrder = time;
+			if !(_pelican landAt [_pad, "GET OUT"]) then {
+				_pelican land "GET OUT";
+			};
+		};
+
+		if (_isLow) then {
+			if (_landed < 0 && {abs (speed _pelican) < 20}) then {
+				_landed = time;
+				{
+					unassignVehicle _x;
+				} forEach _squads;
+				commandGetOut (call _getAboard);
+
+				if (!isNull _veh && {_veh in attachedObjects _pelican}) then {
+					_pelican setVariable ["OPTRE_CS_SupPods", objNull, false];
+					[_veh] spawn STB73_fnc_LowerCargo;
+				};
+			};
+			// anyone who hasn't followed the order by now
+			if (_landed >= 0 && {time - _landed > 20}) then {
+				{
+					moveOut _x;
+				} forEach (call _getAboard);
+			};
+		};
+
+		// give up after three minutes. Whoever is still aboard flies out with the Pelican
+		(_landed >= 0 && {(call _getAboard) isEqualTo []}) || {time - _arrived > 180}
+	};
+
+	deleteVehicle _pad;
+
+	if (!isNull _veh && {!(_veh in attachedObjects _pelican)}) then {
+		{
+			_wp = _crewGroup addWaypoint [_x, 0];
+			_wp setWaypointType "MOVE";
+			_wp setWaypointFormation "COLUMN";
+			_wp setWaypointBehaviour "COMBAT";
+			_wp setWaypointCombatMode "RED";
+		} forEach _vehPositions;
+	};
+
+	if (call _isLost) exitWith {};
+
+	sleep 2; // let the last ones step clear
+	_pelican animate ["cargodoor_1", 0];
+	_pelican animate ["cargodoor_2", 0];
+	_pelican land "NONE";
+	_pelican flyInHeight _flyInHeight;
+
+	private _wpFinal = (group driver _pelican) addWaypoint [_exitPos, 0];
+	_wpFinal setWaypointStatements ["true", "if isServer then {
+		_veh = vehicle this;
+		{
+			deleteVehicleCrew _x;
+			deleteVehicle _x;
+		} forEach (attachedObjects _veh) + [_veh];
+	};
+	"];
+	_wpFinal setWaypointType "MOVE";
+	_wpFinal setWaypointBehaviour "CARELESS";
+	_wpFinal setWaypointCombatMode "RED";
+	_wpFinal setWaypointSpeed "FULL";
 };
-"];
-_wpFinal setWaypointType "MOVE";
-_wpFinal setWaypointBehaviour "CARELESS";
-_wpFinal setWaypointCombatMode "RED";
-_wpFinal setWaypointSpeed "FULL";
 
 // Return
 _return = if _isVehicleDrop then {
