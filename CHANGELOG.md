@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- AUG A7 SB: the suppressor is built into the rifle. It is always suppressed, has no muzzle flash and no muzzle slot.
+
 ### Fixed
 
-- AUG A7 SB and SMG: the barrel is short now, with the muzzle right at the front of the rifle.
 - AUG A7: iron sights no longer run into the eye when firing.
 
 ## [1.4.0] - 2026-12-26
