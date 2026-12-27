@@ -6,7 +6,7 @@
 #define COLOR_HUD {0.455,0.827,0.894,1}
 #define COLOR_TEXT {0.91,0.925,0.945,1}
 
-// Also used as plain numbers in the ConnectMain hover code and menuPictures.sqf
+// Also used as plain numbers in the ConnectMain hover code and fn_menuPictures.sqf
 #define IDC_STB73_PICTURE_NEXT 73001
 #define IDC_STB73_PICTURE 73002
 #define IDC_STB73_TITLE 73010

@@ -52,6 +52,7 @@ class CfgWorlds
 	};
 };
 
+#include "CfgEventHandlers.hpp"
 #include "menu_macros.hpp"
 
 class RscStandardDisplay;
@@ -97,6 +98,8 @@ class RscDisplayMain: RscStandardDisplay
 		PIC(droneISR),
 		PIC(OCLFPropaganda)
 	};
+	onMouseMoving="_this call (uiNamespace getVariable ['STB73_fnc_menuPictures', {}]);";
+	onMouseHolding="_this call (uiNamespace getVariable ['STB73_fnc_menuPictures', {}]);";
 	class RscActiveText;
 	class RscActivePicture: RscActiveText
 	{
@@ -168,7 +171,6 @@ class RscDisplayMain: RscStandardDisplay
 			text="";
 			style=2;
 			shadow=0;
-			tooltip="Join the 73rd STB main server";
 			onButtonClick="connectToServer ['Yonservers.asuscomm.com', 2302, '73STB']";
 			onMouseEnter="private _hover = (ctrlParent (_this select 0)) displayCtrl 73012; _hover ctrlSetFade 0; _hover ctrlCommit 0.12;";
 			onMouseExit="private _hover = (ctrlParent (_this select 0)) displayCtrl 73012; _hover ctrlSetFade 1; _hover ctrlCommit 0.2;";
@@ -199,7 +201,6 @@ class RscDisplayMain: RscStandardDisplay
 		class LoadingPic: STB73_PictureNext
 		{
 			idc=IDC_STB73_PICTURE;
-			onLoad="_this spawn compile preprocessFileLineNumbers '\z\73STB\addons\mainmenu\menuPictures.sqf'";
 		};
 		class STB73_Shade: STB73_PictureNext
 		{
