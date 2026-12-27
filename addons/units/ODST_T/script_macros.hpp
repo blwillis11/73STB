@@ -29,34 +29,34 @@
 #define VEST_HEAVY_ARMCOLLAR                STB73_M43D_BREACHER_4_2_Olive_Standard
 #define VEST_SNIPER                         STB73_M43D_SHARPSHOOTER_4_Olive_Standard
 
-#define UNIFORM_TSHIRT                      STB73_U_B_TShirt_Tucked_Olive
+#define UNIFORM_TSHIRT                      STB73_U_B_TShirt_Tucked_Green
 
-#define UNIFORM_F					        STB73_U_B_FieldTop_Full_Olive
-#define UNIFORM_F_K					        STB73_U_B_FieldTop_Full_Kneepads_Olive
-#define UNIFORM_F_U                         STB73_U_B_FieldTop_Full_Unzipped_Olive
-#define UNIFORM_F_U_K                       STB73_U_B_FieldTop_Full_Unzipped_Kneepads_Olive
-#define UNIFORM_F_G					        STB73_U_B_FieldTop_Full_Gloves_Olive
-#define UNIFORM_F_G_K					    STB73_U_B_FieldTop_Full_Gloves_Kneepads_Olive
-#define UNIFORM_F_G_U                       STB73_U_B_FieldTop_Full_Gloves_Unzipped_Olive
-#define UNIFORM_F_G_U_K                     STB73_U_B_FieldTop_Full_Gloves_Unzipped_Kneepads_Olive
+#define UNIFORM_F					        STB73_U_B_FieldTop_Full_Green
+#define UNIFORM_F_K					        STB73_U_B_FieldTop_Full_Kneepads_Green
+#define UNIFORM_F_U                         STB73_U_B_FieldTop_Full_Unzipped_Green
+#define UNIFORM_F_U_K                       STB73_U_B_FieldTop_Full_Unzipped_Kneepads_Green
+#define UNIFORM_F_G					        STB73_U_B_FieldTop_Full_Gloves_Green
+#define UNIFORM_F_G_K					    STB73_U_B_FieldTop_Full_Gloves_Kneepads_Green
+#define UNIFORM_F_G_U                       STB73_U_B_FieldTop_Full_Gloves_Unzipped_Green
+#define UNIFORM_F_G_U_K                     STB73_U_B_FieldTop_Full_Gloves_Unzipped_Kneepads_Green
 
-#define UNIFORM_H					        STB73_U_B_FieldTop_HalfRoll_Olive
-#define UNIFORM_H_K					        STB73_U_B_FieldTop_HalfRoll_Kneepads_Olive
-#define UNIFORM_H_U                         STB73_U_B_FieldTop_HalfRoll_Unzipped_Olive
-#define UNIFORM_H_U_K                       STB73_U_B_FieldTop_HalfRoll_Unzipped_Kneepads_Olive
-#define UNIFORM_H_G					        STB73_U_B_FieldTop_HalfRoll_Gloves_Olive
-#define UNIFORM_H_G_K					    STB73_U_B_FieldTop_HalfRoll_Gloves_Kneepads_Olive
-#define UNIFORM_H_G_U                       STB73_U_B_FieldTop_HalfRoll_Gloves_Unzipped_Olive
-#define UNIFORM_H_G_U_K                     STB73_U_B_FieldTop_HalfRoll_Gloves_Unzipped_Kneepads_Olive
+#define UNIFORM_H					        STB73_U_B_FieldTop_HalfRoll_Green
+#define UNIFORM_H_K					        STB73_U_B_FieldTop_HalfRoll_Kneepads_Green
+#define UNIFORM_H_U                         STB73_U_B_FieldTop_HalfRoll_Unzipped_Green
+#define UNIFORM_H_U_K                       STB73_U_B_FieldTop_HalfRoll_Unzipped_Kneepads_Green
+#define UNIFORM_H_G					        STB73_U_B_FieldTop_HalfRoll_Gloves_Green
+#define UNIFORM_H_G_K					    STB73_U_B_FieldTop_HalfRoll_Gloves_Kneepads_Green
+#define UNIFORM_H_G_U                       STB73_U_B_FieldTop_HalfRoll_Gloves_Unzipped_Green
+#define UNIFORM_H_G_U_K                     STB73_U_B_FieldTop_HalfRoll_Gloves_Unzipped_Kneepads_Green
 
-#define UNIFORM_Q					        STB73_U_B_FieldTop_QuarterRoll_Olive
-#define UNIFORM_Q_K					        STB73_U_B_FieldTop_QuarterRoll_Kneepads_Olive
-#define UNIFORM_Q_U                         STB73_U_B_FieldTop_QuarterRoll_Unzipped_Olive
-#define UNIFORM_Q_U_K                       STB73_U_B_FieldTop_QuarterRoll_Unzipped_Kneepads_Olive
-#define UNIFORM_Q_G					        STB73_U_B_FieldTop_QuarterRoll_Gloves_Olive
-#define UNIFORM_Q_G_K					    STB73_U_B_FieldTop_QuarterRoll_Gloves_Kneepads_Olive
-#define UNIFORM_Q_G_U                       STB73_U_B_FieldTop_QuarterRoll_Gloves_Unzipped_Olive
-#define UNIFORM_Q_G_U_K                     STB73_U_B_FieldTop_QuarterRoll_Gloves_Unzipped_Kneepads_Olive
+#define UNIFORM_Q					        STB73_U_B_FieldTop_QuarterRoll_Green
+#define UNIFORM_Q_K					        STB73_U_B_FieldTop_QuarterRoll_Kneepads_Green
+#define UNIFORM_Q_U                         STB73_U_B_FieldTop_QuarterRoll_Unzipped_Green
+#define UNIFORM_Q_U_K                       STB73_U_B_FieldTop_QuarterRoll_Unzipped_Kneepads_Green
+#define UNIFORM_Q_G					        STB73_U_B_FieldTop_QuarterRoll_Gloves_Green
+#define UNIFORM_Q_G_K					    STB73_U_B_FieldTop_QuarterRoll_Gloves_Kneepads_Green
+#define UNIFORM_Q_G_U                       STB73_U_B_FieldTop_QuarterRoll_Gloves_Unzipped_Green
+#define UNIFORM_Q_G_U_K                     STB73_U_B_FieldTop_QuarterRoll_Gloves_Unzipped_Kneepads_Green
 
 #define UNIFORM_SPECOPS			            U_OG_Guerrilla_6_1
 #define UNIFORM_GHILLIE			            U_OG_Guerrilla_6_1
