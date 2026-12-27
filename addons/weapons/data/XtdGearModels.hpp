@@ -109,6 +109,31 @@ class XtdGearModels
 				};
 			};
 		};
+		class STB73_ACE_HVAP1
+		{
+			label= "[73] HVAP-1";
+			author="73rd S-4 Team";
+			options[] =
+			{
+				"stock"
+			};
+			class stock
+			{
+				alwaysSelectable=1;
+				changeingame=0;
+				changedelay=0;
+				label= "Stock";
+				values[]=
+				{
+					"Standard",
+					"None"
+				};
+				class None
+				{
+					label= "No Stock";
+				};
+			};
+		};
 		class STB73_ACE_AUGA7
 		{
 			label= "[73] AUG A7";
@@ -140,7 +165,7 @@ class XtdGearModels
 				};
 				class Short
 				{
-					label= "Short Barrel";
+					label= "Integral Suppressor";
 				};
 				class SMG
 				{

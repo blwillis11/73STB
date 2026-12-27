@@ -23,6 +23,8 @@ class CfgPatches {
             "STB73_MA40GL",
             "STB73_MA40",
             "STB73_MA37K",
+            "STB73_HVAP1",
+            "STB73_HVAP1_NoStock",
             "STB73_MA5B",
             "STB73_MA5BGL",
 			"STB73_MA5C",
@@ -167,6 +169,7 @@ class PointerSlot;
 class UnderBarrelSlot;
 // configs go here
 #include "data\XtdGearModels.hpp"
+#include "data\AR\HVAP1\hvap1_sounds.hpp"
 #include "CfgWeapons.hpp"
 #include "CfgVehicles.hpp"
 
@@ -348,6 +351,11 @@ class cfgMagazineWells{
 			"STB73_36Rnd_127x30_SAP_Mag_Tracer_IR"
 		};
 	};
+	class STB73_32Rnd_45ACP_MagWell{
+		STB73_Magazines[] = {
+			"STB73_32Rnd_45ACP_Mag"
+		};
+	};
 	class STB73_4Rnd_145x114_MagWell{
 		STB73_Magazines[] = {
 			"STB73_M232_145x114x4_APFSDS",
@@ -380,6 +388,7 @@ class CfgMovesBasic
 		GestureReloadAugA7_SCQS="";
 		GestureReloadAugA7_M301_UGL="";
 		GestureReloadAugA7_SCQS_UGL="";
+		GestureReloadSTB73_HVAP1="";
 	};
 	class Actions
 	{
@@ -394,6 +403,7 @@ class CfgMovesBasic
 			GestureReloadAugA7_SCQS[]={"GestureReloadAugA7_SCQS","Gesture"};
 			GestureReloadAugA7_M301_UGL[]={"GestureReloadAugA7_M301_UGL","Gesture"};
 			GestureReloadAugA7_SCQS_UGL[]={"GestureReloadAugA7_SCQS_UGL","Gesture"};
+			GestureReloadSTB73_HVAP1[]={"GestureReloadSTB73_HVAP1","Gesture"};
 		};
 		class RifleBaseStandActions;
 		class RifleProneActions: RifleBaseStandActions
@@ -407,6 +417,7 @@ class CfgMovesBasic
 			GestureReloadAugA7_SCQS[]={"GestureReloadAugA7_SCQS_Prone","Gesture"};
 			GestureReloadAugA7_M301_UGL[]={"GestureReloadAugA7_M301_UGL_Prone","Gesture"};
 			GestureReloadAugA7_SCQS_UGL[]={"GestureReloadAugA7_SCQS_UGL_Prone","Gesture"};
+			GestureReloadSTB73_HVAP1[]={"GestureReloadSTB73_HVAP1_Prone","Gesture"};
 		};
 		class RifleAdjustProneBaseActions;
 		class RifleAdjustRProneActions: RifleAdjustProneBaseActions
@@ -420,6 +431,7 @@ class CfgMovesBasic
 			GestureReloadAugA7_SCQS[]={"GestureReloadAugA7_SCQS_Prone","Gesture"};
 			GestureReloadAugA7_M301_UGL[]={"GestureReloadAugA7_M301_UGL_Prone","Gesture"};
 			GestureReloadAugA7_SCQS_UGL[]={"GestureReloadAugA7_SCQS_UGL_Prone","Gesture"};
+			GestureReloadSTB73_HVAP1[]={"GestureReloadSTB73_HVAP1_Prone","Gesture"};
 		};
 		class RifleAdjustLProneActions: RifleAdjustProneBaseActions
 		{
@@ -432,6 +444,7 @@ class CfgMovesBasic
 			GestureReloadAugA7_SCQS[]={"GestureReloadAugA7_SCQS_Context","Gesture"};
 			GestureReloadAugA7_M301_UGL[]={"GestureReloadAugA7_M301_UGL_Context","Gesture"};
 			GestureReloadAugA7_SCQS_UGL[]={"GestureReloadAugA7_SCQS_UGL_Context","Gesture"};
+			GestureReloadSTB73_HVAP1[]={"GestureReloadSTB73_HVAP1_Context","Gesture"};
 		};
 		class RifleAdjustFProneActions: RifleAdjustProneBaseActions
 		{
@@ -444,6 +457,7 @@ class CfgMovesBasic
 			GestureReloadAugA7_SCQS[]={"GestureReloadAugA7_SCQS_Context","Gesture"};
 			GestureReloadAugA7_M301_UGL[]={"GestureReloadAugA7_M301_UGL_Context","Gesture"};
 			GestureReloadAugA7_SCQS_UGL[]={"GestureReloadAugA7_SCQS_UGL_Context","Gesture"};
+			GestureReloadSTB73_HVAP1[]={"GestureReloadSTB73_HVAP1_Context","Gesture"};
 		};
 	};
 };
@@ -577,6 +591,32 @@ class CfgGesturesMale
 		class GestureReloadAugA7_SCQS_UGL_Prone: GestureReloadAugA7_SCQS_UGL
 		{
 			file="z\73STB\addons\weapons\data\AR\AUG\anim\AugA7_SCQS_UGL_ProneReloadAnim.rtm";
+		};
+		// HVAP-1
+		class GestureReloadSTB73_HVAP1: GestureReloadBase
+		{
+			file="\z\73STB\addons\weapons\data\AR\HVAP1\anim\hvap1reload.rtm";
+			looped=0;
+			speed=0.41667; // 2.4 s
+			mask="handsWeapon";
+			weaponIK=1;
+			headBobStrength=0.1;
+			headBobMode=2;
+			// 1 = hand stays where handAnim puts it on the gun, 0 = hand follows this animation
+			leftHandIKBeg=1;
+			leftHandIKEnd=1;
+			leftHandIKCurve[]={0,1, 0.02,1, 0.06,0, 0.96,0, 1,1};
+			rightHandIKBeg=1;
+			rightHandIKEnd=1;
+			rightHandIKCurve[]={1};
+		};
+		class GestureReloadSTB73_HVAP1_Context: GestureReloadSTB73_HVAP1
+		{
+			mask="handsWeapon_context";
+		};
+		class GestureReloadSTB73_HVAP1_Prone: GestureReloadSTB73_HVAP1
+		{
+			file="\z\73STB\addons\weapons\data\AR\HVAP1\anim\hvap1reload_prone.rtm";
 		};
 	};
 };

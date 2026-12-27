@@ -491,6 +491,21 @@ class STB73_60Rnd_5x23_AUG_NARQ_Mag: STB73_60Rnd_5x23_AUG_Mag{
     ammo="STB73_5x23_Caseless_NARQ";
 };
 
+// .45 ACP magazines
+
+class 30Rnd_45ACP_Mag_SMG_01;
+
+class STB73_32Rnd_45ACP_Mag: 30Rnd_45ACP_Mag_SMG_01
+{
+    author=AUTHOR;
+    scope=2;
+    displayName="[73] 32Rnd .45 ACP Magazine";
+    descriptionShort="Caliber: .45 ACP<br/>Rounds: 32<br/>Used in: HVAP-1";
+    model="\z\73STB\addons\weapons\data\AR\HVAP1\HVAP1_mag.p3d"; // on the ground
+    ammo="STB73_B_45ACP_Ball";
+    count=32;
+};
+
 // 14.5x114mm magazines
 
 class NSWep_M232_145x114x4_APFSDS;
