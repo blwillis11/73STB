@@ -39,7 +39,7 @@ class STB73_ZeusLabel: STB73_ZeusText
 {
 	font = "EtelkaMonospacePro";
 	sizeEx = GH(0.7);
-	h = GH(0.9);
+	h = GH(1.2); // a tighter box cuts off the top of the letters at some positions
 	colorText[] = COLOR_CYAN;
 };
 class STB73_ZeusFill: STB73_ZeusText
@@ -122,7 +122,7 @@ class STB73_ZeusCombo: RscCombo
 	{ \
 		text = "73RD SHOCK TROOPER BATTALION"; \
 		x = GX(4.8,PANEL_W); \
-		y = GY(0.8,PANEL_H); \
+		y = GY(0.6,PANEL_H); \
 		w = GW(PANEL_W - 11.2); \
 	}; \
 	class HeaderLine: STB73_ZeusFill \
@@ -169,56 +169,56 @@ class STB73_ZeusDisplay_PelicanResupply
 		{
 			text = "APPROACH FROM";
 			x = GX(1,PANEL_W);
-			y = GY(7.0,PANEL_H);
+			y = GY(6.7,PANEL_H);
 			w = GW(20.5);
 		};
 		class DistanceLabel: STB73_ZeusLabel
 		{
 			text = "SPAWN DISTANCE";
 			x = GX(1,PANEL_W);
-			y = GY(9.9,PANEL_H);
+			y = GY(9.6,PANEL_H);
 			w = GW(20.5);
 		};
 		class ExitLabel: STB73_ZeusLabel
 		{
 			text = "EXIT DIRECTION";
 			x = GX(1,PANEL_W);
-			y = GY(12.8,PANEL_H);
+			y = GY(12.5,PANEL_H);
 			w = GW(20.5);
 		};
 		class StyleLabel: STB73_ZeusLabel
 		{
 			text = "PELICAN STYLE";
 			x = GX(1,PANEL_W);
-			y = GY(15.7,PANEL_H);
+			y = GY(15.4,PANEL_H);
 			w = GW(20.5);
 		};
 		class HeightLabel: STB73_ZeusLabel
 		{
 			text = "FLY IN HEIGHT";
 			x = GX(1,PANEL_W);
-			y = GY(18.6,PANEL_H);
+			y = GY(18.3,PANEL_H);
 			w = GW(20.5);
 		};
 		class SideLabel: STB73_ZeusLabel
 		{
 			text = "SIDE";
 			x = GX(1,PANEL_W);
-			y = GY(21.5,PANEL_H);
+			y = GY(21.2,PANEL_H);
 			w = GW(20.5);
 		};
 		class VehicleLabel: STB73_ZeusLabel
 		{
 			text = "VEHICLE OR CRATE";
 			x = GX(22.5,PANEL_W);
-			y = GY(7.0,PANEL_H);
+			y = GY(6.7,PANEL_H);
 			w = GW(20.5);
 		};
 		class PodsLabel: STB73_ZeusLabel
 		{
 			text = "SUPPLY PODS";
 			x = GX(22.5,PANEL_W);
-			y = GY(9.9,PANEL_H);
+			y = GY(9.6,PANEL_H);
 			w = GW(20.5);
 		};
 	};
@@ -385,63 +385,63 @@ class STB73_ZeusDisplay_PelicanAirAssault
 		{
 			text = "APPROACH FROM";
 			x = GX(1,PANEL_W);
-			y = GY(7.0,PANEL_H);
+			y = GY(6.7,PANEL_H);
 			w = GW(20.5);
 		};
 		class DistanceLabel: STB73_ZeusLabel
 		{
 			text = "SPAWN DISTANCE";
 			x = GX(1,PANEL_W);
-			y = GY(9.9,PANEL_H);
+			y = GY(9.6,PANEL_H);
 			w = GW(20.5);
 		};
 		class ExitLabel: STB73_ZeusLabel
 		{
 			text = "EXIT DIRECTION";
 			x = GX(1,PANEL_W);
-			y = GY(12.8,PANEL_H);
+			y = GY(12.5,PANEL_H);
 			w = GW(20.5);
 		};
 		class StyleLabel: STB73_ZeusLabel
 		{
 			text = "PELICAN STYLE";
 			x = GX(1,PANEL_W);
-			y = GY(15.7,PANEL_H);
+			y = GY(15.4,PANEL_H);
 			w = GW(20.5);
 		};
 		class HeightLabel: STB73_ZeusLabel
 		{
 			text = "FLY IN HEIGHT";
 			x = GX(1,PANEL_W);
-			y = GY(18.6,PANEL_H);
+			y = GY(18.3,PANEL_H);
 			w = GW(20.5);
 		};
 		class SideLabel: STB73_ZeusLabel
 		{
 			text = "SIDE";
 			x = GX(1,PANEL_W);
-			y = GY(21.5,PANEL_H);
+			y = GY(21.2,PANEL_H);
 			w = GW(20.5);
 		};
 		class VehicleLabel: STB73_ZeusLabel
 		{
 			text = "VEHICLE OR CRATE";
 			x = GX(22.5,PANEL_W);
-			y = GY(7.0,PANEL_H);
+			y = GY(6.7,PANEL_H);
 			w = GW(20.5);
 		};
 		class SquadsLabel: STB73_ZeusLabel
 		{
 			text = "SQUADS";
 			x = GX(22.5,PANEL_W);
-			y = GY(9.9,PANEL_H);
+			y = GY(9.6,PANEL_H);
 			w = GW(20.5);
 		};
 		class MoveOffLabel: STB73_ZeusLabel
 		{
 			text = "MOVE OFF DIRECTION";
 			x = GX(22.5,PANEL_W);
-			y = GY(14.92,PANEL_H);
+			y = GY(14.62,PANEL_H);
 			w = GW(20.5);
 		};
 	};
@@ -559,7 +559,7 @@ class STB73_ZeusDisplay_ODSTDrop
 {
 	idd = 27000;
 	movingEnable = 0;
-	onLoad = "0 = [] spawn {private ['_v']; _logic = (missionnamespace getvariable ['BIS_fnc_initCuratorAttributes_target',objnull]);  _v = (_logic getVariable ['OPTRE_ModuleValue',[5,11,3,7,8,3,2,7]]); for '_i' from 0 to 7 do { lbSetCurSel [([1500,1501,1502,1503,1504,1505,1506,1507] select _i), (_v select _i)];};};";
+	onLoad = "0 = [] spawn {private ['_v']; _logic = (missionnamespace getvariable ['BIS_fnc_initCuratorAttributes_target',objnull]);  _v = (_logic getVariable ['OPTRE_ModuleValue',profileNamespace getVariable ['STB73_Zeus_ODSTDrop',[5,11,3,7,8,3,2,7]]]); for '_i' from 0 to 7 do { lbSetCurSel [([1500,1501,1502,1503,1504,1505,1506,1507] select _i), (_v select _i)];};};";
 	class ControlsBackground
 	{
 		ZEUS_PANEL
@@ -585,56 +585,56 @@ class STB73_ZeusDisplay_ODSTDrop
 		{
 			text = "ODST 1";
 			x = GX(1,PANEL_W);
-			y = GY(7.0,PANEL_H);
+			y = GY(6.7,PANEL_H);
 			w = GW(20.5);
 		};
 		class Man2Label: STB73_ZeusLabel
 		{
 			text = "ODST 2";
 			x = GX(1,PANEL_W);
-			y = GY(9.9,PANEL_H);
+			y = GY(9.6,PANEL_H);
 			w = GW(20.5);
 		};
 		class Man3Label: STB73_ZeusLabel
 		{
 			text = "ODST 3";
 			x = GX(1,PANEL_W);
-			y = GY(12.8,PANEL_H);
+			y = GY(12.5,PANEL_H);
 			w = GW(20.5);
 		};
 		class Man4Label: STB73_ZeusLabel
 		{
 			text = "ODST 4";
 			x = GX(1,PANEL_W);
-			y = GY(15.7,PANEL_H);
+			y = GY(15.4,PANEL_H);
 			w = GW(20.5);
 		};
 		class Man5Label: STB73_ZeusLabel
 		{
 			text = "ODST 5";
 			x = GX(22.5,PANEL_W);
-			y = GY(7.0,PANEL_H);
+			y = GY(6.7,PANEL_H);
 			w = GW(20.5);
 		};
 		class Man6Label: STB73_ZeusLabel
 		{
 			text = "ODST 6";
 			x = GX(22.5,PANEL_W);
-			y = GY(9.9,PANEL_H);
+			y = GY(9.6,PANEL_H);
 			w = GW(20.5);
 		};
 		class Man7Label: STB73_ZeusLabel
 		{
 			text = "ODST 7";
 			x = GX(22.5,PANEL_W);
-			y = GY(12.8,PANEL_H);
+			y = GY(12.5,PANEL_H);
 			w = GW(20.5);
 		};
 		class Man8Label: STB73_ZeusLabel
 		{
 			text = "ODST 8";
 			x = GX(22.5,PANEL_W);
-			y = GY(15.7,PANEL_H);
+			y = GY(15.4,PANEL_H);
 			w = GW(20.5);
 		};
 	};
@@ -715,7 +715,7 @@ class STB73_ZeusDisplay_ODSTDrop
 		class Close: STB73_ZeusButton
 		{
 			text = "CLOSE";
-			onButtonClick = "closeDialog 0;";
+			onButtonClick = "profileNamespace setVariable ['STB73_Zeus_ODSTDrop',[1500,1501,1502,1503,1504,1505,1506,1507] apply {lbCurSel _x}]; closeDialog 0;";
 			x = GX(PANEL_W - 6,PANEL_W);
 			y = GY(1.5,PANEL_H);
 			w = GW(5);
@@ -723,7 +723,7 @@ class STB73_ZeusDisplay_ODSTDrop
 		class Confirm: STB73_ZeusButton
 		{
 			text = "DROP";
-			onButtonClick = "_logic = (missionnamespace getvariable ['BIS_fnc_initCuratorAttributes_target',objnull]); { _logic setVariable [(_x select 1), (lbData [(_x select 0), (lbCurSel (_x select 0))]), true]; } forEach [ [1500,'ODST_Man_1'],[1501,'ODST_Man_2'],[1502,'ODST_Man_3'],[1503,'ODST_Man_4'],[1504,'ODST_Man_5'],[1505,'ODST_Man_6'],[1506,'ODST_Man_7'],[1507,'ODST_Man_8'] ]; closeDialog 0;";
+			onButtonClick = "_logic = (missionnamespace getvariable ['BIS_fnc_initCuratorAttributes_target',objnull]); { _logic setVariable [(_x select 1), (lbData [(_x select 0), (lbCurSel (_x select 0))]), true]; } forEach [ [1500,'ODST_Man_1'],[1501,'ODST_Man_2'],[1502,'ODST_Man_3'],[1503,'ODST_Man_4'],[1504,'ODST_Man_5'],[1505,'ODST_Man_6'],[1506,'ODST_Man_7'],[1507,'ODST_Man_8'] ]; profileNamespace setVariable ['STB73_Zeus_ODSTDrop',[1500,1501,1502,1503,1504,1505,1506,1507] apply {lbCurSel _x}]; closeDialog 0;";
 			colorText[] = COLOR_PANEL;
 			colorBackground[] = COLOR_GOLD;
 			colorFocused[] = COLOR_GOLD;
