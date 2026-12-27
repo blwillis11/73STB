@@ -244,6 +244,7 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 			deleteVehicle _x;
 		} forEach (_crew select {isNull objectParent _x});
 		_crew = _crew select {!isNull objectParent _x};
+		_crewGroup addVehicle _veh;
 		_veh call _code;
 		_veh disableCollisionWith _pelican;
 	// _veh enableSimulation false;
@@ -472,16 +473,40 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 			// Between the two squads when a direction was picked. Otherwise they went east and west, so it goes
 			// north or south, whichever is closer to straight ahead
 			private _bearing = if (_moveOffDir < 0) then {[180, 0] select (cos (getDir _veh) > 0)} else {_moveOffDir};
-			_vehPositions = [_landingPos getPos [_moveOffDistance, _bearing]] + _vehPositions;
+			private _stopPos = _landingPos getPos [_moveOffDistance, _bearing];
+			_vehPositions = [_stopPos] + _vehPositions;
 
+			private _firstStop = -1;
 			{
 				private _wp = _crewGroup addWaypoint [_x, 0];
+				if (_forEachIndex == 0) then {
+					_firstStop = _wp select 1;
+				};
 				_wp setWaypointType "MOVE";
 				_wp setWaypointFormation "COLUMN";
-				_wp setWaypointBehaviour "COMBAT";
+				_wp setWaypointBehaviour (["COMBAT", "AWARE"] select (_forEachIndex == 0));
 				_wp setWaypointCombatMode "RED";
 				_wp setWaypointSpeed (["NORMAL", "LIMITED"] select (_forEachIndex == 0)); // slow until it is clear
 			} forEach _vehPositions;
+
+			// The driver sometimes doesn't set off, so repeat the order until it moves. Stop when it has arrived,
+			// gone on to its next waypoint or been given other orders
+			_waypointCount = count waypoints _crewGroup;
+			_crewGroup setCurrentWaypoint [_crewGroup, _firstStop];
+			_timeout = time + 90;
+			waitUntil {
+				sleep 10;
+				private _isDone = !alive _veh || {!alive driver _veh} || {time > _timeout}
+					|| {count waypoints _crewGroup != _waypointCount}
+					|| {currentWaypoint _crewGroup != _firstStop}
+					|| {_veh distance2D _stopPos < 10};
+				if (!_isDone && {abs (speed _veh) < 1}) then {
+					_veh awake true;
+					_veh engineOn true;
+					(driver _veh) doMove (waypointPosition [_crewGroup, _firstStop]);
+				};
+				_isDone
+			};
 		};
 	};
 

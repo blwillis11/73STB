@@ -51,9 +51,9 @@ class TransportItems
         name="tsp_flashbang_cts2";
         count=15;
     };
-    class _xx_TCP_M8R_Frag
+    class _xx_TCP_M9R_Frag
     {
-        name="TCP_M8R_Frag";
+        name="TCP_M9R_Frag";
         count=15;
     };
     class _xx_ACE_Clacker
