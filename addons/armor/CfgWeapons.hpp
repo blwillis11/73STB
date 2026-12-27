@@ -247,7 +247,7 @@ class CfgWeapons
         displayName = "[73] STB Beret";
         hiddenSelectionsTextures[]=
         {
-            "z\73STB\addons\armor\data\helmets\company\73_beret.paa"
+            "z\73STB\addons\armor\data\helmets\Trident\73_beret.paa"
         };
     };
     class H_Beret_Colonel;

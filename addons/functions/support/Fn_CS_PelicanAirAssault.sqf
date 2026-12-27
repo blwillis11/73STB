@@ -96,6 +96,7 @@
 // if !isServer exitWith {};
 
 private ["_pos", "_crew", "_crewGroup", "_group1", "_group2"];
+private _veh = objNull;
 
 // Variables 
 _pos = switch (typeName (_this select 0)) do {
@@ -118,6 +119,10 @@ _AssaultTroopsArray = [_this, 1, ["STB73_M12_LRV", "ODST", []]] call BIS_fnc_par
 _vehicleMagLiftedClassname = [_AssaultTroopsArray, 0, ""] call BIS_fnc_param;// _podArrayString select 0;
 _squadsFactions =  [_AssaultTroopsArray, 1, "10th MEB"] call BIS_fnc_param;// _podArrayString select 1;
 _waypointsMapMarkers = [_AssaultTroopsArray, 2, []] call BIS_fnc_param; // _podArrayString select 2;
+_squadsFactions2 = [_AssaultTroopsArray, 3, _squadsFactions] call BIS_fnc_param; // second squad, same as the first when not given
+if (_squadsFactions2 isEqualType 0) then {
+	_squadsFactions2 = _squadsFactions; // the Eden module sends a squad size here
+};
 /*if (_groupOneNumberOf > 6) then {
 		_groupOneNumberOf = 6;
 	};
@@ -130,21 +135,26 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 	_side = [_this, 6, west] call BIS_fnc_param;
 	_exitDir = [_this, 7, (_dir - 180)] call BIS_fnc_param;
 	_code = compile ([_this, 8, ""] call BIS_fnc_param);
-	_endWaypoint = compile ([_this, 9, "patrol"] call BIS_fnc_param);
+	_endWaypoint = [_this, 9, ""] call BIS_fnc_param;
 	
 	_VehWPPosArray = [];
 	
 // spawn Pelican. 
 	_className = switch _style do {
+		case "73rd"; // the Eden module sends the short names
 		case "73rd STB":  {
-			"STB73_D77_TC_Pelican"
+			"STB73_D77H_SOCOM_Pelican"
 		};
+		case "10th";
 		case "10th MEB":  {
 			"Splits_UNSC_D77_TC_Pelican"
 		};
 		default  {
 			"Splits_D77_TC_Pelican"
 		};
+	};
+	if !(isClass (configFile >> "CfgVehicles" >> _className)) then {
+		_className = "STB73_D77H_SOCOM_Pelican"; // the Splits Pelicans come from another mod
 	};
 	
 	_pelicanArray = [([[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call OPTRE_fnc_MathsTriangulatePos), (_dir - 180), _className, _side] call BIS_fnc_spawnVehicle;
@@ -199,17 +209,15 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 	
 	
 // spawn group and vehicle in / attachTo Pelican 
-	_squad = if (typeName _squadsFactions == "ARRAY") then {
-		_squadsFactions
-	} else {
-		(switch _squadsFactions do {
-			case "73rd STB": {
-				["STB73_STB_ODST_Team_Lead", "STB73_STB_ODST_Medic", "STB73_STB_ODST_AT", "STB73_ODST_U_Soldier", "STB73_STB_ODST_Autorifleman"]
-			};
-		})
+	// Every faction name uses our own ODSTs, the mod has no 10th MEB units
+	private _getSquad = {
+		if (_this isEqualType []) exitWith {_this};
+		["STB73_ODST_U_Soldier_TL", "STB73_ODST_U_Soldier_Medic", "STB73_ODST_U_Soldier_AT", "STB73_ODST_U_Soldier", "STB73_ODST_U_Soldier_AR"]
 	};
+	_squad = _squadsFactions call _getSquad;
+	_squad2 = _squadsFactions2 call _getSquad;
 	
-	_isVehicleDrop = (_vehicleMagLiftedClassname != ""); 
+	_isVehicleDrop = !(toLower _vehicleMagLiftedClassname in ["", "none"]);
 	if _isVehicleDrop then {
 		_veh = createVehicle [_vehicleMagLiftedClassname, [(_pos select 0), (_pos select 1), 10000], [], 0, "FLY"];
 		_pelican setVariable ["OPTRE_CS_SupPods", _veh, false];
@@ -219,9 +227,11 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 		(_crew select 0) moveInDriver _veh;
 		(_crew select 1) assignAsGunner _veh; 
 		(_crew select 1) moveInGunner _veh;
-		if (vehicle (_crew select 1) == (_crew select 1)) then {
-			deleteVehicle (_crew select 1);
-		};
+		// no seat for them, such as in a crate or a vehicle without a gunner
+		{
+			deleteVehicle _x;
+		} forEach (_crew select {isNull objectParent _x});
+		_crew = _crew select {!isNull objectParent _x};
 		_veh call _code;
 		_veh disableCollisionWith _pelican;
 	// _veh enableSimulation false;
@@ -253,7 +263,7 @@ _exitLeftWP setWaypointSpeed "FULL";
 	_exitLeftWP1 setWaypointBehaviour "AWARE";
 _exitLeftWP1 setWaypointTimeout [0, 0, 0];*/
 
-_group2 = [[0, 0, 0], _side, _squad] call BIS_fnc_spawnGroup;
+_group2 = [[0, 0, 0], _side, _squad2] call BIS_fnc_spawnGroup;
 {
 	_x assignAsCargo _pelican;
 	_x moveInCargo _pelican;
@@ -279,7 +289,7 @@ _exitRightWP1 setWaypointTimeout [0, 0, 0];*/
 {
 	private ["_MarkerPos"];
 	_MarkerPos = getMarkerPos _x;
-	if (str _MarkerPos != "[0, 0, 0]") then {
+	if (_MarkerPos isNotEqualTo [0, 0, 0]) then {
 		_x1 = _group1 addWaypoint [([_MarkerPos, 50, 90 ] call OPTRE_fnc_MathsTriangulatePos), 0];
 		_x1 setWaypointBehaviour "COMBAT";
 		_x1 setWaypointCombatMode "RED";
@@ -292,6 +302,14 @@ _exitRightWP1 setWaypointTimeout [0, 0, 0];*/
 	};
 } forEach _waypointsMapMarkers;
 
+private _lastPos = _pos;
+if (_waypointsMapMarkers isNotEqualTo []) then {
+	private _markerPos = getMarkerPos (_waypointsMapMarkers select (count _waypointsMapMarkers - 1));
+	if (_markerPos isNotEqualTo [0, 0, 0]) then {
+		_lastPos = _markerPos;
+	};
+};
+
 switch (_endWaypoint) do {
 	case "cycle": {
 		{
@@ -301,14 +319,14 @@ switch (_endWaypoint) do {
 	};
 	case "garrison": {
 		{
-			_wpX = _x addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
+			_wpX = _x addWaypoint [_lastPos, 0];
 			_wpX setWaypointType "MOVE";
 			_wpX setWaypointStatements ["true", "0 = [(group this), (getPos this), 100, 2, true] call CBA_fnc_taskDefend"];
 		} forEach [_group1, _group2];
 	};
 	case "patrol": {
 		{
-			_wpX = _x addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
+			_wpX = _x addWaypoint [_lastPos, 0];
 			_wpX setWaypointType "MOVE";
 			_wpX setWaypointStatements ["true", "[(group this), (getPos this), 300, 7, 'MOVE', 'AWARE', 'YELLOW', 'LIMITED', 'STAG COLUMN', 'this spawn CBA_fnc_searchNearby', [3, 6, 9]] call CBA_fnc_taskPatrol;
 			"];

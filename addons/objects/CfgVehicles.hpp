@@ -13,7 +13,7 @@ class CfgVehicles
 		displayName = "Flag (73rd STB)";
 		scope = 2;
 		scopeCurator = 2;
-		faction = "STB73_Assets";
+		faction = "STB73_STB";
 		editorCategory = "STB73_Objects";
 		editorSubcategory = "STB73_Misc_EdSubcat";
 		class EventHandlers
@@ -28,7 +28,7 @@ class CfgVehicles
 		displayName = "Flag (73rd STB) (Damaged)";
 		scope = 2;
 		scopeCurator = 2;
-		faction = "STB73_Assets";
+		faction = "STB73_STB";
 		editorCategory = "STB73_Objects";
 		editorSubcategory = "STB73_Misc_EdSubcat";
 		class EventHandlers
@@ -45,7 +45,7 @@ class CfgVehicles
 		displayName = "73rd STB Ceremonial Flag";
 		scope = 2;
 		scopeCurator = 2;
-		faction = "STB73_Assets";
+		faction = "STB73_STB";
 		editorCategory = "STB73_Objects";
 		editorSubcategory = "STB73_Misc_EdSubcat";
 		hiddenSelectionsTextures[] = 
@@ -62,7 +62,7 @@ class CfgVehicles
 		displayName = "Flag Banner (73rd STB)";
 		scope = 2;
 		scopeCurator = 2;
-		faction = "STB73_Assets";
+		faction = "STB73_STB";
 		editorCategory = "STB73_Objects";
 		editorSubcategory = "STB73_Misc_EdSubcat";
 		hiddenSelectionsTextures[] = 
@@ -96,7 +96,7 @@ class CfgVehicles
 		scope = 2;
 		scopeCurator = 2;
 		scopeEditor = 2;
-		faction = "STB73_Assets";
+		faction = "STB73_STB";
 		editorCategory = "STB73_Objects";
 		editorSubcategory = "STB73_Misc_EdSubCat";
 		hiddenSelectionsTextures[] = 

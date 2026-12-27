@@ -104,7 +104,7 @@ class STB73_ZeusDisplay_PelicanResupply
 			y="0.368 * safezoneH + safezoneY";
 			w="0.0670312 * safezoneW";
 			h="0.022 * safezoneH";
-			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',270]]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['STB73_Zeus_PelicanReSup',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 0);";
+			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',315]]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['STB73_Zeus_PelicanReSup',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 0);";
 		};
 		class OPTRE_ZEUS_SructuredText_1002: OPTRE_ZEUS_SructuredText
 		{
@@ -140,7 +140,7 @@ class STB73_ZeusDisplay_PelicanResupply
 			y="0.434 * safezoneH + safezoneY";
 			w="0.0670312 * safezoneW";
 			h="0.022 * safezoneH";
-			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',270]]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['STB73_Zeus_PelicanReSup',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 2);";
+			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',315]]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['STB73_Zeus_PelicanReSup',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 2);";
 		};
 		class OPTRE_ZEUS_SructuredText_1004: OPTRE_ZEUS_SructuredText
 		{
@@ -373,7 +373,7 @@ class STB73_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 		class OPTRE_Zeus_RscCombo_2100: OPTRE_Zeus_RscCombo
 		{
 			idc=2100;
-			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',270]]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 0);";
+			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',315]]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 0);";
 			x="0.438124 * safezoneW + safezoneX";
 			y="0.368 * safezoneH + safezoneY";
 			w="0.0670312 * safezoneW";
@@ -409,7 +409,7 @@ class STB73_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 		class OPTRE_Zeus_RscCombo_2102: OPTRE_Zeus_RscCombo
 		{
 			idc=2102;
-			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',270]]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 2);";
+			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetValue [_i, (_x select 1)];} forEach [['North',0],['North-East',45],['East',90],['South-East',135],['South',180],['South-West',225],['West',270],['North-West',315]]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 2);";
 			x="0.438125 * safezoneW + safezoneX";
 			y="0.434 * safezoneH + safezoneY";
 			w="0.0670312 * safezoneW";

@@ -194,7 +194,7 @@ class CfgVehicles
 				{
 					class n1	{name = "Pelican Side: EAST"; value = "EAST"; }; 
 					class n2	{name = "Pelican Side: WEST"; value = "WEST"; default = 1;}; 
-					class n3    {name = "Pelican Side: Independent"; value = "INDEPENDENT ";};		
+					class n3    {name = "Pelican Side: Independent"; value = "INDEPENDENT";};		
 					class n4    {name = "Pelican Side: civilian"; value = "CIVILIAN";};						
 				};
 			};
@@ -539,57 +539,57 @@ class CfgVehicles
                     class n3
                     {
                         name="[73] ODST STB Rifleman";
-                        value="73_STB_ODST_Rifleman";
+                        value="STB73_ODST_U_Soldier";
                     };
                     class n4
                     {
                         name="[73] ODST STB Rifleman AT";
-                        value="73_STB_ODST_AT";
+                        value="STB73_ODST_U_Soldier_AT";
                     };
                     class n5
                     {
                         name="[73] ODST STB Autorifleman";
-                        value="73_STB_ODST_Autorifleman";
+                        value="STB73_ODST_U_Soldier_AR";
                     };
                     class n6
                     {
                         name="[73] ODST STB Marksman";
-                        value="73_STB_ODST_Marksman";
+                        value="STB73_ODST_U_Soldier_M";
                     };
                     class n7
                     {
                         name="[73] ODST STB Grenadier";
-                        value="73_STB_ODST_Grenadier";
+                        value="STB73_ODST_U_Soldier_GL";
                     };
                     class n8
                     {
                         name="[73] ODST STB Sniper";
-                        value="73_STB_ODST_Sniper";
+                        value="STB73_ODST_U_Soldier_Sniper";
                     };
                     class n9
                     {
                         name="[73] ODST STB Demo";
-                        value="73_STB_ODST_Demo";
+                        value="STB73_ODST_U_Soldier_Exp";
                     };
                     class n10
                     {
                         name="[73] ODST STB Scout";
-                        value="73_STB_ODST_Scout";
+                        value="STB73_ODST_U_Soldier_Spotter";
                     };
                     class n11
                     {
                         name="[73] ODST STB Team Lead";
-                        value="73_STB_ODST_Team_Lead";
+                        value="STB73_ODST_U_Soldier_TL";
                     };
                     class n12
                     {
                         name="[73] ODST STB SORC";
-                        value="73_STB_ODST_Medic";
+                        value="STB73_ODST_U_Soldier_Medic";
                     };
                     class n13
                     {
                         name="[73] ODST STB Squad Lead";
-                        value="73_STB_ODST_Squad_Lead";
+                        value="STB73_ODST_U_Soldier_SL";
                     };
                 };
             };
@@ -755,7 +755,7 @@ class CfgVehicles
                     class n3
                     {
                         name="Side: Independent";
-                        value="INDEPENDENT ";
+                        value="INDEPENDENT";
                     };
                     class n4
                     {
@@ -846,7 +846,7 @@ class CfgVehicles
                     class n3
                     {
                         name="Patrol Around Final Waypoint";
-                        value="patrol ";
+                        value="patrol";
                     };
                 };
             };

@@ -39,12 +39,9 @@ class CfgPatches {
             "STB73_VT37X_EW",
             "STB73_VT37X_CAP",
             "STB73_YSS_1000_A_VTOL_Single",
-            "STB73_Shortsword_01_F",
-            "STB73_JT_RM2_Longsword_dynamicLoadout_F",
             "STB73_M875",
             "STB73_M808BM_MBT",
             "STB73_M808B2_MBT",
-            "STB73_M808BMk2",
             "STB73_cart"
         }; 
         weapons[] = {

@@ -72,7 +72,8 @@ _veh = _logic getVariable "vehicle";
 	_flyInHeight,
 	_side,
 	_exitDir,
-	_code
+	_code,
+	(_logic getVariable ["finalWaypoint", ""])
 ] call STB73_fnc_CS_PelicanAirAssault;
 
 if (!isNull _logic) then {

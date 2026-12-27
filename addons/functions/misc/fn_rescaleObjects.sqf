@@ -23,18 +23,14 @@ params [
 ];
 
 private _scale = _logic getVariable ["RescaleFactor", 1];
-private _objectPosition = getPosATL (_units select 0);
 
 /* if called from a client, forward the request to the server and return.
-	   if on the server, perform the work (create attach object, spawn worker).
+	   if on the server, perform the work in a spawned thread.
 */
 if (!isServer) then {
 	[_logic, _units, _activated] remoteExecCall ["STB73_fnc_rescaleObjects", 2];
 	true
 } else {
-	private _attachObject = "STB73_Stand_In" createVehicle _objectPosition;
-	hideObjectGlobal _attachObject;
-
 	/*
 		 Run the actual rescale work in a spawned thread. The original code used
 		 waitUntil/sleep which causes a "suspending not allowed in this context"
@@ -42,12 +38,14 @@ if (!isServer) then {
 		 contexts like init). By spawning a new thread we return immediately and
 		 perform sleeps/waitUntil safely.
 	*/
-	[_units, _attachObject, _scale] spawn {
-		params ["_unitsArr", "_attachObj", "_scaleVal"];
+	[_units, _scale] spawn {
+		params ["_unitsArr", "_scaleVal"];
 		{
 			private _unit = _x;
-			private _unitDir = getDir _unit;
-			_attachObj setDir _unitDir;
+			// an invisible helper per object, so turning one does not turn the others
+			private _attachObj = createVehicle ["Land_HelipadEmpty_F", [0, 0, 0], [], 0, "CAN_COLLIDE"];
+			_attachObj setPosWorld getPosWorld _unit;
+			_attachObj setVectorDirAndUp [vectorDir _unit, vectorUp _unit];
 			_unit attachTo [_attachObj];
 			waitUntil {
 				attachedTo _unit == _attachObj

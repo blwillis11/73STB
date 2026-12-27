@@ -42,6 +42,14 @@ if (!(isNil "STB73_ThrustersEH")) then {
 STB73_ThrustersEH = addMissionEventHandler ["EachFrame", {
 	if (diag_frameNo % 2 == 0) exitWith {}; // Every other Frame
 	private _vehicle = (_thisArgs#0);
+	// Stop when the pilot has left the seat
+	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
+	if (_unit != driver _vehicle) exitWith {
+		removeMissionEventHandler ["EachFrame", _thisEventHandler];
+		STB73_ThrustersEH = nil;
+		_vehicle setVariable ["STB73_Thrusters_Engaged", false];
+		_vehicle setVariable ["STB73_Afterburners_Engaged", false];
+	};
 	private _hullDamage = _vehicle getHitPointDamage "hithull";
 	if (_hullDamage > 0.5) exitWith {
 		removeMissionEventHandler ["EachFrame", STB73_ThrustersEH];

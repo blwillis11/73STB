@@ -334,7 +334,7 @@ class ACE_Medical_Treatment_Actions
 	{
 		displayName="Constrict Suit";
 		displayNameProgress="Activating suit constriction...";
-		icon = "\z\addons\medical_gui\ui\tourniquet.paa";
+		icon = "\z\ace\addons\medical_gui\ui\tourniquet.paa";
 		allowedSelections[]=
 		{
 			"LeftArm",

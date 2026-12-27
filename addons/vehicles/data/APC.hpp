@@ -68,7 +68,7 @@ class STB73_M494_Oryx_AIE: OPTRE_M493_AIE
             priority = 1;
             liveries[]=
             {
-             "[""Standard"",[""\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_armor_co.paa","\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_main_co.paa","\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_net_ca.paa","\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_net_ca.paa","\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_net_ca.paa","\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_turret_co.paa","\OPTRE_Vehicles_Tracked\Oryx\data\texture\scorpion_mg_co.paa","\OPTRE_Vehicles_Tracked\Oryx\data\Texture\oryx_decal_ca.paa""]]",
+             "[""Standard"",[""\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_armor_co.paa"",""\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_main_co.paa"",""\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_net_ca.paa"",""\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_net_ca.paa"",""\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_net_ca.paa"",""\OPTRE_Vehicles_Tracked\Oryx\data\texture\oryx_turret_co.paa"",""\OPTRE_Vehicles_Tracked\Oryx\data\texture\scorpion_mg_co.paa"",""\OPTRE_Vehicles_Tracked\Oryx\data\Texture\oryx_decal_ca.paa""]]",
             };
         };
     };
@@ -114,7 +114,7 @@ class STB73_M411_APC:OPTRE_M411_APC_UNSC
 
             priority = 1;
             liveries[]= {
-             "[""Standard"",[""OPTRE_Vehicles\Bison\data\Bison_Body_standard_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Misc_standard_CO.paa","OPTRE_Vehicles\Bison\data\Bison_WheelsCannon_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Seats_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Interior_CO.paa","OPTRE_Vehicles\Bison\data\Bison_MFCDScreens_CO.paa""]]",
+             "[""Standard"",[""OPTRE_Vehicles\Bison\data\Bison_Body_standard_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Misc_standard_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_WheelsCannon_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Seats_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Interior_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_MFCDScreens_CO.paa""]]",
             };
         };
     };
@@ -153,7 +153,7 @@ class STB73_M412_IFV:OPTRE_M412_IFV_UNSC
 
             priority = 1;
             liveries[]= {
-             "[""Standard"",[""OPTRE_Vehicles\Bison\data\Bison_Body_standard_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Misc_standard_CO.paa","OPTRE_Vehicles\Bison\data\Bison_WheelsCannon_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Seats_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Interior_CO.paa","OPTRE_Vehicles\Bison\data\Bison_MFCDScreens_CO.paa","OPTRE_Vehicles\Bison\data\Bison_90mm_CO.paa""]]",
+             "[""Standard"",[""OPTRE_Vehicles\Bison\data\Bison_Body_standard_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Misc_standard_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_WheelsCannon_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Seats_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Interior_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_MFCDScreens_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_90mm_CO.paa""]]",
             };
         };
     };
@@ -192,7 +192,7 @@ class STB73_M413_MGS:OPTRE_M413_MGS_UNSC
 
             priority = 1;
             liveries[]= {
-             "[""Standard"",[""OPTRE_Vehicles\Bison\data\Bison_Body_standard_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Misc_standard_CO.paa","OPTRE_Vehicles\Bison\data\Bison_WheelsCannon_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Seats_CO.paa","OPTRE_Vehicles\Bison\data\Bison_Interior_CO.paa","OPTRE_Vehicles\Bison\data\Bison_MFCDScreens_CO.paa","OPTRE_Vehicles\Bison\data\Bison_90mm_CO.paa""]]",
+             "[""Standard"",[""OPTRE_Vehicles\Bison\data\Bison_Body_standard_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Misc_standard_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_WheelsCannon_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Seats_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_Interior_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_MFCDScreens_CO.paa"",""OPTRE_Vehicles\Bison\data\Bison_90mm_CO.paa""]]",
             };
         };
     };

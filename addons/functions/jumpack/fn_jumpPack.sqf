@@ -13,12 +13,7 @@ if (not _held) exitWith {
 	STB73_JumpPack_ON = false;
 	WMO_Enabled = true;
 	playSound "OPTRE_Sounds_Jetpack_End";
-	_backpackItems = backpackItems player;
-	removeBackpack player;
-	player addBackpack "STB73_JumpPack";
-	{
-		player addItemToBackpack _x;
-	} forEach _backpackItems;
+	["STB73_JumpPack"] call STB73_fnc_JumpPackSwap;
 	if (not (isNil "STB73_JumpPack_Effects")) then {
 		{
 			deleteVehicle _x;
@@ -81,12 +76,7 @@ player playMoveNow "PlayerStand";
 STB73_JumpPack_ON = true;
 WMO_Enabled = false;
 
-_backpackItems = backpackItems player;
-removeBackpack player;
-player addBackpack "STB73_JumpPack_on";
-{
-	player addItemToBackpack _x;
-} forEach _backpackItems;
+["STB73_JumpPack_on"] call STB73_fnc_JumpPackSwap;
 
 if (isNil "STB73_JumpPack_Effects") then {
 	_fireSparks1 = "#particlesource" createVehicleLocal [0, 0, 0];
@@ -145,12 +135,7 @@ while { STB73_JumpPack_ON } do {
 	if (_newFuel <= 0 or _newHeat >= 1) then {
 		STB73_JumpPack_ON = false;
 		playSound "OPTRE_Sounds_Jetpack_End";
-		_backpackItems = backpackItems player;
-		removeBackpack player;
-		player addBackpack "STB73_JumpPack";
-		{
-			player addItemToBackpack _x;
-		} forEach _backpackItems;
+		["STB73_JumpPack"] call STB73_fnc_JumpPackSwap;
 		if (not (isNil "STB73_JumpPack_Effects")) then {
 			{
 				deleteVehicle _x;

@@ -137,11 +137,8 @@ _code = compile ([_this, 8, ""] call BIS_fnc_param);
 _gunner = false;
 _podArray = [];
 
-_className = switch _style do {
-	case "standard": {
-		"STB73_D77_TC_Pelican"
-	};
-};
+// Every style uses our one Pelican for now
+_className = "STB73_D77H_SOCOM_Pelican";
 
 _SpawnPos = [[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call OPTRE_fnc_MathsTriangulatePos;
 _pelicanArray = [_SpawnPos, (_dir - 180), _className, _side] call BIS_fnc_spawnVehicle;
@@ -205,7 +202,7 @@ if (typeName _podArrayString == "ARRAY") then {
 		_count = 0;
 		{
 			_time = (_count * 0.25);
-			[_x, _time] spawn STB73_fnc_CS_MonitorSupplyPodDrop;
+			[_x, _time] spawn STB73_fnc_CS_MonitorResupply;
 			_count = _count + 1;
 		} forEach (vehicle this getVariable ""STB73_CS_SupPods"");
 		vehicle this setVariable [""STB73_CS_SupPods"", [], false];
@@ -219,7 +216,7 @@ _wpDrop setWaypointCompletionRadius 0;
 _count = 0;
 {
 	if (_count < 6) then {
-		_podClass = if (_x in ["STB73_SupplyPod_Sniper", "STB73_SupplyPod_Medical", "STB73_SupplyPod_AR", "STB73_SupplyPod_Autorifles", "STB73_SupplyPod_SMG", "STB73_SupplyPod_CQB", "STB73_SupplyPod_ARGL", "STB73_SupplyPod_AT", "STB73_SupplyPod_Marksman", "STB73_SupplyPod_Autorifles", "STB73_SupplyPod_Medical"]) then {
+		_podClass = if (_x in ["STB73_SupplyPod_Sniper", "STB73_SupplyPod_Medical", "STB73_SupplyPod_AR", "STB73_SupplyPod_Autorifles", "STB73_SupplyPod_SMG", "STB73_SupplyPod_CQB", "STB73_SupplyPod_ARGL", "STB73_SupplyPod_AT", "STB73_SupplyPod_Marksman", "STB73_SupplyPod_EOD", "STB73_SupplyPod_VehicleRefuel", "STB73_SupplyPod_VehicleAmmo", "STB73_SupplyPod_VehicleRepair", "STB73_SupplyPod_Emptypod"]) then {
 			_x;
 		} else {
 			(switch _x do {
@@ -295,12 +292,8 @@ _count = 0;
 				[ 1.1, -3.7, -.2]
 			};
 		})];
-		if (typeName _x == "STRING") then {
-			if (_x == "Empty") then {
-				{
-					_pod call _code;
-				};
-			};
+		if (_x in ["Empty", "STB73_SupplyPod_Emptypod"]) then {
+			_pod call _code;
 		};
 		_podArray pushBack _pod;
 		_count = _count + 1;

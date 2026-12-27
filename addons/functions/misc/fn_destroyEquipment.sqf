@@ -14,16 +14,18 @@ if (!(_state)) exitWith {
 };
 
 _action = ["Break Sensitive Equipment", "Break Sensitive Equipment", "", {
-	_target unassignItem "ItemCTab";
-	_target removeItem "ItemCTab";
-	_target unassignItem "ItemAndroid";
-	_target removeItem "ItemAndroid";
+	// These commands have to run where the target is local, which is the other player's computer
+	private _break = {
+		[_target, _this] remoteExecCall ["unassignItem", _target];
+		[_target, _this] remoteExecCall ["removeItem", _target];
+	};
+	"ItemCTab" call _break;
+	"ItemAndroid" call _break;
 	{
 		if (!(_x isKindOf ["ItemRadio", configFile >> "CfgWeapons"])) then {
 			continue;
 		};
-		_target unassignItem _x;
-		_target removeItem _x;
+		_x call _break;
 	} forEach assignedItems _target;
 	[_target, 0, ["ACE_MainActions", "Break Sensitive Equipment"]] remoteExec ["ace_interact_menu_fnc_removeActionFromObject"];
 }, {
