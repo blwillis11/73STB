@@ -166,7 +166,7 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 		_className = "STB73_D77H_SOCOM_Pelican"; // the Splits Pelicans come from another mod
 	};
 	
-	_pelicanArray = [([[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call OPTRE_fnc_MathsTriangulatePos), (_dir - 180), _className, _side] call BIS_fnc_spawnVehicle;
+	_pelicanArray = [([[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call STB73_fnc_OffsetPos), (_dir - 180), _className, _side] call BIS_fnc_spawnVehicle;
 	_pelican = _pelicanArray select 0;
 // _pelicanCrewArray = _pelicanArray select 1;
 	_pelicanGroup = _pelicanArray select 2;
@@ -272,7 +272,7 @@ _group2 = [[0, 0, 0], _side, _squad2] call BIS_fnc_spawnGroup;
 // Places to go on to after the first stop, without markers that don't exist
 private _markerPositions = (_waypointsMapMarkers apply {getMarkerPos _x}) select {_x isNotEqualTo [0, 0, 0]};
 if _isVehicleDrop then {
-	_VehWPPosArray = _markerPositions apply {[_x, 100, 270] call OPTRE_fnc_MathsTriangulatePos};
+	_VehWPPosArray = _markerPositions apply {[_x, 100, 270] call STB73_fnc_OffsetPos};
 };
 
 // With no markers there is nothing to cycle through, so the squads stay where they stopped and wait for orders
@@ -294,7 +294,7 @@ private _sendSquad = {
 	_group setCurrentWaypoint _wp;
 
 	{
-		private _markerWp = _group addWaypoint [([_x, 50, _markerBearing] call OPTRE_fnc_MathsTriangulatePos), 0];
+		private _markerWp = _group addWaypoint [([_x, 50, _markerBearing] call STB73_fnc_OffsetPos), 0];
 		_markerWp setWaypointBehaviour "COMBAT";
 		_markerWp setWaypointCombatMode "RED";
 	} forEach _markerPositions;
@@ -321,8 +321,8 @@ private _sendSquad = {
 
 // The markers are followed 50 m apart: the first squad to the east of them, the second to the west
 private _squadOrders = [
-	[_group1, _pos, ([_pos, _moveOffDistance, _squadBearings select 0] call OPTRE_fnc_MathsTriangulatePos), _markerPositions, 90, _endWaypoint],
-	[_group2, _pos, ([_pos, _moveOffDistance, _squadBearings select 1] call OPTRE_fnc_MathsTriangulatePos), _markerPositions, 270, _endWaypoint]
+	[_group1, _pos, ([_pos, _moveOffDistance, _squadBearings select 0] call STB73_fnc_OffsetPos), _markerPositions, 90, _endWaypoint],
+	[_group2, _pos, ([_pos, _moveOffDistance, _squadBearings select 1] call STB73_fnc_OffsetPos), _markerPositions, 270, _endWaypoint]
 ];
 private _squadWaypointCounts = [count waypoints _group1, count waypoints _group2];
 
@@ -337,7 +337,7 @@ _allUnits = if _isVehicleDrop then {
 } forEach allCurators;
 
 // Give Pelican waypoints
-_wpDropAproach = _pelicanGroup addWaypoint [([_pos, 1000, _dir] call OPTRE_fnc_MathsTriangulatePos), 0];
+_wpDropAproach = _pelicanGroup addWaypoint [([_pos, 1000, _dir] call STB73_fnc_OffsetPos), 0];
 _wpDropAproach setWaypointStatements ["true", "if isServer then {
 	_pelican = vehicle this;
 	_pelican flyInHeight 12;
@@ -370,7 +370,7 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 	_veh,
 	_crewGroup,
 	_VehWPPosArray,
-	([_pos, _dis, _exitDir] call OPTRE_fnc_MathsTriangulatePos),
+	([_pos, _dis, _exitDir] call STB73_fnc_OffsetPos),
 	_flyInHeight,
 	_moveOffDir,
 	_moveOffDistance,

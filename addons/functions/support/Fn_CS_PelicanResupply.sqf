@@ -140,7 +140,7 @@ _podArray = [];
 // Every style uses our one Pelican for now
 _className = "STB73_D77H_SOCOM_Pelican";
 
-_SpawnPos = [[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call OPTRE_fnc_MathsTriangulatePos;
+_SpawnPos = [[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call STB73_fnc_OffsetPos;
 _pelicanArray = [_SpawnPos, (_dir - 180), _className, _side] call BIS_fnc_spawnVehicle;
 _pelican = _pelicanArray select 0;
 _pelicanGroup = _pelicanArray select 2;
@@ -196,7 +196,7 @@ _pelican addEventHandler ["GetOut", {
 }];
 
 if (typeName _podArrayString == "ARRAY") then {
-	_dropPosSupPods = [_pos, 100, (_dir - 180)] call OPTRE_fnc_MathsTriangulatePos;
+	_dropPosSupPods = [_pos, 100, (_dir - 180)] call STB73_fnc_OffsetPos;
 	_wpDrop = _pelicanGroup addWaypoint [_dropPosSupPods, 0];
 	_wpDrop setWaypointStatements ["true", "if isServer then {
 		_count = 0;
@@ -303,7 +303,7 @@ _count = 0;
 _pad = createVehicle ["Land_HelipadEmpty_F", _pos, [], 0, "FLY"];
 _pelican setVariable ["OPTRE_LANDPAD", _pad, false];
 
-_Aproach = [[(_pos select 0), (_pos select 1), _flyInHeight], 1000, _dir] call OPTRE_fnc_MathsTriangulatePos;
+_Aproach = [[(_pos select 0), (_pos select 1), _flyInHeight], 1000, _dir] call STB73_fnc_OffsetPos;
 _wpDropAproach = _pelicanGroup addWaypoint [_Aproach, 0];
 _wpDropAproach setWaypointStatements ["true", "(vehicle this) flyInHeight 12;
 "];
@@ -340,7 +340,7 @@ _veh call _code;
 [_veh, _pelican] call STB73_Fnc_PelicanAttachToPoints;
 };
 
-_endPos = [_pos, (2 * _dis), _exitDir] call OPTRE_fnc_MathsTriangulatePos;
+_endPos = [_pos, (2 * _dis), _exitDir] call STB73_fnc_OffsetPos;
 
 _wpFinal = _pelicanGroup addWaypoint [_endPos, 0];
 _wpFinal setWaypointStatements ["true", "if isServer then {
