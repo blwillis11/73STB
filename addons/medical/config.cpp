@@ -210,7 +210,7 @@ class ACE_Medical_Treatment_Actions
         condition="[_medic, _patient, _bodyPart] call STB73_fnc_canpressure";
         callbackFailure="STB73_fnc_endpressure";
         callbackSuccess="STB73_fnc_endpressure";
-        callbackProgress="[_medic, _patient, _bodyPart] call STB73_fnc_canpressure";
+        callbackProgress="STB73_fnc_progressPressure";
         callbackStart="STB73_fnc_doPressure";
         animationMedicProne="AinvPknlMstpSnonWnonDr_medic0";
         consumeItem=0;

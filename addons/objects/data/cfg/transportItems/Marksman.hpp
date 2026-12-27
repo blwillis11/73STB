@@ -68,14 +68,9 @@ class TransportWeapons
         weapon="STB73_M392_DMR";
         count=3;
     };
-    class _xx_STB73_BR55HBM1_DMR
+    class _xx_STB73_XBR55
     {
-        weapon="STB73_BR55HBM1_DMR";
-        count=3;
-    };
-    class _xx_STB73_BR55HBM1_CQC
-    {
-        weapon="STB73_BR55HBM1_CQC";
+        weapon="STB73_XBR55";
         count=3;
     };
     class _xx_STB73_BR55_HB
@@ -86,11 +81,6 @@ class TransportWeapons
     class _xx_STB73_BR55
     {
         weapon="STB73_BR55";
-        count=3;
-    };
-    class _xx_STB73_BR45
-    {
-        weapon="STB73_BR45";
         count=3;
     };
 };

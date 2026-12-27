@@ -76,6 +76,7 @@ player playMoveNow "PlayerStand";
 STB73_JumpPack_ON = true;
 WMO_Enabled = false;
 
+STB73_JumpPack_fallSpeed = 0 max -((velocity player) select 2);
 ["STB73_JumpPack_on"] call STB73_fnc_JumpPackSwap;
 
 if (isNil "STB73_JumpPack_Effects") then {
@@ -102,6 +103,8 @@ while { STB73_JumpPack_ON } do {
 	_pos = getPosATL player;
 	_vel = velocity player;
 	_yInc = (_vel select 2);
+	// The speed is already gone when the landing damage comes, so the last fall speed only fades out by 1 m/s each step
+	STB73_JumpPack_fallSpeed = 0 max (-_yInc) max (STB73_JumpPack_fallSpeed - 1);
 	if (!([(getPosASL player), _vel] call STB73_fnc_RoofStuckCheck)) then {
 		if (not (isTouchingGround player)) then {
 			if (_yInc < 0) then {
