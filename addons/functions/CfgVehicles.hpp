@@ -209,6 +209,10 @@ class CfgVehicles
 				{
 					class n1	{name = "Drop Supply Pods Not Vehicles"; value = "none"; default = 1;};
                     class n2   {name = "Ammo Pallet"; value = "STB73_Space_Crate_Pallet_Large_Ammo";};
+					class n3	{name = "Warthog Unarmed"; value = "STB73_M12";};
+					class n4	{name = "Warthog M41 Machine Gun"; value = "STB73_M12_LRV";};
+					class n5	{name = "Warthog M68B Gauss"; value = "STB73_M12G1_LRV";};
+					class n6	{name = "Warthog Troop Transport"; value = "STB73_M813_TT";};
 					
 					/*class a	{name = "Insurrectionist Warthog APC"; value = "OPTRE_M12_FAV_APC";}; 
 					class b	{name = "Insurrectionist Warthog Unarmed"; value = "PTRE_M12_FAV_ins";}; 
@@ -830,9 +834,34 @@ class CfgVehicles
                 {
                     class n1
                     {
-                        name="Don't Drop A Vehicles";
+                        name="No Vehicle";
                         value="";
                         default=1;
+                    };
+                    class n2
+                    {
+                        name="Ammo Pallet";
+                        value="STB73_Space_Crate_Pallet_Large_Ammo";
+                    };
+                    class n3
+                    {
+                        name="Warthog Unarmed";
+                        value="STB73_M12";
+                    };
+                    class n4
+                    {
+                        name="Warthog M41 Machine Gun";
+                        value="STB73_M12_LRV";
+                    };
+                    class n5
+                    {
+                        name="Warthog M68B Gauss";
+                        value="STB73_M12G1_LRV";
+                    };
+                    class n6
+                    {
+                        name="Warthog Troop Transport";
+                        value="STB73_M813_TT";
                     };
                 };
             };
