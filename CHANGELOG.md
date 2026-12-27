@@ -10,7 +10,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - AUG A7 SB and SMG: the barrel is short now, with the muzzle right at the front of the rifle.
-- AUG A7: the bottom rail ends at the front of the handguard on every version.
 - AUG A7: iron sights no longer run into the eye when firing.
 
 ## [1.4.0] - 2026-12-26
