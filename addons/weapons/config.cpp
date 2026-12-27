@@ -41,6 +41,7 @@ class CfgPatches {
 			"ACE_Javelin",
 			"ace_missileguidance",
             "NSWep_Weapons",
+            "aor_weapons_covie_blamite", // see class AoR_Blamite in ammo.hpp
             "CBA_Main",
             "STB73_Main"
         };

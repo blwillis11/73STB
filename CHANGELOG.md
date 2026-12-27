@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The next "No entry" box, for an empty Single class in the weapons addon.
 - The "No entry" box for a Phaelia backpack. Phaelia backpacks and BR55HBs now use existing TCP and Naval Special Weapons items.
 - Empty classes in the vehicles, armor, objects and weapons addons that would have caused the next boxes.
-- The "No entry" boxes for six empty classes in Age of Reclamation.
+- The "No entry" boxes for six empty classes and six missing needle sounds in Age of Reclamation.
 - Black gap between the splash screens and dark strip on the map loading screens.
 
 ## [1.4.0] - 2026-12-26

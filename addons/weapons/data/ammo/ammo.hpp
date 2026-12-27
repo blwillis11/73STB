@@ -631,3 +631,15 @@ class STB73_F_40_Signal_Yellow: STB73_F_Sub_Signal_Base
     model="\A3\weapons_f\ammo\flare_yellow.p3d";
     submunitionAmmo="TCP_F_Signal_Yellow";
 };
+
+// Age of Reclamation's needle ammo names six sounds that it never defines, which shows a "No entry" box at the main menu.
+// They stay silent, as they were.
+class AoR_Blamite: BulletBase
+{
+    soundBlamiteHit1[]={"",1,1};
+    soundBlamiteHit2[]={"",1,1};
+    soundBlamiteHit3[]={"",1,1};
+    soundImpactBlamite1[]={"",1,1};
+    soundImpactBlamite2[]={"",1,1};
+    soundImpactBlamite3[]={"",1,1};
+};
