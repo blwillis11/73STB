@@ -9,12 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The trait selector is one screen in the style of the unit website. It marks the trait you have and shows the trait log beside the choices.
 - AUG A7 SB: the suppressor is built into the rifle. It is always suppressed, has no muzzle flash and no muzzle slot.
 - AUG A7 with the full length barrel, including the top handle and launcher versions: the bottom rail ends at the front of the handguard.
 - AUG A7 underbarrel handle: sits further back, flush with the shorter bottom rail.
 
 ### Fixed
 
+- Trait log entries getting lost when two players choose a trait at the same time.
+- Navy dress uniform cuffs: officers have the gold star above their stripes, warrant officers the crossed anchors.
 - AUG A7: iron sights no longer run into the eye when firing.
 - AUG A7: the left hand rests on the gun when holding and reloading, instead of sinking into it.
 - AUG A7: the left elbow no longer swings up beside the head halfway through a prone reload.
