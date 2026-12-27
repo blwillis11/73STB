@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - AUG A7: iron sights no longer run into the eye when firing.
 - AUG A7: the left hand rests on the gun when holding and reloading, instead of sinking into it.
 - AUG A7: the left elbow no longer swings up beside the head halfway through a prone reload.
+- AUG A7: no more dark triangles above the trigger and on top of the grip.
 
 ## [1.4.0] - 2026-12-26
 
