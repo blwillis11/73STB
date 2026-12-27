@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Trait log entries getting lost when two players choose a trait at the same time.
+- Navy dress uniform cuffs: officers have the gold star above their stripes, warrant officers the crossed anchors.
 
 ## [1.4.0] - 2026-12-26
 

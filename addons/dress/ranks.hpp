@@ -97,7 +97,8 @@ class RanksCollar {
     O10 = "z\73STB\addons\dress\data\ranks\o10_collar_ca.paa";
 };
 
-// Gold sleeve stripes on the Navy jacket, as in the US Navy uniform regulations (NAVPERS 15665, article 4101).
+// Gold sleeve stripes on the Navy jacket, as in the US Navy uniform regulations (NAVPERS 15665, articles 4101 and 4102):
+// officers have the line star above the stripes, warrant officers crossed anchors (the settings hold no specialty to pick from).
 // Only commissioned and warrant officers wear them
 class CuffStripes {
     O1 = "z\73STB\addons\dress\data\ranks\o1_cuff_ca.paa";
