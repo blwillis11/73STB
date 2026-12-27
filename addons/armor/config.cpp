@@ -14,7 +14,9 @@ class CfgPatches {
             "TCP_Characters_BLUFOR_UNSC_Marines_Vests_M43D",
             "OPTRE_UNSC_Units_Army",
             "OPTRE_FC_Units_Marines",
-            // Load first, see class ItemInfo in CfgWeapons.hpp
+            // Load first, see class ItemInfo in CfgWeapons.hpp and class EventHandlers in CfgVehicles.hpp
+            "aor_vehicles",
+            "aor_elite_armor_optre_compat",
             "aor_elite_armor_halo2A",
             "aor_elite_armor_haloReach",
             "aor_slugmen_armor",
