@@ -565,10 +565,6 @@ class RscTitles
 			FULLSCREEN;
 			text=PIC(ringSplash_co);
 		};
-		class STB73_Shade: STB73_Picture
-		{
-			text=PIC(shade_ca);
-		};
 		class STB73_Lockup: RscPictureKeepAspect
 		{
 			idc=-1;
