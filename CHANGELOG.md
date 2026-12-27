@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - "Script not found" box when the game starts.
+- Empty ItemInfo classes in our addons that caused a "No entry" box on the main menu.
 
 ## [1.4.0] - 2026-12-26
 

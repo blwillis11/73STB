@@ -24,7 +24,6 @@ class CfgVehicles
     VEH_TSHIRT_CLASS(SrLeader)
     VEH_TSHIRT_CLASS(Cadre)
 
-	class ItemInfo;
 	class UniformItem;
     class OPTRE_Rucksack;
     class TCP_equipmentTypes;

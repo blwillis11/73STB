@@ -1,8 +1,11 @@
 #define MAGNIFICATION(var) __EVAL(0.25 / var)
 class CfgWeapons
 {
-	class optic_Arco;
-    class ItemInfo;
+	class ItemCore;
+	class optic_Arco: ItemCore
+	{
+		class ItemInfo;
+	};
 	class STB73_optic_A7Scope: optic_Arco
 	{
 		author = AUTHOR;

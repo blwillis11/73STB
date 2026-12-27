@@ -10,6 +10,9 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "TCP_Characters",
+            "TCP_Characters_BLUFOR_UNSC_Marines_Headgear_helmet_ECH55D",
+            "TCP_Characters_BLUFOR_UNSC_Marines_Vests_M43D",
+            "OPTRE_UNSC_Units_Army",
             "OPTRE_FC_Units_Marines"
         };
         authors[] = {"Salmon"}; // sub array of authors, considered for the specific addon, can be removed or left empty {}

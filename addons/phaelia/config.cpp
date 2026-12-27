@@ -98,7 +98,8 @@ class CfgPatches
         requiredAddons[] =
         {
             "STB73_Main",
-            "TCP_Characters_BLUFOR_UNSC_Army_Uniforms_CBUU"
+            "TCP_Characters_BLUFOR_UNSC_Army_Uniforms_CBUU",
+            "TCP_Characters_BLUFOR_UNSC_Army_Vests_M43A"
         };
     };
 };
@@ -119,7 +120,6 @@ class TCP_uniformDecals;
 #include "categories.hpp"
 class CfgWeapons
 {
-    class ItemInfo;
     #include "weapons.hpp"
     #include "uniforms.hpp"
     #include "vests.hpp"
