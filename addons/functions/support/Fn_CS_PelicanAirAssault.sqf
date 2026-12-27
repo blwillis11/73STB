@@ -388,6 +388,22 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 		call _isLost || {_pelican getVariable ["STB73_CS_AtLandingZone", false]}
 	};
 
+	// Keeps the Pelican down until STB73_CS_HoldDown is false, whatever its pilot wants
+	private _holdDown = {
+		params ["_pelican"];
+		_pelican setVariable ["STB73_CS_HoldDown", true];
+		[{
+			params ["_pelican", "_handle"];
+			if (!alive _pelican || {!alive driver _pelican} || {!(_pelican getVariable ["STB73_CS_HoldDown", false])}) exitWith {
+				[_handle] call CBA_fnc_removePerFrameHandler;
+			};
+			private _sinking = (velocity _pelican) select 2;
+			// come down slowly from higher up, near the ground only stop it from climbing
+			_sinking = if ((getPos _pelican) select 2 > 2) then {-1} else {(_sinking min 0) max -1};
+			_pelican setVelocity [0, 0, _sinking];
+		}, 0, _pelican] call CBA_fnc_addPerFrameHandler;
+	};
+
 	private _arrived = time;
 	private _lastOrder = -100;
 	private _landed = -1; // when it first came down low enough, -1 before that
@@ -397,40 +413,62 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 		if (call _isLost) exitWith {true};
 
 		private _height = (getPos _pelican) select 2;
-		// after a minute settle for a little higher, in case the ground is too rough to get lower
-		private _isLow = isTouchingGround _pelican || {_height < ([3, 5] select (time - _arrived > 60))};
 
-		// repeat the order until it is down, and again if it lifts off before everyone is out
-		if (!isTouchingGround _pelican && {time - _lastOrder > 8}) then {
-			_lastOrder = time;
-			if !(_pelican landAt [_pad, "GET OUT"]) then {
-				_pelican land "GET OUT";
-			};
-		};
+		if (_landed < 0) then {
+			// after a minute settle for a little higher, in case the ground is too rough to get lower
+			private _isDown = isTouchingGround _pelican || {_height < ([3, 5] select (time - _arrived > 60))};
 
-		if (_isLow) then {
-			if (_landed < 0 && {abs (speed _pelican) < 20}) then {
+			if (_isDown && {abs (speed _pelican) < 10}) then {
 				_landed = time;
-				{
-					unassignVehicle _x;
-				} forEach _squads;
-				commandGetOut (call _getAboard);
+				[_pelican] call _holdDown;
 
 				if (!isNull _veh && {_veh in attachedObjects _pelican}) then {
 					_pelican setVariable ["OPTRE_CS_SupPods", objNull, false];
 					[_veh] spawn STB73_fnc_LowerCargo;
 				};
+			} else {
+				// repeat the order until it is down, but not after that: it can make the Pelican go around
+				if (time - _lastOrder > 8) then {
+					_lastOrder = time;
+					if !(_pelican landAt [_pad, "GET OUT"]) then {
+						_pelican land "GET OUT";
+					};
+				};
 			};
-			// anyone who hasn't followed the order by now
-			if (_landed >= 0 && {time - _landed > 20}) then {
+		} else {
+			private _ordered = (call _getAboard) select {(_x getVariable ["STB73_CS_OrderedOut", -1]) >= 0};
+
+			if (isTouchingGround _pelican || {_height < 3}) then {
+				// one man at a time, so that few are on their way out if it does lift off
+				private _waiting = (call _getAboard) - _ordered;
+				if (_waiting isNotEqualTo []) then {
+					private _man = _waiting select 0;
+					_man setVariable ["STB73_CS_OrderedOut", time];
+					unassignVehicle _man;
+					commandGetOut _man;
+				};
+				// anyone who hasn't followed the order by now
 				{
-					moveOut _x;
-				} forEach (call _getAboard);
+					if (time - (_x getVariable ["STB73_CS_OrderedOut", time]) > 15) then {
+						moveOut _x;
+					};
+				} forEach _ordered;
+			} else {
+				// too high to step out: stay in until it is down again
+				{
+					_x setVariable ["STB73_CS_OrderedOut", nil];
+					_x assignAsCargo _pelican;
+					[_x] orderGetIn true;
+				} forEach _ordered;
 			};
 		};
 
-		// give up after three minutes. Whoever is still aboard flies out with the Pelican
-		(_landed >= 0 && {(call _getAboard) isEqualTo []}) || {time - _arrived > 180}
+		// Give up after three minutes without landing, or a minute on the ground. Whoever is still aboard flies out with the Pelican
+		if (_landed < 0) then {
+			time - _arrived > 180
+		} else {
+			(call _getAboard) isEqualTo [] || {time - _landed > 60}
+		};
 	};
 
 	private _landingPos = getPosATL _pad;
@@ -508,7 +546,8 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 
 	if (call _isLost) exitWith {};
 
-	sleep 2; // let the last ones step clear
+	sleep 3; // let the last ones step clear
+	_pelican setVariable ["STB73_CS_HoldDown", false];
 	_pelican animate ["cargodoor_1", 0];
 	_pelican animate ["cargodoor_2", 0];
 	_pelican land "NONE";
