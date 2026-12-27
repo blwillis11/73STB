@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Main menu background that fades through the unit's pictures.
+- Captions, unit name and progress bar on the loading screens.
+
+### Changed
+
+- New splash screen, title and Join Server button, in the style of 73stb.com.
+- TCP's own main menu is off by default, so ours shows. It can be switched on in Addon Options.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added
