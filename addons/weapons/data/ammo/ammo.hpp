@@ -219,14 +219,6 @@ class STB73_M232_145x114_APFSDS_TIR:STB73_M232_145x114_APFSDS
 
 
 // Launcher ammo
-class DMNS_M96_Rocket_HEAT;
-class STB73_M96_Rocket_HEAT:DMNS_M96_Rocket_HEAT
-{
-    hit = 400;
-    indirectHit = 250;
-    indirectHitRange = 9;
-};
-
 class R_MRAAWS_HEAT_F;
 class STB73_50x137_HEAT: R_MRAAWS_HEAT_F
 {
