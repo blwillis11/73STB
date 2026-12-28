@@ -325,6 +325,7 @@ _wpDrop setWaypointStatements ["_pelican = vehicle this;
 			} forEach allCurators;
 		} forEach (_pelican getVariable ""STB73_CS_SupPods"");
 		_pelican setVariable [""STB73_CS_SupPods"", [], false];
+		_pelican setVariable [""STB73_CS_IsLeaving"", true];
 		_pelican flyInHeight 60;
 		_pelican land 'none';
 	};
@@ -338,6 +339,9 @@ _veh = createVehicle [_podArrayString, [(_pos select 0), (_pos select 1), 1000],
 _podArray pushBack _veh;
 _veh call _code;
 [_veh, _pelican] call STB73_Fnc_PelicanAttachToPoints;
+
+// Only when it sets something down: the supply pods are dropped in passing, at full speed
+[_pelican, _pos] spawn STB73_fnc_SlowApproach;
 };
 
 _endPos = [_pos, (2 * _dis), _exitDir] call STB73_fnc_OffsetPos;

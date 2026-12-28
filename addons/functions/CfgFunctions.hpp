@@ -109,6 +109,7 @@ class CfgFunctions{
             class PelicanAttachToPoints {};
             class LowerCargo {};
             class OffsetPos {};
+            class SlowApproach {};
             class CS_MonitorResupply{};
         };
         class Weapons

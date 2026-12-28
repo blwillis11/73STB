@@ -363,6 +363,8 @@ _wpUnLoad setWaypointSpeed "LIMITED";
 // Its own landing pad. Without one the Pelican goes to the nearest pad, which can belong to another flight or a base
 private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFinal select 1, 0], [], 0, "CAN_COLLIDE"];
 
+[_pelican, _posFinal] spawn STB73_fnc_SlowApproach;
+
 // The rest of the flight. The way out is only added once everyone is off, so the Pelican has no reason to leave early
 [
 	_pelican,
@@ -574,6 +576,7 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 
 	sleep 3; // let the last ones step clear
 	_pelican setVariable ["STB73_CS_HoldDown", false];
+	_pelican setVariable ["STB73_CS_IsLeaving", true];
 	_pelican animate ["cargodoor_1", 0];
 	_pelican animate ["cargodoor_2", 0];
 	_pelican land "NONE";
