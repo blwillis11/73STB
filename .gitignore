@@ -9,6 +9,8 @@ pngs
 .hemttprivatekey
 
 # Member names and awards, made by tools/update_dress_roster.py. The repo is public, so never commit it
+addons/armor/dress/roster_website.hpp
+# Copies left from before the dress uniforms moved into the armor folder
 addons/dress/roster_website.hpp
 
 # Archives made by hemtt release
