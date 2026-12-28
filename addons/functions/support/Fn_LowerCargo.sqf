@@ -35,12 +35,13 @@ if (_isVehicle && {!isNull _carrier}) then {
 		_drift = (vectorNormalized _drift) vectorMultiply 3;
 	};
 };
-private _tilt = vectorUp _cargo;
 
 detach _cargo;
-_cargo setDir _direction;
 if (_isVehicle) then {
-	_cargo setVectorUp _tilt;
+	_cargo awake true;
+	_cargo setVelocity (_drift vectorAdd [0, 0, -_fallSpeed]);
+} else {
+	_cargo setDir _direction;
 };
 
 // Height above whatever is below it, other than the Pelican
@@ -66,17 +67,15 @@ waitUntil {
 	};
 
 	if (_isVehicle) then {
-		// Same as falling freely, but nothing it brushes on the way can catch it. The limit is for drops from high up
+		// Gravity does the work. Only step in when something it brushes catches it, or in a drop from high up
 		_fallSpeed = (_fallSpeed + 9.81 * _elapsed) min 8;
-		_drift set [2, -_fallSpeed];
-
-		// level out over about half a second, to the slope of the ground when it gets close
-		private _level = if (_height < 3) then {surfaceNormal (getPosWorld _cargo)} else {[0, 0, 1]};
-		if ((vectorUp _cargo) vectorDotProduct _level < 0.9999) then {
-			private _step = (_elapsed * 6) min 1;
-			_cargo setVectorUp ((vectorUp _cargo) vectorAdd ((_level vectorDiff (vectorUp _cargo)) vectorMultiply _step));
+		private _actualSpeed = -((velocity _cargo) select 2);
+		if (_actualSpeed < _fallSpeed - 1.5 || {_actualSpeed > 8.5}) then {
+			_cargo setVelocity (_drift vectorAdd [0, 0, -_fallSpeed]);
 		};
-		_cargo setVelocity _drift; // last, because turning an object can stop it
+
+		// Keep it from tumbling. It isn't levelled: setVectorUp on every frame can hold a vehicle in the air
+		_cargo setAngularVelocityModelSpace ((angularVelocityModelSpace _cargo) vectorMultiply (exp (-6 * _elapsed)));
 	} else {
 		_cargo setVectorUp [0, 0, 1];
 		_cargo setVelocity [0, 0, [-4, -1.5] select (_height < 3)];
