@@ -2,12 +2,12 @@ class StageTI
 {
 	texture="a3\data_f\default_vehicle_ti_ca.paa";
 };
-ambient[]={0,0,0,1};
+ambient[]={2.5,2.5,2.5,1};
 diffuse[]={0,0,0,1};
 forcedDiffuse[]={0,0,0,0};
-emmisive[]={900,900,900,1};
+emmisive[]={100,100,100,1};
 specular[]={0,0,0,1};
 specularPower=1;
 PixelShaderID="Normal";
 VertexShaderID="Basic";
-renderFlags[]={"NoZWrite"};
+renderFlags[]={"AlwaysInShadow","NoZWrite","NoAlphaWrite","AddBlend"};

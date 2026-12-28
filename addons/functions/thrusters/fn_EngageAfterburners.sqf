@@ -55,7 +55,7 @@ STB73_ThrustersEH = addMissionEventHandler ["EachFrame", {
 			hint "DISENGAGING ALL THRUSTERS, DUE TO DAMAGE";
 		};
 	};
-	if (speed _vehicle <= 900) then {
+	if (speed _vehicle <= (_vehicle getVariable ["STB73_Afterburner_Top", 900])) then {
 		private _speed = ((STB73_ThrusterMultiplier*2)/diag_fps);
 		[_vehicle, _speed] call STB73_fnc_changeSpeed;
 	};

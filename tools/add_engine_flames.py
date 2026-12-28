@@ -4,7 +4,9 @@ Run it again after exporting a model from Blender, as the flames are not in the 
     python tools/add_engine_flames.py
 A file that already has flames is left alone. Needs nothing but Python.
 
-Each engine gets three crossed sheets and two glow discs. They hang on the engine bone, so they tilt with it.
+Each engine gets a short banded flame in the eight-sided shape of its nozzle and a glow at the opening.
+They hang on the engine bone, so they tilt with it.
+The fixed nozzle at the end of the hull (number 5) burns in forward flight only.
 model.cfg slides the middle and the tip back with the throttle, makes them flicker, and hides all of it with the engine off.
 """
 import math
@@ -17,38 +19,43 @@ MODELS = ["VT37X.p3d", "CAS/VT37X_CAS.p3d", "EW/VT37X_EW.p3d", "CAP/VT37X_CAP.p3
 TEXTURE = r"z\73STB\addons\vehicles\data\VT37X\tex\vt37x_flame_ca.paa"
 MATERIAL = r"z\73STB\addons\vehicles\data\VT37X\vt37x_flame.rvmat"
 
-# x, y, z of the nozzle (z points to the tail), half width, resting length
-ENGINES = {1: (2.17, -0.1, 8.38, 0.27, 0.75), 2: (-2.17, -0.1, 8.38, 0.27, 0.75),
-           3: (6.95, -0.6, 5.52, 0.17, 0.6), 4: (-6.95, -0.6, 5.52, 0.17, 0.6)}
-MID, TIP = 0.45, 1.0  # metres the middle and the tip move back at full throttle
+# x, y, z of the nozzle opening (z points to the tail), resting length, and one corner pair of the opening: the rest mirrors it.
+# The corners sit about 1 cm inside the metal, so no lit corner shows past it at night.
+ENGINES = {1: (2.17, -0.1, 8.38, 0.6, (0.186, 0.282), (0.248, 0.207)), 2: (-2.17, -0.1, 8.38, 0.6, (0.186, 0.282), (0.248, 0.207)),
+           3: (6.95, -0.6, 5.52, 0.4, (0.103, 0.173), (0.137, 0.129)), 4: (-6.95, -0.6, 5.52, 0.4, (0.103, 0.173), (0.137, 0.129)),
+           5: (0.0, 0.396, 6.84, 0.55, (0.215, 0.185), (0.284, 0.095))}
+FIXED = {5}  # hangs on the hull instead of an engine, and goes out as the engines tilt for hover
+MID, TIP = 0.2, 0.5  # metres the middle and the tip move back at full throttle
 LAST_LOD = 1100  # visual LODs only: the shadow, geometry and memory LODs come after
 
 
 def flame(engine):
     """Points, faces and the selection of each point for one engine."""
-    x, y, z, half, length = ENGINES[engine]
+    x, y, z, length, (ax, ay), (bx, by) = ENGINES[engine]
+    corners = [(ax, ay), (bx, by), (bx, -by), (ax, -ay), (-ax, -ay), (-bx, -by), (-bx, by), (-ax, ay)]
     points, faces, bones = [], [], []
 
-    def quad(corners, uvs, normal, names):
+    def quad(new_points, uvs, normal, names):
         start = len(points)
-        points.extend(corners)
+        points.extend(new_points)
         bones.extend(names)
         for order in ((0, 1, 2), (0, 2, 3), (0, 2, 1), (0, 3, 2)):  # both sides
             faces.append([(start + i, normal, *uvs[i]) for i in order])
 
-    for sheet in range(3):
-        angle = math.pi * sheet / 3
-        dx, dy = math.cos(angle) * half, math.sin(angle) * half
-        normal = (-math.sin(angle), math.cos(angle), 0.0)
-        rings = ((0.0, "base", 0.01), (0.45, "mid", 0.45), (1.0, "tip", 0.99))
-        for (near, bone_a, u_a), (far, bone_b, u_b) in zip(rings, rings[1:]):
-            za, zb = z + near * length, z + far * length
-            quad([(x - dx, y - dy, za), (x + dx, y + dy, za), (x + dx, y + dy, zb), (x - dx, y - dy, zb)],
-                 [(u_a, 0.01), (u_a, 0.73), (u_b, 0.73), (u_b, 0.01)], normal, [bone_a, bone_a, bone_b, bone_b])
-    for back, size in ((0.05, 1.0), (0.2, 0.75)):
-        s = half * size
-        quad([(x - s, y - s, z + back), (x + s, y - s, z + back), (x + s, y + s, z + back), (x - s, y + s, z + back)],
-             [(0.01, 0.76), (0.24, 0.76), (0.24, 0.99), (0.01, 0.99)], (0.0, 0.0, 1.0), ["base"] * 4)
+    rings = ((-0.02, 0.97, "base", 0.01), (0.45, 0.87, "mid", 0.45), (1.0, 0.44, "tip", 0.99))
+    for (near, wide_a, bone_a, u_a), (far, wide_b, bone_b, u_b) in zip(rings, rings[1:]):
+        za, zb = z + near * length, z + far * length
+        for (px, py), (qx, qy) in zip(corners, corners[1:] + corners[:1]):
+            normal = (py - qy, qx - px, 0.0)
+            scale = math.hypot(*normal)
+            quad([(x + px * wide_a, y + py * wide_a, za), (x + qx * wide_a, y + qy * wide_a, za),
+                  (x + qx * wide_b, y + qy * wide_b, zb), (x + px * wide_b, y + py * wide_b, zb)],
+                 [(u_a, 0.01), (u_a, 0.73), (u_b, 0.73), (u_b, 0.01)],
+                 tuple(-n / scale for n in normal), [bone_a, bone_a, bone_b, bone_b])
+    for i in (0, 2, 4):  # the glow that fills the opening
+        ring = [corners[0], corners[i + 1], corners[i + 2], corners[(i + 3) % 8]]
+        quad([(x + px * 0.97, y + py * 0.97, z + 0.01) for px, py in ring],
+             [(0.125 + 0.11 * px / bx, 0.875 + 0.11 * py / ay) for px, py in ring], (0.0, 0.0, 1.0), ["base"] * 4)
     return points, faces, [f"flame_{engine}_{b}" for b in bones]
 
 
@@ -155,17 +162,26 @@ def animations():
         text += "\t\t\t};\n"
 
     for e in ENGINES:
+        axis = 1 if e in FIXED else e  # the fixed nozzle has no points of its own, but points the same way
         for part in ("base", "mid", "tip"):
             block(f"flame_{e}_{part}_hide", type="hide", source="rpm", selection=f"flame_{e}_{part}", sourceAddress="clamp",
                   minValue=0, maxValue=1, hideValue=0, unHideValue=0.2)
+        if e in FIXED:
+            for part, back in (("base", 0), ("mid", 0.2), ("tip", 0.45)):
+                block(f"flame_{e}_{part}_hover_hide", type="hide", source="thrustVector", selection=f"flame_{e}_{part}", sourceAddress="clamp",
+                      minValue=0, maxValue=1, hideValue=0.35)
+                if back:  # grows out of the nozzle instead of popping up
+                    block(f"flame_{e}_{part}_hover_shrink", type="translation", source="thrustVector", selection=f"flame_{e}_{part}",
+                          begin=f"Exhaust_{axis}_pos", end=f"Exhaust_{axis}_dir", memory=1, sourceAddress="clamp",
+                          minValue=0.05, maxValue=0.35, offset0=0, offset1=-back)
         for part, move in (("mid", MID), ("tip", TIP)):
             block(f"flame_{e}_{part}_throttle", type="translation", source="throttle", selection=f"flame_{e}_{part}",
-                  begin=f"Exhaust_{e}_pos", end=f"Exhaust_{e}_dir", memory=1, sourceAddress="clamp",
+                  begin=f"Exhaust_{axis}_pos", end=f"Exhaust_{axis}_dir", memory=1, sourceAddress="clamp",
                   minValue=0.1, maxValue=1, offset0=0, offset1=move)
         # two uneven beats, different on every engine, so the flicker does not look like a pulse
-        for n, (period, size) in enumerate(((0.043 + 0.004 * e, 0.10), (0.121 + 0.011 * e, 0.08))):
+        for n, (period, size) in enumerate(((0.043 + 0.004 * e, 0.05), (0.121 + 0.011 * e, 0.04))):
             block(f"flame_{e}_tip_flicker_{n}", type="translation", source="time", selection=f"flame_{e}_tip",
-                  begin=f"Exhaust_{e}_pos", end=f"Exhaust_{e}_dir", memory=1, sourceAddress="mirror",
+                  begin=f"Exhaust_{axis}_pos", end=f"Exhaust_{axis}_dir", memory=1, sourceAddress="mirror",
                   minValue=0, maxValue=round(period, 3), offset0=-size, offset1=size)
     return text
 
@@ -177,7 +193,7 @@ def edit_config(path):
         return None
     newline = "\r\n" if "\r\n" in text else "\n"
     text = text.replace("\r\n", "\n")
-    bones = "".join(f'\t\t\t"flame_{e}_{p}","engine_{e}",\n' for e in ENGINES for p in ("base", "mid", "tip"))
+    bones = "".join(f'\t\t\t"flame_{e}_{p}","{"" if e in FIXED else f"engine_{e}"}",\n' for e in ENGINES for p in ("base", "mid", "tip"))
     text, a = re.subn(r'(\t*"glow_engine_4","engine_4",\n)', lambda m: m[1] + bones, text)
     text, b = re.subn(r"(\t*class glow_engine_1_hide\n)", lambda m: animations() + m[1], text)
     if (a, b) != (1, 1):

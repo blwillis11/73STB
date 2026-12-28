@@ -15,7 +15,7 @@ class STB73_VT37X: STB73_VT37X_Base
     {
         class STB73_RegisterThrusters_EH
         {
-            init="[(_this select 0),true,true,false] call STB73_fnc_RegisterThrusters; (_this select 0) setVariable ['STB73_VtolSwap_Usable',true]; [_this select 0] call STB73_fnc_VT37XDisplays; [_this select 0] spawn STB73_fnc_LiftFan;";
+            init="[(_this select 0),true,true,false] call STB73_fnc_RegisterThrusters; (_this select 0) setVariable ['STB73_VtolSwap_Usable',true]; (_this select 0) setVariable ['STB73_Afterburner_Top',1150]; [_this select 0] call STB73_fnc_VT37XDisplays; [_this select 0] spawn STB73_fnc_LiftFan;";
         };
     };
     class UserActions
