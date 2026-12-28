@@ -32,7 +32,8 @@ PREFIX = "73STB_"
 
 RELEASE = MOD / ".hemttout" / "release"
 STAGE = MOD / ".hemttout" / "publish"
-STATE_FILE = MOD / ".hemttout" / "published.json"  # the last build, and the mods uploaded with each version
+LAST_BUILD = MOD / ".hemttout" / "last_publish_build.txt"  # version of the build that --last-build uploads
+UPLOADS = MOD / ".hemtt" / "published.json"  # the mods uploaded with each version. In git, so every copy of the mod knows
 VERSION_FILE = MOD / "addons" / "main" / "script_version.hpp"
 CHANGELOG = MOD / "CHANGELOG.md"
 
@@ -56,13 +57,13 @@ changelog = "NOTES.txt"
 
 
 def hemtt():
+    """The hemtt.exe in the mod folder, or the installed one if that is too old to upload"""
     local = MOD / "hemtt.exe"
-    exe = str(local) if os.name == "nt" and local.is_file() else shutil.which("hemtt")
-    if not exe:
-        sys.exit("HEMTT not found. Put hemtt.exe in the mod folder.")
-    if subprocess.run([exe, "publish", "--help"], capture_output=True).returncode:
-        sys.exit(f"{exe} is too old to upload. Update HEMTT to 1.24 or newer.")
-    return exe
+    found = [str(local) if os.name == "nt" and local.is_file() else None, shutil.which("hemtt")]
+    for exe in filter(None, found):
+        if subprocess.run([exe, "publish", "--help"], capture_output=True).returncode == 0:
+            return exe
+    sys.exit("No HEMTT that can upload was found. Install HEMTT 1.24 or newer: winget install BrettMayson.HEMTT")
 
 
 def git(*args):
@@ -70,13 +71,14 @@ def git(*args):
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
-def load_state():
-    return json.loads(STATE_FILE.read_text()) if STATE_FILE.is_file() else {"last_build": None, "uploaded": {}}
+def uploads():
+    return json.loads(UPLOADS.read_text(encoding="utf-8")) if UPLOADS.is_file() else {}
 
 
-def save_state(state):
-    STATE_FILE.parent.mkdir(exist_ok=True)
-    STATE_FILE.write_text(json.dumps(state, indent=2))
+def record_upload(version, mod):
+    done = uploads()
+    done[show(version)] = sorted({*done.get(show(version), []), mod})
+    UPLOADS.write_text(json.dumps(done, indent=4) + "\n", encoding="utf-8")
 
 
 def edit(path, change):
@@ -115,7 +117,7 @@ def ask(question):
 
 def pick_version(wanted, dry_run):
     current, unreleased = current_version(), changelog_section("Unreleased")
-    used = load_state()["uploaded"].get(show(current))
+    used = uploads().get(show(current))
     if wanted is None:
         if dry_run or not (unreleased or used):
             return current
@@ -141,11 +143,11 @@ def save_version(version):
     if changelog_section("Unreleased"):
         heading = f"## [Unreleased]\n\n## [{show(version)}] - {datetime.date.today().isoformat()}"
         edit(CHANGELOG, lambda text: text.replace("## [Unreleased]", heading, 1))
-    print(f"Version set to {show(version)} in script_version.hpp and CHANGELOG.md. Commit both.")
+    print(f"Version set to {show(version)} in script_version.hpp and CHANGELOG.md.")
 
 
 def build(exe, version, dry_run, no_bin):
-    save_state({**load_state(), "last_build": None})
+    LAST_BUILD.unlink(missing_ok=True)
     command = [exe, "release", "--no-archive"] + (["--no-bin"] if no_bin else [])
     if subprocess.run(command, cwd=MOD).returncode:
         sys.exit("The build failed, nothing was uploaded.")
@@ -158,7 +160,8 @@ def build(exe, version, dry_run, no_bin):
     for mod in MODS:
         stage(mod, version)
     # A dry run may lack the newest ribbons or binarized models, so --last-build does not upload one
-    save_state({**load_state(), "last_build": None if dry_run else show(version)})
+    if not dry_run:
+        LAST_BUILD.write_text(show(version))
 
 
 def link(source, target):
@@ -221,10 +224,9 @@ def main():
         print("Note: this folder has changes that are not committed. They will be in the upload.")
 
     if args.last_build:
-        last = load_state()["last_build"]
-        if not last:
+        if not LAST_BUILD.is_file():
             sys.exit("There is no last build to upload (a dry run does not count). Run without --last-build.")
-        version = tuple(map(int, last.split(".")))
+        version = tuple(map(int, LAST_BUILD.read_text().split(".")))
     else:
         version = pick_version(args.version, args.dry_run)
     note = args.note or changelog_section(show(version)) or changelog_section("Unreleased") or f"Version {show(version)}"
@@ -250,10 +252,8 @@ def main():
             rest = "both" if mods[mods.index(mod):] == list(MODS) else mod
             sys.exit(f"\n{MODS[mod]['title']} was not uploaded. Try again with: python tools/publish.py {rest} --last-build")
         if not args.dry_run:
-            state = load_state()
-            state["uploaded"][show(version)] = sorted({*state["uploaded"].get(show(version), []), mod})
-            save_state(state)
-    print("\nDry run done, nothing was uploaded." if args.dry_run else "\nDone.")
+            record_upload(version, mod)
+    print("\nDry run done, nothing was uploaded." if args.dry_run else "\nDone. Commit script_version.hpp, CHANGELOG.md and .hemtt/published.json.")
 
 
 if __name__ == "__main__":
