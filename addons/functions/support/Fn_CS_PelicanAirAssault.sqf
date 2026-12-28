@@ -390,12 +390,13 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 		call _isLost || {_pelican getVariable ["STB73_CS_AtLandingZone", false]}
 	};
 
-	// Keeps the Pelican down until STB73_CS_HoldDown is false, whatever its pilot wants
+	// Keeps the Pelican down and facing the same way until STB73_CS_HoldDown is false, whatever its pilot wants
 	private _holdDown = {
 		params ["_pelican"];
 		_pelican setVariable ["STB73_CS_HoldDown", true];
 		[{
-			params ["_pelican", "_handle"];
+			params ["_args", "_handle"];
+			_args params ["_pelican", "_heading"];
 			if (!alive _pelican || {!alive driver _pelican} || {!(_pelican getVariable ["STB73_CS_HoldDown", false])}) exitWith {
 				[_handle] call CBA_fnc_removePerFrameHandler;
 			};
@@ -403,7 +404,18 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 			// come down slowly from higher up, near the ground only stop it from climbing
 			_sinking = if ((getPos _pelican) select 2 > 2) then {-1} else {(_sinking min 0) max -1};
 			_pelican setVelocity [0, 0, _sinking];
-		}, 0, _pelican] call CBA_fnc_addPerFrameHandler;
+
+			// It rests on air more than on its gear, so nothing else stops the pilot from turning it around
+			private _spin = angularVelocityModelSpace _pelican;
+			_pelican setAngularVelocityModelSpace [_spin select 0, _spin select 1, 0];
+			private _turned = (getDir _pelican) - _heading;
+			if (abs (sin _turned) > 0.005 || {cos _turned < 0}) then {
+				private _up = vectorUp _pelican;
+				private _front = [sin _heading, cos _heading, 0];
+				_front = vectorNormalized (_front vectorDiff (_up vectorMultiply (_front vectorDotProduct _up)));
+				_pelican setVectorDirAndUp [_front, _up];
+			};
+		}, 0, [_pelican, getDir _pelican]] call CBA_fnc_addPerFrameHandler;
 	};
 
 	private _arrived = time;
