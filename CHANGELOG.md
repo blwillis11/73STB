@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - M23 Gurrier: a 60 mm single-shot mortar, loaded at the muzzle one round at a time. It folds up to be carried on the back.
 - Supply boxes for both mortars, under Crates in Eden and Zeus. The mortars are under Artillery.
 
+### Removed
+
+- AUG A7 and HVAP-1, with their attachments, 6.8x51 mm, .45 ACP and 5x23 mm AUG magazines. They are in the Hannibal Weapon Systems mod now, under new item names. The ammo pallet no longer holds HVAP-1s.
+
 ## [1.5.1] - 2026-12-28
 
 Armor mod only.
