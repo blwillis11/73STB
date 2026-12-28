@@ -81,7 +81,8 @@ waitUntil {
 		_cargo setVelocity [0, 0, [-4, -1.5] select (_height < 3)];
 	};
 
-	// In the air the Pelican tends to sink onto the cargo, so have it climb slowly. In Air Assault it is held down instead
+	// In the air the Pelican tends to sink onto the cargo, so stop it quickly and have it climb slowly.
+	// In Air Assault it is held down instead
 	if (
 		alive _carrier
 		&& {!(_carrier getVariable ["STB73_CS_HoldDown", false])}
@@ -90,7 +91,7 @@ waitUntil {
 	) then {
 		private _velocity = velocity _carrier;
 		if (_velocity select 2 < 1) then {
-			_velocity set [2, ((_velocity select 2) + 20 * _elapsed) min 1];
+			_velocity set [2, ((_velocity select 2) + 40 * _elapsed) min 1];
 			_carrier setVelocity _velocity;
 		};
 	};

@@ -392,7 +392,8 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 		call _isLost || {_pelican getVariable ["STB73_CS_AtLandingZone", false]}
 	};
 
-	// Keeps the Pelican down and facing the same way until STB73_CS_HoldDown is false, whatever its pilot wants
+	// Keeps the Pelican down and facing the same way until STB73_CS_HoldDown is false, whatever its pilot wants.
+	// From the time in STB73_CS_LiftOff on it goes straight up instead
 	private _holdDown = {
 		params ["_pelican"];
 		_pelican setVariable ["STB73_CS_HoldDown", true];
@@ -404,10 +405,11 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 			};
 			private _sinking = (velocity _pelican) select 2;
 			// slow down to 1 m/s from higher up, near the ground only stop it from climbing
-			_sinking = if ((getPos _pelican) select 2 > 2) then {
-				(_sinking + 10 * diag_deltaTime) min -1
-			} else {
-				(_sinking min 0) max -1
+			private _liftOff = _pelican getVariable ["STB73_CS_LiftOff", -1];
+			_sinking = switch (true) do {
+				case (_liftOff >= 0): {(3 * (time - _liftOff)) min 6};
+				case ((getPos _pelican) select 2 > 2): {(_sinking + 10 * diag_deltaTime) min -1};
+				default {(_sinking min 0) max -1};
 			};
 
 			// It rests on air more than on its gear, so nothing else stops the pilot from turning it around
@@ -579,12 +581,21 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 	if (call _isLost) exitWith {};
 
 	sleep 3; // let the last ones step clear
-	_pelican setVariable ["STB73_CS_HoldDown", false];
-	_pelican setVariable ["STB73_CS_IsLeaving", true];
 	_pelican animate ["cargodoor_1", 0];
 	_pelican animate ["cargodoor_2", 0];
 	_pelican land "NONE";
 	_pelican flyInHeight _flyInHeight;
+
+	// Straight up first. If it turns right away, its tail swings into the vehicle it brought
+	private _liftOff = time;
+	_pelican setVariable ["STB73_CS_LiftOff", _liftOff];
+	waitUntil {
+		sleep 0.2;
+		call _isLost || {(getPos _pelican) select 2 > 18} || {time - _liftOff > 15}
+	};
+	_pelican setVariable ["STB73_CS_HoldDown", false];
+	_pelican setVariable ["STB73_CS_IsLeaving", true];
+	if (call _isLost) exitWith {};
 
 	private _wpFinal = (group driver _pelican) addWaypoint [_exitPos, 0];
 	_wpFinal setWaypointStatements ["true", "if isServer then {
