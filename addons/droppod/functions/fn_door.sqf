@@ -8,6 +8,7 @@
     Server only.
 */
 #define THROW 5     // meters from the pod to where the blown door comes down
+#define BRAKE 4.5   // from here on it is slowed down
 
 params ["_pod", ["_what", "open"]];
 if (!isServer || {isNull _pod}) exitWith {};
@@ -42,18 +43,29 @@ if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitW
             nearestObjects [ASLToAGL _spot, ["CAManBase", "LandVehicle"], 3] - [_pod] isEqualTo []
         };
         _aim = _aim + ([0, 30, -30, 55, -55] select (_free max 0));
+        // In the air for just under a second, in which it tips over by about a right angle: it comes down flat and doesn't roll
         _door setVelocity [5.5 * sin _aim, 5.5 * cos _aim, 2.5];
+        private _tips = 1.6 + random 0.4;
+        _door setAngularVelocity [_tips * cos _aim, -_tips * sin _aim, random 0.6 - 0.3];
         [{
             params ["_args", "_handle"];
-            _args params ["_door", "_start", "_until"];
-            if (isNull _door || {time > _until}) exitWith {[_handle] call CBA_fnc_removePerFrameHandler};
-            // Brake it here, or it rolls and slides on for a long way
-            if (_door distance2D _start > THROW) then {
-                (velocity _door) params ["_x1", "_y1", "_z1"];
-                _door setVelocity [_x1 * 0.8, _y1 * 0.8, _z1];
+            _args params ["_door", "_start", "_blown"];
+            if (isNull _door) exitWith {[_handle] call CBA_fnc_removePerFrameHandler};
+            private _flown = time - _blown;
+            if (_door distance2D _start < BRAKE && {_flown < 1.2}) exitWith {};
+            // Down. Speed and spin both have to go, as either one keeps it rolling
+            (velocity _door) params ["_east", "_north", "_up"];
+            private _spin = angularVelocity _door;
+            if (_flown > 4 || {_flown > 1.5 && {vectorMagnitude [_east, _north, _up] < 0.2} && {vectorMagnitude _spin < 0.2}}) exitWith {
+                _door setVelocity [0, 0, 0];
+                _door setAngularVelocity [0, 0, 0];
+                _door awake false;      // lies still until something bumps into it
+                [_handle] call CBA_fnc_removePerFrameHandler;
             };
-        }, 0, [_door, _start, time + 10]] call CBA_fnc_addPerFrameHandler;
-        _door addTorque (_pod vectorModelToWorld [-60 - random 60, 0, random 30 - 15]);
+            private _keep = exp (-10 * diag_deltaTime);
+            _door setVelocity [_east * _keep, _north * _keep, _up];
+            _door setAngularVelocity (_spin vectorMultiply exp (-5 * diag_deltaTime));
+        }, 0, [_door, _start, time]] call CBA_fnc_addPerFrameHandler;
         playSound3D ["OPTRE_core\data\sounds\OPTRE_Sounds_HEV_Pop.ogg", _pod, false, getPosASL _pod, 5, 1, 250];
         [_pod, 0] remoteExecCall ["lock", _pod];
         // Out behind it
