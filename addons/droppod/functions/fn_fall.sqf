@@ -278,3 +278,18 @@ if (hasInterface) then {
         };
     };
 }, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["STB73_DropPod_fire", []], objNull, 0, time, [], 0, [], [], time + 1]] call CBA_fnc_addPerFrameHandler;
+
+// The first look at the ground up close can stop the picture right at the landing, so the game loads it on the way down
+if (hasInterface) then {
+    [_pod, _ground] spawn {
+        params ["_pod", "_ground"];
+        sleep 3;    // away from the launch, and time to be seated
+        if !(player in _pod) exitWith {};
+        private _eyes = ASLToAGL (_ground vectorAdd [0, 0, 2]);
+        private _latest = time + 20;
+        waitUntil {
+            sleep 0.1;
+            time > _latest || {preloadCamera _eyes}
+        };
+    };
+};
