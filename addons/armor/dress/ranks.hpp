@@ -89,25 +89,6 @@ class RanksDark {
     };
 };
 
-// Officer pins with a dark rim, for the collar of the white Navy jacket
-class RanksCollar {
-    O1 = "z\73STB\addons\armor\dress\data\ranks\o1_collar_ca.paa";
-    O2 = "z\73STB\addons\armor\dress\data\ranks\o2_collar_ca.paa";
-    O3 = "z\73STB\addons\armor\dress\data\ranks\o3_collar_ca.paa";
-    O4 = "z\73STB\addons\armor\dress\data\ranks\o4_collar_ca.paa";
-    O5 = "z\73STB\addons\armor\dress\data\ranks\o5_collar_ca.paa";
-    O6 = "z\73STB\addons\armor\dress\data\ranks\o6_collar_ca.paa";
-    O7 = "z\73STB\addons\armor\dress\data\ranks\o7_collar_ca.paa";
-    O8 = "z\73STB\addons\armor\dress\data\ranks\o8_collar_ca.paa";
-    O9 = "z\73STB\addons\armor\dress\data\ranks\o9_collar_ca.paa";
-    O10 = "z\73STB\addons\armor\dress\data\ranks\o10_collar_ca.paa";
-    W1 = "z\73STB\addons\armor\dress\data\ranks\w1_collar_ca.paa";
-    W2 = "z\73STB\addons\armor\dress\data\ranks\w2_collar_ca.paa";
-    W3 = "z\73STB\addons\armor\dress\data\ranks\w3_collar_ca.paa";
-    W4 = "z\73STB\addons\armor\dress\data\ranks\w4_collar_ca.paa";
-    W5 = "z\73STB\addons\armor\dress\data\ranks\w5_collar_ca.paa";
-};
-
 // Shoulder board insignia for the Navy jacket, as shown on war.gov/Resources/Insignias but without anchors.
 // A picture covers the whole board, the white cloth shows where it is clear
 class RanksBoard {
