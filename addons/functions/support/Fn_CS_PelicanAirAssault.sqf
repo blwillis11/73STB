@@ -358,7 +358,7 @@ _wpUnLoad setWaypointStatements ["true", "if isServer then {
 _wpUnLoad setWaypointType "MOVE";
 _wpUnLoad setWaypointBehaviour "CARELESS";
 _wpUnLoad setWaypointCombatMode "RED";
-_wpUnLoad setWaypointSpeed "LIMITED";
+_wpUnLoad setWaypointSpeed "NORMAL"; // SlowApproach sets the speed. LIMITED made it brake hard at 1000 m
 
 // Its own landing pad. Without one the Pelican goes to the nearest pad, which can belong to another flight or a base
 private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFinal select 1, 0], [], 0, "CAN_COLLIDE"];

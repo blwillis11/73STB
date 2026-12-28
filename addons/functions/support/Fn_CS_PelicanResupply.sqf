@@ -333,7 +333,7 @@ _wpDrop setWaypointStatements ["_pelican = vehicle this;
 _wpDrop setWaypointType "MOVE";
 _wpDrop setWaypointBehaviour "CARELESS";
 _wpDrop setWaypointCombatMode "RED";
-_wpDrop setWaypointSpeed "LIMITED";
+_wpDrop setWaypointSpeed "NORMAL"; // SlowApproach sets the speed. LIMITED made it brake hard at 1000 m
 
 _veh = createVehicle [_podArrayString, [(_pos select 0), (_pos select 1), 1000], [], 0, "FLY"];
 _podArray pushBack _veh;
