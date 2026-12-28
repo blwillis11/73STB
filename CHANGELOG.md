@@ -17,11 +17,13 @@ Armor mod only.
 
 ### Changed
 
+- The Company billet is now Trident, for M43D vests and ECH55D helmets. The item names changed with it.
 - Marine dress uniform: one uniform for enlisted and officers, with or without the cord. The rank in the settings decides where it shows. The old officer uniform is hidden, not removed, so existing loadouts and missions that use it do not break.
 - Dress cap: the arsenal lists one cap, and its emblem follows the branch in the settings. Without a branch it is the general UNSC cap. Loadouts with the old caps still work.
 
 ### Fixed
 
+- Missing textures on the Trident (formerly Company) helmets.
 - Dress uniforms: rank pins on the shoulder straps lie the right way, warrant officers have their own pins, majors and lieutenant colonels wear TCP's leaf, and the name plate text is sharper.
 - Dress uniforms: rounder, flatter buttons and a new belt buckle with the UNSC emblem. Buttons, patches and ranks sit on the cloth instead of floating above it.
 - Dress uniforms: the collar, straps and pockets have the same cloth as the jacket, the shoulders follow the line of Arma's own Army dress uniform, the side of the jacket stays in place when the arm is raised, the sleeve runs into the chest at one clean seam, and the sleeve patch is filled.
