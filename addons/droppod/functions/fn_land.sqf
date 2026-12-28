@@ -90,7 +90,7 @@ if (isPlayer _soldier) exitWith {
         params ["_soldier"];
         unassignVehicle _soldier;
         [_soldier] orderGetIn false;
-        _soldier allowDamage true;
+        [{_this allowDamage true}, _soldier, 2] call CBA_fnc_waitAndExecute;   // as for players, see fn_door.sqf
     }] remoteExec ["call", _soldier];
     // Nobody else needs a used pod
     _pod lockTurret [[0], true];

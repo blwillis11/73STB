@@ -15,9 +15,18 @@ private _before = _pod getVariable ["STB73_DropPod_looseUntil", -1];
 _pod setVariable ["STB73_DropPod_looseUntil", _until max _before];
 if (_before > time) exitWith {};     // loose already, and it goes on for longer now
 
+// Where it stands, loose and tied. The game measures the place of an attached object from the middle of both models, and that of a
+// loose one from its foot: without counting in the difference the pod hops by a few centimeters each time
+// Measured once, right after the landing
+private _place = _pod getVariable ["STB73_DropPod_place", []];
+if (_place isEqualTo []) then {
+    _place = (getPosASL _anchor) vectorAdd [0, 0, ((getPosWorld _pod) select 2) - ((getPosASL _pod) select 2)];
+    _pod setVariable ["STB73_DropPod_place", _place];
+};
+
 detach _pod;
 _pod setVariable ["STB73_DropPod_loose", true, true];
-[[_pod, getPosASL _anchor, vectorDir _anchor], {
+[[_pod, _place, vectorDir _anchor], {
     params ["_pod", "_place", "_direction"];
     [{
         params ["_args", "_handle"];
@@ -28,8 +37,8 @@ _pod setVariable ["STB73_DropPod_loose", true, true];
         };
         if (!local _pod || {!isNull attachedTo _pod}) exitWith {};
         _pod setVelocity [0, 0, 0];
-        _pod setPosASL _place;
-        if ((vectorUp _pod) select 2 < 0.9999) then {_pod setVectorDirAndUp [_direction, [0, 0, 1]]};
+        _pod setPosWorld _place;
+        if ((vectorUp _pod) select 2 < 0.99999) then {_pod setVectorDirAndUp [_direction, [0, 0, 1]]};
     }, 0, [_pod, _place, _direction, time]] call CBA_fnc_addPerFrameHandler;
 }] remoteExec ["call", 0];
 
@@ -37,8 +46,8 @@ _pod setVariable ["STB73_DropPod_loose", true, true];
     params ["_pod"];
     isNull _pod || {time > _pod getVariable ["STB73_DropPod_looseUntil", 0]}
 }, {
-    params ["_pod", "_anchor"];
+    params ["_pod", "_anchor", "_place"];
     if (isNull _pod || {isNull _anchor}) exitWith {};
     _pod setVariable ["STB73_DropPod_loose", false, true];
-    _pod attachTo [_anchor, [0, 0, 0]];
-}, [_pod, _anchor]] call CBA_fnc_waitUntilAndExecute;
+    _pod attachTo [_anchor, [0, 0, (_place select 2) - ((getPosWorld _anchor) select 2)]];
+}, [_pod, _anchor, _place]] call CBA_fnc_waitUntilAndExecute;
