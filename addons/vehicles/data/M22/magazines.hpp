@@ -5,7 +5,7 @@ class STB73_5Rnd_60mm_HE: 8Rnd_82mm_Mo_shells {
     ace_arsenal_hide = -1;
     type = "2*256";
     count = 5;
-    initSpeed = 170;
+    initSpeed = 76; // what the shoulder sight is made for
     mass = 160;
     model = "\z\73STB\addons\vehicles\data\M22\stb73_mortar60_drum.p3d";
     ACE_isBelt = 0;
@@ -22,7 +22,7 @@ class STB73_5Rnd_60mm_Smoke: 8Rnd_82mm_Mo_Smoke_white {
     ace_arsenal_hide = -1;
     type = "2*256";
     count = 5;
-    initSpeed = 170;
+    initSpeed = 76; // what the shoulder sight is made for
     mass = 160;
     model = "\z\73STB\addons\vehicles\data\M22\stb73_mortar60_drum.p3d";
     ACE_isBelt = 0;
@@ -39,7 +39,7 @@ class STB73_5Rnd_60mm_Illum: 8Rnd_82mm_Mo_Flare_white_illumination {
     ace_arsenal_hide = -1;
     type = "2*256";
     count = 5;
-    initSpeed = 170;
+    initSpeed = 76; // what the shoulder sight is made for
     mass = 160;
     model = "\z\73STB\addons\vehicles\data\M22\stb73_mortar60_drum.p3d";
     ACE_isBelt = 0;
@@ -53,17 +53,20 @@ class STB73_5Rnd_60mm_HE_Mounted: STB73_5Rnd_60mm_HE {
     scope = 1;
     scopeCurator = 0;
     ace_arsenal_hide = 1;
+    initSpeed = 170;
     ammo = "STB73_Sh_60mm_HE";
 };
 class STB73_5Rnd_60mm_Smoke_Mounted: STB73_5Rnd_60mm_Smoke {
     scope = 1;
     scopeCurator = 0;
     ace_arsenal_hide = 1;
+    initSpeed = 170;
     ammo = "Smoke_82mm_AMOS_White";
 };
 class STB73_5Rnd_60mm_Illum_Mounted: STB73_5Rnd_60mm_Illum {
     scope = 1;
     scopeCurator = 0;
     ace_arsenal_hide = 1;
+    initSpeed = 170;
     ammo = "Flare_82mm_AMOS_White_Illumination";
 };
