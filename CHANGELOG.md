@@ -9,18 +9,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Main menu background that fades through the unit's pictures.
-- Captions, unit name and progress bar on the loading screens.
-- HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
 - Drop pod (SOEIV): a one-man pod in the style of Halo 3, modeled by Yngvar. The doors open or blow off, reentry flames burn and an air brake folds out above it on the way down, and stored weapons show on its racks. After landing the side pockets slide out with a gun and magazines for the weapons you carry. It can be placed in Eden and Zeus.
 - Drop pod: the cockpit screens show live values, such as your group, the landing spot, spotted enemies, your weapon and the time to landing, plus your own face and the view outside or your team leader.
 - Drop Pod Console module: makes any object the console of linked drop pods. Its menu shows who sits in which pod and sets the landing spot, ship (Frigate, Corvette or none), height, spread and countdown. The linked pods stay for the next drop, and up to six named pod bays can each land somewhere else.
 - Drop pod: made for up to 28 people in one launch. Big drops land in several rings, trails and flames get lighter with the number of pods, and craters go away with their pods. Pods sent by script are removed after 10 minutes, or never with 0 as the fifth value.
 
+## [1.5.1] - 2026-12-28
+
+Armor mod only.
+
 ### Changed
 
+- The Company billet is now Trident, for M43D vests and ECH55D helmets. The item names changed with it.
 - Marine dress uniform: one uniform for enlisted and officers, with or without the cord. The rank in the settings decides where it shows. The old officer uniform is hidden, not removed, so existing loadouts and missions that use it do not break.
 - Dress cap: the arsenal lists one cap, and its emblem follows the branch in the settings. Without a branch it is the general UNSC cap. Loadouts with the old caps still work.
+
+### Fixed
+
+- Missing textures on the Trident (formerly Company) helmets.
+- Dress uniforms: rank pins on the shoulder straps lie the right way, warrant officers have their own pins, majors and lieutenant colonels wear TCP's leaf, and the name plate text is sharper.
+- Dress uniforms: rounder, flatter buttons and a new belt buckle with the UNSC emblem. Buttons, patches and ranks sit on the cloth instead of floating above it.
+- Dress uniforms: the collar, straps and pockets have the same cloth as the jacket, the shoulders follow the line of Arma's own Army dress uniform, the side of the jacket stays in place when the arm is raised, the sleeve runs into the chest at one clean seam, and the sleeve patch is filled.
+- Dress uniforms: ribbons sit as on the website, with a short row centered on top, and repeat awards have gold and silver stars.
+- Dress cap: it fits closely around the head, the crown is smaller and has no blotches, and the badge is one raised piece on the band.
+- Navy dress uniform: the cuffs show the sleeve insignia and the shoulders the shoulder board insignia of each officer and warrant officer rank, without anchors. The boards stay white.
+
+## [1.5.0] - 2026-12-28
+
+### Added
+
+- Main menu background that fades through the unit's pictures.
+- Captions, unit name and progress bar on the loading screens.
+- HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
+
+### Changed
+
 - New splash screen, title and Join Server button, in the style of 73stb.com.
 - TCP's own main menu is off by default, so ours shows. It can be switched on in Addon Options.
 - The trait selector is one screen in the style of the unit website. It marks the trait you have and shows the trait log beside the choices.
@@ -36,12 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OPTRE, First Contact and Age of Reclamation vehicles (Vipers, Banshees, Phantoms, Scarabs and others) get back their own radar and other sensors, which our mod had blanked.
 - Black gap between the splash screens and dark strip on the map loading screens.
 - Trait log entries getting lost when two players choose a trait at the same time.
-- Dress uniforms: rank pins on the shoulder straps lie the right way, warrant officers have their own pins, majors and lieutenant colonels wear TCP's leaf, and the name plate text is sharper.
-- Dress uniforms: rounder, flatter buttons and a new belt buckle with the UNSC emblem. Buttons, patches and ranks sit on the cloth instead of floating above it.
-- Dress uniforms: the collar, straps and pockets have the same cloth as the jacket, the shoulders follow the line of Arma's own Army dress uniform, the side of the jacket stays in place when the arm is raised, the sleeve runs into the chest at one clean seam, and the sleeve patch is filled.
-- Dress uniforms: ribbons sit as on the website, with a short row centered on top, and repeat awards have gold and silver stars. Run tools/update_dress_roster.py to get the counts.
-- Dress cap: it fits closely around the head, the crown is smaller and has no blotches, and the badge is one raised piece on the band.
-- Navy dress uniform: the cuffs show the sleeve insignia and the shoulders the shoulder board insignia of each officer and warrant officer rank, without anchors. The boards stay white.
+- Navy dress uniform cuffs: officers have the gold star above their stripes, warrant officers the crossed anchors.
 - AUG A7: iron sights no longer run into the eye when firing.
 - AUG A7: the left hand rests on the gun when holding and reloading, instead of sinking into it.
 - AUG A7: the left elbow no longer swings up beside the head halfway through a prone reload.
