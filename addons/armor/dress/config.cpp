@@ -34,7 +34,7 @@ class CfgFunctions {
     class STB73 {
         tag = "STB73";
         class Dress {
-            file = "z\73STB\addons\dress\functions";
+            file = "z\73STB\addons\armor\dress\functions";
             class dressInit {
                 description = "Dress uniform - event handlers that keep name, rank and ribbons up to date";
                 postInit = 1;

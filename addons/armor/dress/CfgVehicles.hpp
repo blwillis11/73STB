@@ -6,7 +6,7 @@ class CfgVehicles {
         author = AUTHOR;
         scope = 1;
         displayName = "[73] Dress Uniform";
-        model = "z\73STB\addons\dress\data\STB73_dress_uniform.p3d";
+        model = "z\73STB\addons\armor\dress\data\STB73_dress_uniform.p3d";
         uniformClass = "STB73_dress_enlisted";
         modelSides[] = {0, 1, 2, 3};
         hiddenSelections[] = {
@@ -42,15 +42,15 @@ class CfgVehicles {
             "ribbon_21"
         };
         hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_uniform_co.paa",
+            "z\73STB\addons\armor\dress\data\dress_uniform_co.paa",
             "",
             "",
             "",
             "",
             "",
-            "z\73STB\addons\dress\data\patch_dark_ca.paa",
-            "z\73STB\addons\dress\data\patch_dark_ca.paa",
-            "z\73STB\addons\dress\data\pins\pin_marines_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_dark_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_dark_ca.paa",
+            "z\73STB\addons\armor\dress\data\pins\pin_marines_ca.paa",
             "",
             "",
             "",
@@ -78,15 +78,15 @@ class CfgVehicles {
     class STB73_Dress_Soldier_cord: STB73_Dress_Soldier {
         uniformClass = "STB73_dress_enlisted_cord";
         hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_uniform_co.paa",
-            "z\73STB\addons\dress\data\dress_uniform_co.paa",
+            "z\73STB\addons\armor\dress\data\dress_uniform_co.paa",
+            "z\73STB\addons\armor\dress\data\dress_uniform_co.paa",
             "",
             "",
             "",
             "",
-            "z\73STB\addons\dress\data\patch_dark_ca.paa",
-            "z\73STB\addons\dress\data\patch_dark_ca.paa",
-            "z\73STB\addons\dress\data\pins\pin_marines_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_dark_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_dark_ca.paa",
+            "z\73STB\addons\armor\dress\data\pins\pin_marines_ca.paa",
             "",
             "",
             "",
@@ -119,7 +119,7 @@ class CfgVehicles {
     // White Navy jacket. The cuff bands are part of the jacket and the same for everyone.
     class STB73_Dress_Navy: STB73_Dress_Soldier {
         displayName = "[73] Dress Uniform (Navy)";
-        model = "z\73STB\addons\dress\data\STB73_dress_navy.p3d";
+        model = "z\73STB\addons\armor\dress\data\STB73_dress_navy.p3d";
         uniformClass = "STB73_dress_navy";
         hiddenSelections[] = {
             "camo",
@@ -155,14 +155,14 @@ class CfgVehicles {
             "cuff_stripes"
         };
         hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_navy_co.paa",
+            "z\73STB\addons\armor\dress\data\dress_navy_co.paa",
             "",
             "",
             "",
             "",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\pins\pin_navy_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\armor\dress\data\pins\pin_navy_ca.paa",
             "",
             "",
             "",
@@ -191,14 +191,14 @@ class CfgVehicles {
     class STB73_Dress_Navy_white: STB73_Dress_Navy {
         uniformClass = "STB73_dress_navy_white";
         hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_navy_white_co.paa",
+            "z\73STB\addons\armor\dress\data\dress_navy_white_co.paa",
             "",
             "",
             "",
             "",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\pins\pin_navy_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\armor\dress\data\pins\pin_navy_ca.paa",
             "",
             "",
             "",
@@ -227,14 +227,14 @@ class CfgVehicles {
     class STB73_Dress_Navy_blue: STB73_Dress_Navy {
         uniformClass = "STB73_dress_navy_blue";
         hiddenSelectionsTextures[] = {
-            "z\73STB\addons\dress\data\dress_navy_blue_co.paa",
+            "z\73STB\addons\armor\dress\data\dress_navy_blue_co.paa",
             "",
             "",
             "",
             "",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\patch_light_ca.paa",
-            "z\73STB\addons\dress\data\pins\pin_navy_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
+            "z\73STB\addons\armor\dress\data\pins\pin_navy_ca.paa",
             "",
             "",
             "",

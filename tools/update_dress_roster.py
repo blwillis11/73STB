@@ -3,7 +3,7 @@
 Run it from the mod folder before building:  python tools/update_dress_roster.py
 
 It reads the public roster (no sign-in) with the address and public key in the website's config.js and writes
-addons/dress/roster_website.hpp. Entries made by hand in addons/dress/roster.hpp are never touched and come first.
+addons/armor/dress/roster_website.hpp. Entries made by hand in addons/armor/dress/roster.hpp are never touched and come first.
 """
 import argparse
 import json
@@ -15,7 +15,8 @@ import urllib.request
 from pathlib import Path
 
 MOD = Path(__file__).resolve().parent.parent
-DRESS = MOD / "addons" / "dress"
+DRESS = MOD / "addons" / "armor" / "dress"
+OLD_DRESS = MOD / "addons" / "dress"  # where the dress uniforms were until December 2026
 PAGE = 500
 
 
@@ -100,6 +101,15 @@ def build(members, classes):
     return head + "".join(entries), len(entries), warnings
 
 
+def remove_old_list():
+    """The list is not in git, so pulling the move left it behind, and the build trips over a folder with nothing else in it"""
+    old = OLD_DRESS / "roster_website.hpp"
+    if old.is_file():
+        old.unlink()
+    if OLD_DRESS.is_dir() and not any(OLD_DRESS.iterdir()):
+        OLD_DRESS.rmdir()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, help="the website's config.js")
@@ -121,7 +131,8 @@ def main():
 
     text, count, warnings = build(members, award_classes())
     (DRESS / "roster_website.hpp").write_text(text, encoding="utf-8", newline="\n")
-    print(f"{count} people with ribbons written to addons/dress/roster_website.hpp")
+    print(f"{count} people with ribbons written to addons/armor/dress/roster_website.hpp")
+    remove_old_list()
     for warning in warnings:
         print("  !", warning)
 
