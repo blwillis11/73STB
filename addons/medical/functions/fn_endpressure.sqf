@@ -1,7 +1,16 @@
-params ["_medic", "_patient", "_bodypart"];
+/*
+	Ends Hold Pressure, finished or cancelled. Wounds that are still open bleed again.
 
-private _partIndex = ["head", "body", "leftarm", "rightarm", "leftleg", "rightleg"] find _bodyPart;
-private _pressures = _patient getVariable ["v73_medical_pressuredParts",[false,false,false,false,false,false]];
-_pressures set [_partIndex,false];
-_patient setVariable ["v73_medical_pressuredParts",_pressures,true];
+	Parameter(s):
+	_this select 0: OBJECT - medic
+	_this select 1: OBJECT - patient
+	_this select 2: STRING - body part
+*/
+params ["_medic", "_patient", "_bodyPart"];
 
+private _partIndex = ["head", "body", "leftarm", "rightarm", "leftleg", "rightleg"] find toLower _bodyPart;
+private _holders = +(_patient getVariable ["STB73_pressureHolders", [objNull, objNull, objNull, objNull, objNull, objNull]]);
+_holders set [_partIndex, objNull];
+_patient setVariable ["STB73_pressureHolders", _holders, true];
+
+[_medic, _patient] call STB73_fnc_updatePressure;

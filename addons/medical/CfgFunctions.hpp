@@ -16,6 +16,12 @@ class CfgFunctions
             class doPressure
             {
             };
+            class progressPressure
+            {
+            };
+            class updatePressure
+            {
+            };
             class biomed
             {
             };

@@ -1,5 +1,5 @@
 // Ribbons for the dress uniform, highest award first. Same names and order as the S-1 award list.
-// The highest award sits top left on the chest, the rest follow left to right, then down.
+// The highest award sits on top of the rack, the rest follow left to right, then down. A row with fewer than three goes on top.
 // To add one: put a 512x128 texture in data\ribbons and add a class at the right place in this list.
 // The model has room for 21 ribbons.
 class Awards {

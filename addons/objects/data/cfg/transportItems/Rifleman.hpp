@@ -53,11 +53,6 @@ class TransportWeapons
         weapon="STB73_MA5B";
         count=3;
     };
-    class _xx_STB73_MA5A
-    {
-        weapon="STB73_MA5A";
-        count=3;
-    };
     class _xx_STB73_MA5C
     {
         weapon="STB73_MA5C";

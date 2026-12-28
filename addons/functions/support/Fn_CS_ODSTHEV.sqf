@@ -45,17 +45,17 @@ private _units = switch (typeName (_this select 0)) do {
 		private _selectedUnitTypes = [];
 		for "_i" from 1 to (_this select 0) do {
 			private _randomUnitType = selectRandom [
-				"STB73_STB_ODST_Grenadier",
+				"STB73_ODST_U_Soldier_GL",
 				"STB73_ODST_U_Soldier",
-				"STB73_STB_ODST_AT",
-				"STB73_STB_ODST_Autorifleman",
-				"STB73_STB_ODST_Sniper",
-				"STB73_STB_ODST_Marksman",
-				"STB73_STB_ODST_Scout",
-				"STB73_STB_ODST_Demo",
-				"STB73_STB_ODST_Medic",
-				"STB73_STB_ODST_Team_Lead",
-				"STB73_STB_ODST_Squad_Lead"
+				"STB73_ODST_U_Soldier_AT",
+				"STB73_ODST_U_Soldier_AR",
+				"STB73_ODST_U_Soldier_Sniper",
+				"STB73_ODST_U_Soldier_M",
+				"STB73_ODST_U_Soldier_Spotter",
+				"STB73_ODST_U_Soldier_Exp",
+				"STB73_ODST_U_Soldier_Medic",
+				"STB73_ODST_U_Soldier_TL",
+				"STB73_ODST_U_Soldier_SL"
 			];
 
 			_selectedUnitTypes pushBack _randomUnitType;
@@ -63,7 +63,7 @@ private _units = switch (typeName (_this select 0)) do {
 		_selectedUnitTypes
 	};
 	default {
-		["STB73_STB_ODST_AT", "STB73_STB_ODST_Team_Lead", "STB73_STB_ODST_Marksman", "STB73_STB_ODST_Medic"]
+		["STB73_ODST_U_Soldier_AT", "STB73_ODST_U_Soldier_TL", "STB73_ODST_U_Soldier_M", "STB73_ODST_U_Soldier_Medic"]
 	};
 };
 
@@ -122,7 +122,7 @@ private _wayPoint =_group addWaypoint [_pos, 0];
 
 _wayPoints apply {
 	private _wayPointPos = getMarkerPos _x;
-	if (str _wayPointPos != "[0, 0, 0]") then {
+	if (_wayPointPos isNotEqualTo [0, 0, 0]) then {
 		private _wayPointX = _group addWaypoint [_wayPointPos, 0];
 	};
 };

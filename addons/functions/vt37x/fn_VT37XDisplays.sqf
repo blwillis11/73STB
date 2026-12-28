@@ -94,15 +94,6 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 			private _elev = asin (((_aim select 2) max -1) min 1);
 			private _boost = _vic getVariable ["STB73_VT37X_Boost", 0];
 			if ((call _me) == currentPilot _vic) then {
-				// in forward flight the brakes let go at 180 km/h, below that the wings stop carrying; in hover they work down to 50
-				if (_vic getVariable ["STB73_Airbrakes_Active", false] && {_tilt < 0.5} && {_speed < 180} && {!isTouchingGround _vic}) then {
-					_vic setVariable ["STB73_Airbrakes_Active", false];
-					if (!isNil "STB73_ThrustersEH") then {
-						removeMissionEventHandler ["EachFrame", STB73_ThrustersEH];
-						STB73_ThrustersEH = nil;
-					};
-					hint "AIR BRAKES OFF, TOO SLOW FOR FORWARD FLIGHT";
-				};
 				// the thruster scripts only set their flags on the pilot's machine: share the result and move the brake panels
 				private _new = switch (true) do {
 					case (_vic getVariable ["STB73_Airbrakes_Active", false]): {3};
@@ -113,6 +104,7 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 				if (_new != _boost) then {
 					_vic setVariable ["STB73_VT37X_Boost", _new, true];
 					_vic animateSource ["Airbrake73_source", parseNumber (_new == 3)];
+					if (_boost == 3) then {_vic animateSource ["Brake_tilt_source", 0]};		// also when the thrusters cut the braking short
 					_boost = _new;
 				};
 			};

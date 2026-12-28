@@ -38,9 +38,9 @@ class TransportMagazines
 };
 class TransportWeapons
 {
-    class _xx_STB73_M96_LAW
+    class _xx_STB73_M44_Lykoi_HEAT
     {
-        weapon="STB73_M96_LAW";
+        weapon="STB73_M44_Lykoi_HEAT";
         count=5;
     };
     class _xx_STB73_Fang2

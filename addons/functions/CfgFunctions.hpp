@@ -83,6 +83,7 @@ class CfgFunctions{
             class VT37XDisplays { file = "z\73STB\addons\functions\vt37x\fn_VT37XDisplays.sqf"; description = "VT-37X - live cockpit screens"; };
             class VT37XStore { file = "z\73STB\addons\functions\vt37x\fn_VT37XStore.sqf"; description = "VT-37X - stores leave from their own rack"; };
             class HoverAssist { file = "z\73STB\addons\functions\vt37x\fn_HoverAssist.sqf"; description = "VT-37X - steady nose in hover"; };
+            class VT37XAirbrakes { file = "z\73STB\addons\functions\vt37x\fn_VT37XAirbrakes.sqf"; description = "VT-37X - air brakes down to a standstill in hover"; };
             class VT37XJammer { file = "z\73STB\addons\functions\vt37x\fn_VT37XJammer.sqf"; description = "VT-37X EW - jammer pods"; };
             class VT37XJammerToggle { file = "z\73STB\addons\functions\vt37x\fn_VT37XJammerToggle.sqf"; description = "VT-37X EW - jammer on or off"; };
             class LiftFan { file = "z\73STB\addons\functions\vt37x\fn_LiftFan.sqf"; description = "VT-37X - lift fan"; };
@@ -95,6 +96,7 @@ class CfgFunctions{
             class PreInit { preInit = 1; file = "z\73STB\addons\functions\jumpack\fn_preInit.sqf"; description = "Jumpack - preInit"; };
             class Init_JP { postInit = 1; file = "z\73STB\addons\functions\jumpack\fn_init_JP.sqf"; description = "Jumpack - init"; };
             class JumpPack { file = "z\73STB\addons\functions\jumpack\fn_jumpPack.sqf"; description = "Jumpack - main"; };
+            class JumpPackSwap { file = "z\73STB\addons\functions\jumpack\fn_jumpPackSwap.sqf"; description = "Jumpack - swap backpack and keep its contents"; };
             class EventHandlers { file = "z\73STB\addons\functions\jumpack\fn_eventHandlers.sqf"; description = "Jumpack - event handlers"; };
             class JumpPackRefuel { file = "z\73STB\addons\functions\jumpack\fn_jumpPackRefuel.sqf"; description = "Jumpack - refuel"; };
             class RoofStuckCheck { file = "z\73STB\addons\functions\jumpack\fn_roofStuckCheck.sqf"; description = "Jumpack - roof stuck check"; };
@@ -106,6 +108,9 @@ class CfgFunctions{
             class CS_PelicanAirAssault {};
             class CS_PelicanResupply {};
             class PelicanAttachToPoints {};
+            class LowerCargo {};
+            class OffsetPos {};
+            class SlowApproach {};
             class CS_MonitorResupply{};
         };
         class Weapons

@@ -44,9 +44,19 @@ forEach (_converted arrayIntersect _converted apply {
 	_x select 0
 });
 
-{
-	_x params ["", "_newMag", "_ammo"];
+// A magazine that is still there is loaded in a weapon, so it must not be replaced as well
+private _left = (magazinesAmmoFull _unit) apply {
+	[_x select 0, _x select 1]
+};
 
-	_unit addMagazine [_newMag, _ammo];
+{
+	_x params ["_oldMag", "_newMag", "_ammo"];
+
+	private _index = _left find [_oldMag, _ammo];
+	if (_index >= 0) then {
+		_left deleteAt _index;
+	} else {
+		_unit addMagazine [_newMag, _ammo];
+	};
 }
 forEach _converted;

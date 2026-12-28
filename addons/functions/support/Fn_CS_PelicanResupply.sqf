@@ -137,13 +137,10 @@ _code = compile ([_this, 8, ""] call BIS_fnc_param);
 _gunner = false;
 _podArray = [];
 
-_className = switch _style do {
-	case "standard": {
-		"STB73_D77_TC_Pelican"
-	};
-};
+// Every style uses our one Pelican for now
+_className = "STB73_D77H_SOCOM_Pelican";
 
-_SpawnPos = [[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call OPTRE_fnc_MathsTriangulatePos;
+_SpawnPos = [[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call STB73_fnc_OffsetPos;
 _pelicanArray = [_SpawnPos, (_dir - 180), _className, _side] call BIS_fnc_spawnVehicle;
 _pelican = _pelicanArray select 0;
 _pelicanGroup = _pelicanArray select 2;
@@ -199,13 +196,13 @@ _pelican addEventHandler ["GetOut", {
 }];
 
 if (typeName _podArrayString == "ARRAY") then {
-	_dropPosSupPods = [_pos, 100, (_dir - 180)] call OPTRE_fnc_MathsTriangulatePos;
+	_dropPosSupPods = [_pos, 100, (_dir - 180)] call STB73_fnc_OffsetPos;
 	_wpDrop = _pelicanGroup addWaypoint [_dropPosSupPods, 0];
 	_wpDrop setWaypointStatements ["true", "if isServer then {
 		_count = 0;
 		{
 			_time = (_count * 0.25);
-			[_x, _time] spawn STB73_fnc_CS_MonitorSupplyPodDrop;
+			[_x, _time] spawn STB73_fnc_CS_MonitorResupply;
 			_count = _count + 1;
 		} forEach (vehicle this getVariable ""STB73_CS_SupPods"");
 		vehicle this setVariable [""STB73_CS_SupPods"", [], false];
@@ -219,7 +216,7 @@ _wpDrop setWaypointCompletionRadius 0;
 _count = 0;
 {
 	if (_count < 6) then {
-		_podClass = if (_x in ["STB73_SupplyPod_Sniper", "STB73_SupplyPod_Medical", "STB73_SupplyPod_AR", "STB73_SupplyPod_Autorifles", "STB73_SupplyPod_SMG", "STB73_SupplyPod_CQB", "STB73_SupplyPod_ARGL", "STB73_SupplyPod_AT", "STB73_SupplyPod_Marksman", "STB73_SupplyPod_Autorifles", "STB73_SupplyPod_Medical"]) then {
+		_podClass = if (_x in ["STB73_SupplyPod_Sniper", "STB73_SupplyPod_Medical", "STB73_SupplyPod_AR", "STB73_SupplyPod_Autorifles", "STB73_SupplyPod_SMG", "STB73_SupplyPod_CQB", "STB73_SupplyPod_ARGL", "STB73_SupplyPod_AT", "STB73_SupplyPod_Marksman", "STB73_SupplyPod_EOD", "STB73_SupplyPod_VehicleRefuel", "STB73_SupplyPod_VehicleAmmo", "STB73_SupplyPod_VehicleRepair", "STB73_SupplyPod_Emptypod"]) then {
 			_x;
 		} else {
 			(switch _x do {
@@ -295,12 +292,8 @@ _count = 0;
 				[ 1.1, -3.7, -.2]
 			};
 		})];
-		if (typeName _x == "STRING") then {
-			if (_x == "Empty") then {
-				{
-					_pod call _code;
-				};
-			};
+		if (_x in ["Empty", "STB73_SupplyPod_Emptypod"]) then {
+			_pod call _code;
 		};
 		_podArray pushBack _pod;
 		_count = _count + 1;
@@ -310,7 +303,7 @@ _count = 0;
 _pad = createVehicle ["Land_HelipadEmpty_F", _pos, [], 0, "FLY"];
 _pelican setVariable ["OPTRE_LANDPAD", _pad, false];
 
-_Aproach = [[(_pos select 0), (_pos select 1), _flyInHeight], 1000, _dir] call OPTRE_fnc_MathsTriangulatePos;
+_Aproach = [[(_pos select 0), (_pos select 1), _flyInHeight], 1000, _dir] call STB73_fnc_OffsetPos;
 _wpDropAproach = _pelicanGroup addWaypoint [_Aproach, 0];
 _wpDropAproach setWaypointStatements ["true", "(vehicle this) flyInHeight 12;
 "];
@@ -326,12 +319,13 @@ _wpDrop setWaypointStatements ["_pelican = vehicle this;
 		_pelican = vehicle this;
 		{
 			_pod = _x;
-			detach _pod;
+			[_pod] spawn STB73_fnc_LowerCargo;
 			{
 				_x addCuratorEditableObjects [[_pod], true];
 			} forEach allCurators;
 		} forEach (_pelican getVariable ""STB73_CS_SupPods"");
-		_pelican setVariable [""STB73_CS_SupPods"", objNull, false];
+		_pelican setVariable [""STB73_CS_SupPods"", [], false];
+		_pelican setVariable [""STB73_CS_IsLeaving"", true];
 		_pelican flyInHeight 60;
 		_pelican land 'none';
 	};
@@ -339,15 +333,18 @@ _wpDrop setWaypointStatements ["_pelican = vehicle this;
 _wpDrop setWaypointType "MOVE";
 _wpDrop setWaypointBehaviour "CARELESS";
 _wpDrop setWaypointCombatMode "RED";
-_wpDrop setWaypointSpeed "LIMITED";
+_wpDrop setWaypointSpeed "NORMAL"; // SlowApproach sets the speed. LIMITED made it brake hard at 1000 m
 
 _veh = createVehicle [_podArrayString, [(_pos select 0), (_pos select 1), 1000], [], 0, "FLY"];
 _podArray pushBack _veh;
 _veh call _code;
 [_veh, _pelican] call STB73_Fnc_PelicanAttachToPoints;
+
+// Only when it sets something down: the supply pods are dropped in passing, at full speed
+[_pelican, _pos] spawn STB73_fnc_SlowApproach;
 };
 
-_endPos = [_pos, (2 * _dis), _exitDir] call OPTRE_fnc_MathsTriangulatePos;
+_endPos = [_pos, (2 * _dis), _exitDir] call STB73_fnc_OffsetPos;
 
 _wpFinal = _pelicanGroup addWaypoint [_endPos, 0];
 _wpFinal setWaypointStatements ["true", "if isServer then {
