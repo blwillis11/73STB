@@ -7,7 +7,7 @@ include = [
     "mod.cpp",
     "meta.cpp",
     "LICENSE",
-    "CREDITS.md", # The HVAP-1 model's licence needs its credit shipped with the mod
+    "CREDITS.md", # credits for work by others ship with the mod
     "logo_co.paa",
 ]
 
