@@ -1,0 +1,6 @@
+# The mortars' soldier moves are in their final form, they break when they are binarized
+[binarize]
+exclude = [
+    "data/M22/anim/*.rtm",
+    "data/M23/anim/*.rtm",
+]

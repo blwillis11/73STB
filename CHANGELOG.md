@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Captions, unit name and progress bar on the loading screens.
 - HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
 - Drop pod (SOEIV): a one-man pod in the style of Halo 3, modeled by Yngvar. The doors open or blow off, an air brake folds out above it on the way down, stored weapons show on its racks, and two live camera screens sit in the door. It can be placed in Eden and Zeus.
+- M22 Hooligan: a 60 mm mortar with a five-round drum for HE, smoke or illumination. It is carried on the back, set up and packed with ACE, and can be fired from the shoulder.
+- M23 Gurrier: a 60 mm single-shot mortar, loaded at the muzzle one round at a time. It folds up to be carried on the back.
+- Supply boxes for both mortars, under Crates in Eden and Zeus. The mortars are under Artillery.
 
 ### Changed
 

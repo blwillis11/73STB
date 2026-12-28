@@ -1,0 +1,121 @@
+M22 Hooligan sound set v4: sources and licences
+
+1) Mortar Shell 2 by TommyLynn, Pixabay Content License (NOT CC0)
+   https://pixabay.com/sound-effects/film-special-effects-mortar-shell-2-371034/
+   Used only in the two fire sounds, mixed with other recordings. The licence allows that but forbids sharing the clip on its own,
+   so do not add the original clip to the mod.
+
+2) Everything else is CC0 1.0 (free to change and redistribute, no credit required):
+   blkpanfa/sidekick-sounds/gun/...    The Free Firearm Sound Library (Jaszczak, Nelson, Heras, Nanney) https://opengameart.org/content/the-free-firearm-sound-library
+   blkpanfa/sidekick-sounds/sword/...  Medieval Sound Effects (Jaszczak, Nelson, Still North Media) https://opengameart.org/content/medieval-sound-effects-weapon-textures
+   .../bb - ... and Micro Pack - ...   Ben Burnes sample packs https://ben-burnes.gumroad.com/l/MicroPacks2021
+   .../100-CC0-wood-metal-SFX          rubberduck https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+   .../75-cc0-breaking-falling-hit-sfx rubberduck https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+   .../kenney_...                      Kenney https://kenney.nl
+   Copies were taken from https://github.com/blkpanfa/sidekick-sounds and https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds on 2026-12-24.
+
+The computer enter, error, ready and splash tones are original.
+
+RECORDINGS USED IN EACH FILE
+m22_fire_ground
+    100-CC0-wood-metal-SFX/metal_close_01.ogg
+    100-CC0-wood-metal-SFX/metal_hit_03.ogg
+    PIXABAY: Mortar Shell 2 by TommyLynn
+    bb - Smol Mechanisms (May 2021)/Pipe Wrench 1.wav
+    bb - Toolbox Rummaging (Sept 2021)/Drawer Move.wav
+    bb - Toolbox Rummaging (Sept 2021)/Good Thunk.wav
+    blkpanfa/sidekick-sounds/gun/shotgun/charles-daly-12ga-near-shot1.flac
+    kenney_impactsounds/Audio/impactPlate_heavy_002.ogg
+    kenney_rpgaudio/Audio/metalLatch.ogg
+m22_fire_shoulder
+    100-CC0-wood-metal-SFX/metal_close_01.ogg
+    100-CC0-wood-metal-SFX/metal_hit_03.ogg
+    PIXABAY: Mortar Shell 2 by TommyLynn
+    bb - Smol Mechanisms (May 2021)/Pipe Wrench 1.wav
+    bb - Toolbox Rummaging (Sept 2021)/Drawer Move.wav
+    bb - Toolbox Rummaging (Sept 2021)/Good Thunk.wav
+    kenney_impactsounds/Audio/impactPlate_heavy_002.ogg
+    kenney_rpgaudio/Audio/metalLatch.ogg
+m22_drum_step
+    100-CC0-wood-metal-SFX/metal_close_01.ogg
+    100-CC0-wood-metal-SFX/metal_hit_01.ogg
+    100-CC0-wood-metal-SFX/metal_slam_01.ogg
+    bb - Smol Mechanisms (May 2021)/Pipe Wrench 2.wav
+    bb - Smol Mechanisms (May 2021)/Ratchet Harsh 1.wav
+    bb - Toolbox Rummaging (Sept 2021)/Good Thunk.wav
+    kenney_impactsounds/Audio/impactPlate_heavy_000.ogg
+    kenney_rpgaudio/Audio/metalClick.ogg
+    kenney_rpgaudio/Audio/metalLatch.ogg
+m22_load_round
+    100-CC0-wood-metal-SFX/metal_close_01.ogg
+    100-CC0-wood-metal-SFX/metal_hit_01.ogg
+    100-CC0-wood-metal-SFX/metal_slam_01.ogg
+    bb - Toolbox Rummaging (Sept 2021)/Drawer Move.wav
+    bb - Toolbox Rummaging (Sept 2021)/Good Thunk.wav
+    kenney_impactsounds/Audio/impactPlate_heavy_000.ogg
+    kenney_rpgaudio/Audio/metalClick.ogg
+    kenney_rpgaudio/Audio/metalLatch.ogg
+m22_deploy
+    100-CC0-wood-metal-SFX/keys_03.ogg
+    100-CC0-wood-metal-SFX/metal_close_01.ogg
+    100-CC0-wood-metal-SFX/metal_hit_01.ogg
+    100-CC0-wood-metal-SFX/metal_slam_01.ogg
+    bb - Smol Mechanisms (May 2021)/Pipe Wrench 1.wav
+    bb - Smol Mechanisms (May 2021)/Spring Loaded Blade 1.wav
+    bb - Smol Mechanisms (May 2021)/Spring Loaded Blade 3.wav
+    bb - Toolbox Rummaging (Sept 2021)/Big Thump.wav
+    bb - Toolbox Rummaging (Sept 2021)/Drawer Move.wav
+    bb - Toolbox Rummaging (Sept 2021)/Good Thunk.wav
+    kenney_impactsounds/Audio/footstep_grass_001.ogg
+    kenney_impactsounds/Audio/impactPlate_heavy_000.ogg
+    kenney_rpgaudio/Audio/clothBelt.ogg
+    kenney_rpgaudio/Audio/handleSmallLeather.ogg
+    kenney_rpgaudio/Audio/metalClick.ogg
+    kenney_rpgaudio/Audio/metalLatch.ogg
+m22_display_click
+    100-CC0-wood-metal-SFX/metal_hit_01.ogg
+    bb - Smol Mechanisms (May 2021)/Click Button 4.wav
+    kenney_rpgaudio/Audio/metalClick.ogg
+    kenney_rpgaudio/Audio/metalLatch.ogg
+m22_pack_up
+    100-CC0-wood-metal-SFX/metal_close_01.ogg
+    100-CC0-wood-metal-SFX/metal_hit_01.ogg
+    100-CC0-wood-metal-SFX/metal_slam_01.ogg
+    bb - Smol Mechanisms (May 2021)/Pipe Wrench 1.wav
+    bb - Smol Mechanisms (May 2021)/Ratchet Harsh 1.wav
+    bb - Smol Mechanisms (May 2021)/Spring Loaded Blade 2.wav
+    bb - Toolbox Rummaging (Sept 2021)/Drawer Move.wav
+    bb - Toolbox Rummaging (Sept 2021)/Good Thunk.wav
+    kenney_impactsounds/Audio/impactPlate_heavy_000.ogg
+    kenney_impactsounds/Audio/impactSoft_heavy_001.ogg
+    kenney_rpgaudio/Audio/clothBelt.ogg
+    kenney_rpgaudio/Audio/clothBelt2.ogg
+    kenney_rpgaudio/Audio/handleSmallLeather2.ogg
+    kenney_rpgaudio/Audio/metalClick.ogg
+    kenney_rpgaudio/Audio/metalLatch.ogg
+m22_grip_fold
+    100-CC0-wood-metal-SFX/metal_close_01.ogg
+    100-CC0-wood-metal-SFX/metal_hit_01.ogg
+    bb - Smol Mechanisms (May 2021)/Pipe Wrench 1.wav
+    bb - Smol Mechanisms (May 2021)/Spring Loaded Blade 2.wav
+    bb - Toolbox Rummaging (Sept 2021)/Good Thunk.wav
+    kenney_rpgaudio/Audio/metalClick.ogg
+    kenney_rpgaudio/Audio/metalLatch.ogg
+m22_incoming
+    blkpanfa/sidekick-sounds/sword/flyby/crossbow-bolt-passby-3.flac
+    blkpanfa/sidekick-sounds/sword/flyby/scythian-recurve-arrow-passby-1.flac
+m22_explosion
+    blkpanfa/sidekick-sounds/gun/rifle/model-1894-mid-shot1.flac
+    blkpanfa/sidekick-sounds/gun/rifle/mosin-nagant-mid-shot1.flac
+    blkpanfa/sidekick-sounds/gun/rifle/springfield-1917-3006-near-shot1.flac
+    blkpanfa/sidekick-sounds/gun/shotgun/charles-daly-12ga-near-shot2.flac
+    blkpanfa/sidekick-sounds/gun/shotgun/nova-near-shot1.flac
+    75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_01.ogg
+    75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_02.ogg
+    75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_03.ogg
+    75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_05.ogg
+    75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_08.ogg
+    75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_09.ogg
+    kenney_impactsounds/Audio/impactPunch_heavy_000.ogg
+m22_computer_key
+    bb - Smol Mechanisms (May 2021)/Click Button 4.wav
