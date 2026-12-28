@@ -53,7 +53,7 @@ switch _mode do {
         private _console = _display;    // no menu yet
         if (!hasInterface || {isNull _console}) exitWith {};
         _console addAction [
-            "<t color='#FF9E33'>Drop pod control</t>",
+            "<t color='#FF9E33'>Drop Master Panel</t>",
             {["open", _this select 0] call STB73_DropPod_fnc_menu},
             nil, 6, true, true, "",
             "['allowed', _target, _this] call STB73_DropPod_fnc_menu",
