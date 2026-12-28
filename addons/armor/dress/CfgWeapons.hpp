@@ -69,7 +69,7 @@ class CfgWeapons {
         author = AUTHOR;
         scope = 2;
         scopeArsenal = 2;
-        displayName = "[73] Dress Cap";    // general UNSC emblem, fn_dressCap.sqf swaps in the cap of the wearer's branch
+        displayName = "[73] Dress Cap";    // the only cap in the arsenal, fn_dressCap.sqf swaps in the one below that fits the wearer's branch
         picture = "z\73STB\addons\armor\dress\data\icon_dress_cap_ca.paa";
         model = "z\73STB\addons\armor\dress\data\STB73_dress_cap.p3d";
         hiddenSelections[] = {"camo", "cap_badge"};
@@ -82,28 +82,27 @@ class CfgWeapons {
             hiddenSelections[] = {"camo", "cap_badge"};
         };
     };
+    // One cap for each branch, hidden because the branch in the settings picks it
     class STB73_dress_cap_marines: STB73_dress_cap {
-        displayName = "[73] Dress Cap (Marines)";
+        scope = 1;
+        scopeArsenal = 0;
+        baseWeapon = "STB73_dress_cap";    // what the ACE arsenal shows when it loads a loadout with this cap
         picture = "z\73STB\addons\armor\dress\data\icon_dress_cap_marines_ca.paa";
         hiddenSelectionsTextures[] = {"z\73STB\addons\armor\dress\data\dress_cap_co.paa", "z\73STB\addons\armor\dress\data\pins\pin_marines_ca.paa"};
     };
-    class STB73_dress_cap_navy: STB73_dress_cap {
-        displayName = "[73] Dress Cap (Navy)";
+    class STB73_dress_cap_navy: STB73_dress_cap_marines {
         picture = "z\73STB\addons\armor\dress\data\icon_dress_cap_navy_ca.paa";
         hiddenSelectionsTextures[] = {"z\73STB\addons\armor\dress\data\dress_cap_co.paa", "z\73STB\addons\armor\dress\data\pins\pin_navy_ca.paa"};
     };
-    class STB73_dress_cap_oni: STB73_dress_cap {
-        displayName = "[73] Dress Cap (ONI)";
+    class STB73_dress_cap_oni: STB73_dress_cap_marines {
         picture = "z\73STB\addons\armor\dress\data\icon_dress_cap_oni_ca.paa";
         hiddenSelectionsTextures[] = {"z\73STB\addons\armor\dress\data\dress_cap_co.paa", "z\73STB\addons\armor\dress\data\pins\pin_oni_ca.paa"};
     };
-    class STB73_dress_cap_army: STB73_dress_cap {
-        displayName = "[73] Dress Cap (Army)";
+    class STB73_dress_cap_army: STB73_dress_cap_marines {
         picture = "z\73STB\addons\armor\dress\data\icon_dress_cap_army_ca.paa";
         hiddenSelectionsTextures[] = {"z\73STB\addons\armor\dress\data\dress_cap_co.paa", "z\73STB\addons\armor\dress\data\pins\pin_army_ca.paa"};
     };
-    class STB73_dress_cap_airforce: STB73_dress_cap {
-        displayName = "[73] Dress Cap (Air Force)";
+    class STB73_dress_cap_airforce: STB73_dress_cap_marines {
         picture = "z\73STB\addons\armor\dress\data\icon_dress_cap_airforce_ca.paa";
         hiddenSelectionsTextures[] = {"z\73STB\addons\armor\dress\data\dress_cap_co.paa", "z\73STB\addons\armor\dress\data\pins\pin_airforce_ca.paa"};
     };

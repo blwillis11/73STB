@@ -108,7 +108,8 @@ class RanksCollar {
     W5 = "z\73STB\addons\armor\dress\data\ranks\w5_collar_ca.paa";
 };
 
-// The same pins turned for the shoulder boards: the top of a pin points to the neck, bars lie across the board
+// Shoulder board insignia for the Navy jacket, as shown on war.gov/Resources/Insignias but without anchors.
+// A picture covers the whole board, the white cloth shows where it is clear
 class RanksBoard {
     O1 = "z\73STB\addons\armor\dress\data\ranks\o1_board_ca.paa";
     O2 = "z\73STB\addons\armor\dress\data\ranks\o2_board_ca.paa";
@@ -128,7 +129,7 @@ class RanksBoard {
 };
 
 // Gold sleeve stripes on the Navy jacket, as in the US Navy uniform regulations (NAVPERS 15665, articles 4101 and 4102):
-// officers have the line star above the stripes, warrant officers crossed anchors (the settings hold no specialty to pick from).
+// officers have the line star above the stripes. No anchors, they stand for a specialty and not for a rank.
 // Only commissioned and warrant officers wear them
 class CuffStripes {
     O1 = "z\73STB\addons\armor\dress\data\ranks\o1_cuff_ca.paa";

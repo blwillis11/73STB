@@ -23,21 +23,6 @@ class XtdGearModels {
                 class Blue { label = "Blue"; };
             };
         };
-        class STB73_dress_cap {
-            label = "[73] Dress Cap";
-            author = "73rd S-4 Team";
-            options[] = {"branch"};
-            class branch {
-                label = "Emblem";
-                values[] = {"UNSC", "Marines", "Navy", "ONI", "Army", "AirForce"};
-                class UNSC { label = "UNSC"; };
-                class Marines { label = "Marines"; };
-                class Navy { label = "Navy"; };
-                class ONI { label = "ONI"; };
-                class Army { label = "Army"; };
-                class AirForce { label = "Air Force"; };
-            };
-        };
     };
 };
 class XtdGearInfos {
@@ -58,25 +43,6 @@ class XtdGearInfos {
         };
         class STB73_dress_navy_blue: STB73_dress_navy {
             trousers = "Blue";
-        };
-        class STB73_dress_cap {
-            model = "STB73_dress_cap";
-            branch = "UNSC";
-        };
-        class STB73_dress_cap_marines: STB73_dress_cap {
-            branch = "Marines";
-        };
-        class STB73_dress_cap_navy: STB73_dress_cap {
-            branch = "Navy";
-        };
-        class STB73_dress_cap_oni: STB73_dress_cap {
-            branch = "ONI";
-        };
-        class STB73_dress_cap_army: STB73_dress_cap {
-            branch = "Army";
-        };
-        class STB73_dress_cap_airforce: STB73_dress_cap {
-            branch = "AirForce";
         };
     };
 };

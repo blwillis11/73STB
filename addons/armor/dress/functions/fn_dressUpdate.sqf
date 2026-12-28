@@ -77,7 +77,7 @@ if (_isSame && {
 
 // --- The rank decides where it goes, not the uniform: officers on the shoulder straps, enlisted on the sleeves
 private _isOfficer = (_grade select [0, 1]) in ["O", "W"];
-//     Chevrons are dark on the white Navy jacket. Its shoulder boards are white too, so officer pins there get a dark rim
+//     Chevrons are dark on the white Navy jacket. Its officers have the Navy's shoulder boards instead of pins
 private _dark = !_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1};
 private _dressRanks = configFile >> "CfgSTB73Dress" >> (["Ranks", "RanksDark"] select _dark);
 private _rankTexture = getText (_dressRanks >> ([_affiliation, "Officer"] select _isOfficer) >> _grade);
@@ -138,8 +138,7 @@ if (_isOfficer) then {
 };
 _textures set ["rank_collar", _collar];
 if (_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1}) then {
-	private _board = getText (configFile >> "CfgSTB73Dress" >> "RanksBoard" >> _grade);
-	_textures set ["rank_shoulder", [_board, _collar] select (_board isEqualTo "")];
+	_textures set ["rank_shoulder", getText (configFile >> "CfgSTB73Dress" >> "RanksBoard" >> _grade)];
 };
 // Sleeve stripes show the officer's rank, enlisted ranks have no entry and stay without
 _textures set ["cuff_stripes", getText (configFile >> "CfgSTB73Dress" >> "CuffStripes" >> _grade)];
