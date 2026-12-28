@@ -1,5 +1,6 @@
 /*
     Shows the weapons stored in a pod's inventory on its racks: two long ones beside the seat, two short ones in the side pockets.
+    After landing the side pockets slide out through the sides of the pod, with the weapons in them.
     Starts by itself on every machine with a player. Only pods near the camera get their weapons shown, and only this player sees
     them, so nothing goes over the network. Each one lies in a holder of its own that nobody can take it from: that way it has its
     own paint and attachments, which a bare model wouldn't.
@@ -8,7 +9,7 @@ if (!hasInterface) exitWith {};
 
 #define SHOWN_WITHIN 60
 #define LONGEST 1.3
-#define LONGEST_SHORT 0.6
+#define LONGEST_SHORT 0.56   // longer ones would hit the hull when the pocket slides out
 #define UNDER_BARREL 0.17
 // Where a weapon's own middle lies in a holder: muzzle to the right, sights forward, its left side down
 #define HOLDER_RIGHT 0.103
@@ -31,9 +32,16 @@ STB73_DropPod_rackPaused = 0;
 
 STB73_DropPod_fnc_rackPlace = {
     params ["_pod", "_holders"];
+    // First back, then out, as in model.cfg
+    private _phase = _pod animationSourcePhase "hatches";
+    private _back = 0.19 * ((_phase / 0.3) min 1);
+    private _out = 0.54 * (((_phase - 0.3) / 0.7) max 0);
     {
         _x params ["_holder", "_slot", "_butt"];
         _slot params ["_position", "_muzzle", "_sights"];
+        if (abs (_position select 0) > 0.6) then {  // in a side pocket
+            _position = _position vectorAdd [[-_out, _out] select (_position select 0 > 0), -_back, 0];
+        };
         private _right = _pod vectorModelToWorldVisual _muzzle;
         private _forward = _pod vectorModelToWorldVisual _sights;
         private _up = _right vectorCrossProduct _forward;
@@ -106,7 +114,10 @@ STB73_DropPod_fnc_rackSize = {
     if (diag_tickTime < STB73_DropPod_rackPaused || {!isNull findDisplay 602}) exitWith {};
 
     private _eye = positionCameraToWorld [0, 0, 0];
-    private _near = (_eye nearEntities ["STB73_DropPod", SHOWN_WITHIN]) select {!isObjectHidden _x};
+    private _near = (_eye nearEntities ["STB73_DropPod", SHOWN_WITHIN]) select {
+        // Nobody sees into the other pods while their doors are shut for a drop
+        !isObjectHidden _x && {player in _x || {!(_x getVariable ["STB73_DropPod_falling", false]) && {!(_x getVariable ["STB73_DropPod_sealed", false])}}}
+    };
 
     // Out of sight, gone, or something was taken or put back
     STB73_DropPod_racked = STB73_DropPod_racked select {
@@ -151,17 +162,17 @@ STB73_DropPod_fnc_rackSize = {
         } forEach _weapons;
         STB73_DropPod_racked pushBack [_pod, _weapons, _holders];
         [_pod, _holders] call STB73_DropPod_fnc_rackPlace;
-    } forEach (_near - _done);
+    } forEach ((_near - _done) select [0, 3]);     // a few at a time, or 28 pods that land together stop the picture
 
     // Pods can still settle a little after landing
     {[_x select 0, _x select 2] call STB73_DropPod_fnc_rackPlace} forEach STB73_DropPod_racked;
 }, 0.5] call CBA_fnc_addPerFrameHandler;
 
-// A falling pod outruns anything attached to it, so its weapons are placed anew for every picture
+// A falling pod outruns anything attached to it, so its weapons are placed anew for every picture. Also while the side pockets slide out
 addMissionEventHandler ["EachFrame", {
     {
         _x params ["_pod", "", "_holders"];
-        if (_holders isNotEqualTo [] && {!isNull _pod} && {vectorMagnitude velocity _pod > 0.05 || {_pod getVariable ["STB73_DropPod_falling", false]}}) then {
+        if (_holders isNotEqualTo [] && {!isNull _pod} && {vectorMagnitude velocity _pod > 0.05 || {_pod getVariable ["STB73_DropPod_falling", false]} || {(_pod animationSourcePhase "hatches") % 1 > 0}}) then {
             [_pod, _holders] call STB73_DropPod_fnc_rackPlace;
         };
     } forEach STB73_DropPod_racked;

@@ -1,12 +1,23 @@
 /*
     While a player sits in a pod: films the face of their group's leader for the right screen in the door,
-    as long as the leader sits in a pod too. Starts by itself on every machine with a player.
+    as long as the leader sits in a pod too. Also keeps the group list on the tall screen up to date. Starts by itself on every machine with a player.
 */
 if (!hasInterface) exitWith {};
 
 ["vehicle", {
     params ["_unit", "_pod"];
-    if (typeOf _pod != "STB73_DropPod" || {!isPiPEnabled}) exitWith {};
+    if (typeOf _pod != "STB73_DropPod") exitWith {};
+    [_unit, _pod] spawn {
+        params ["_unit", "_pod"];
+        private _lines = [];
+        while {alive _unit && {vehicle _unit == _pod}} do {
+            _lines = [_pod, _unit, _lines] call STB73_DropPod_fnc_groupList;
+            sleep 1;
+        };
+        [_pod, objNull, _lines] call STB73_DropPod_fnc_groupList;
+    };
+    _this spawn STB73_DropPod_fnc_liveScreens;
+    if (!isPiPEnabled) exitWith {};
 
     [_unit, _pod] spawn {
         params ["_unit", "_pod"];
