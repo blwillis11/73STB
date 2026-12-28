@@ -114,7 +114,10 @@ STB73_DropPod_fnc_rackSize = {
     if (diag_tickTime < STB73_DropPod_rackPaused || {!isNull findDisplay 602}) exitWith {};
 
     private _eye = positionCameraToWorld [0, 0, 0];
-    private _near = (_eye nearEntities ["STB73_DropPod", SHOWN_WITHIN]) select {!isObjectHidden _x};
+    private _near = (_eye nearEntities ["STB73_DropPod", SHOWN_WITHIN]) select {
+        // Nobody sees into the other pods while their doors are shut for a drop
+        !isObjectHidden _x && {player in _x || {!(_x getVariable ["STB73_DropPod_falling", false]) && {!(_x getVariable ["STB73_DropPod_sealed", false])}}}
+    };
 
     // Out of sight, gone, or something was taken or put back
     STB73_DropPod_racked = STB73_DropPod_racked select {

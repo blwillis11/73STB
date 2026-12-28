@@ -1,5 +1,5 @@
 /*
-    Sends soldiers down in drop pods, one each. The first lands on the spot, the others in a ring around it.
+    Sends soldiers down in drop pods, one each. The first lands on the spot, the others in rings around it.
     AI blow the door and get out by themselves. Players do it from the action menu once they are down.
 
     0: ARRAY  - where to land
@@ -16,13 +16,9 @@ params ["_center", "_soldiers", ["_height", 3000], ["_spread", 18]];
 if (!isServer) exitWith {[]};
 
 private _pods = [];
-private _others = (count _soldiers - 1) max 1;
 {
     private _soldier = _x;
-    private _wanted = _center;
-    if (_forEachIndex > 0) then {
-        _wanted = _center getPos [_spread * (0.8 + random 0.4), 360 / _others * _forEachIndex + random 15];
-    };
+    private _wanted = [_center, _forEachIndex, count _soldiers, _spread] call STB73_DropPod_fnc_spotFor;
     private _place = [_wanted, _pods apply {_x getVariable "STB73_DropPod_ground"}] call STB73_DropPod_fnc_placeFor;
 
     // Staggered, so they come down one after another

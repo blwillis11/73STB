@@ -18,13 +18,15 @@ _anchor setPosASL _ground;
 _anchor setDir _direction;
 _pod attachTo [_anchor, [0, 0, 0]];
 _pod setVariable ["STB73_DropPod_landed", true, true];
-_pod addEventHandler ["Deleted", {
-    params ["_pod"];
-    deleteVehicle attachedTo _pod;
-}];
 
 private _crater = createVehicle ["CraterLong_small", ASLToATL _ground, [], 0, "CAN_COLLIDE"];
 _crater setPosASL _ground;
+_pod setVariable ["STB73_DropPod_crater", _crater];
+_pod addEventHandler ["Deleted", {
+    params ["_pod"];
+    deleteVehicle attachedTo _pod;
+    deleteVehicle (_pod getVariable ["STB73_DropPod_crater", objNull]);
+}];
 
 [[_pod], {
     params ["_pod"];

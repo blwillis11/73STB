@@ -3,13 +3,17 @@
 
     0: OBJECT - the soldier
     1: OBJECT - the new pod
+    2: STRING - its network id, to find it when it reaches this machine later than this call
 */
-params ["_soldier", "_pod"];
+params ["_soldier", "_pod", ["_id", ""]];
 if (!canSuspend) exitWith {_this spawn STB73_DropPod_fnc_changePod};
 
-// A new pod can take a moment to reach this machine
-private _until = time + 3;
-waitUntil {!isNull _pod || time > _until};
+// A new pod can take a moment to reach this machine, longer with many of them
+private _until = time + 6;
+waitUntil {
+    if (isNull _pod && {_id != ""}) then {_pod = objectFromNetId _id};
+    !isNull _pod || time > _until
+};
 if (isNull _pod || {!alive _soldier}) exitWith {};
 
 // The computer's soldiers don't get out of a locked pod, only players do

@@ -333,8 +333,14 @@ switch _mode do {
             if (_spot isEqualTo []) then {continue};
             private _good = ([_spot] call _fnc_allowed) == "";
             private _color = [RED, AMBER] select _good;
-            if (count (_picked getOrDefault ["going", []]) > 1) then {
-                private _radius = (_picked get "spread") * 1.2;
+            private _pods = {
+                private _bay = _x getVariable ["STB73_DropPod_bay", ""];
+                if (_name == "LZ") then {!(_bay in _own)} else {_name == "LZ " + toUpper _bay}
+            } count (_picked getOrDefault ["going", []]);
+            if (_pods > 1) then {
+                // As many rings as fn_spotFor.sqf makes
+                private _rings = if (_pods <= 9) then {1} else {ceil ((sqrt (12 * _pods - 3) - 3) / 6)};
+                private _radius = (_picked get "spread") * (_rings + 0.2);
                 _map drawEllipse [_spot, _radius, _radius, 0, _color, ""];
             };
             _map drawIcon ["\a3\ui_f\data\map\markers\military\end_ca.paa", _color, _spot, 28, 28, 0, _name, 0, 0.06, "RobotoCondensedBold", "right"];
