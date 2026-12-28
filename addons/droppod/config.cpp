@@ -6,7 +6,7 @@ class CfgPatches {
         name = Q(COMPONENT_NAME);
         units[] = {"STB73_DropPod", "STB73_DropPod_Console"};
         weapons[] = {};
-        requiredVersion = 2.18; // the scripts use commands newer than REQUIRED_VERSION
+        requiredVersion = 2.12; // the scripts use commands newer than REQUIRED_VERSION
         requiredAddons[] = {
             "STB73_Main",
             "A3_Static_F",

@@ -13,6 +13,8 @@ class CfgFunctions
 			class loosen {};	// server: a landed pod's doors and pockets move smoothly
 			class placed {};	// server: a pod placed in the editor stands with open doors
 			class door {};		// server: open, close or blow the doors
+			class throwDoor {};	// server: where the blown door goes
+			class flyDoor {};	// every machine: shows it on the way
 			class nextCamera {};	// one player: another picture on the right screen
 			class leaderCamera {postInit = 1;};	// every player: films the team leader for that screen
 			class groupList {};	// the player's group on the tall screen
