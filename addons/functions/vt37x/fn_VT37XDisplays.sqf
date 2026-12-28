@@ -104,6 +104,7 @@ _vic addEventHandler ["IncomingMissile", {(_this select 0) setVariable ["STB73_M
 				if (_new != _boost) then {
 					_vic setVariable ["STB73_VT37X_Boost", _new, true];
 					_vic animateSource ["Airbrake73_source", parseNumber (_new == 3)];
+					if (_boost == 3) then {_vic animateSource ["Brake_tilt_source", 0]};		// also when the thrusters cut the braking short
 					_boost = _new;
 				};
 			};

@@ -1,6 +1,7 @@
 /*
 	Air brakes of the VT-37X: slow it from any speed to a standstill in hover, and set the throttle so it stays at that height.
 	In forward flight it swaps to hover on the way down, and does not go below flying speed until the engines have tilted far enough to carry it.
+	The engines swing round to blow forward while it slows, and come down to hover as it stops.
 	Swapping back to forward flight or engaging the thrusters lets the brakes go. So does the throttle, once it has stopped.
 
 	_this select 0: OBJECT - aircraft, flown by the local player
@@ -14,6 +15,7 @@ _vic setVariable ["STB73_BrakeSwapped", false];
 _vic setVariable ["STB73_BrakeStopped", -1];
 _vic setVariable ["STB73_BrakeSteady", nil];
 _vic setVariable ["STB73_BrakeThrottle", -1];
+_vic setVariable ["STB73_BrakeAim", [0, 0]];
 _vic setVariable ["STB73_Afterburners_Engaged", false];
 _vic setVariable ["STB73_Thrusters_Engaged", false];
 if (!isNil "STB73_ThrustersEH") then {removeMissionEventHandler ["EachFrame", STB73_ThrustersEH]};
@@ -25,6 +27,7 @@ STB73_ThrustersEH = addMissionEventHandler ["EachFrame", {
 		removeMissionEventHandler ["EachFrame", _thisEventHandler];
 		STB73_ThrustersEH = nil;
 		_vic setVariable ["STB73_Airbrakes_Active", false];
+		_vic animateSource ["Brake_tilt_source", 0];
 	};
 	if (!alive _vic || {!local _vic} || {currentPilot _vic != _pilot} || {time > _end}) exitWith _release;
 	if (_swapped && {!(_vic getVariable ["STB73_VtolHover", true])}) exitWith _release;		// the pilot chose forward flight again
@@ -38,6 +41,16 @@ STB73_ThrustersEH = addMissionEventHandler ["EachFrame", {
 		_vic setVariable ["STB73_BrakeSwapped", true];
 		[_vic, true] call STB73_fnc_VtolModeSwap;
 	};
+	// nozzles 145 degrees round from straight back, so they blow forward and a little down
+	// hover already turns them 90 of those, and the last bit of speed brings them back to straight down
+	private _aim = (1 - 0.62 * linearConversion [0.05, 0.95, _tilt, 0, 1, true]) * linearConversion [4, 16, _flat, 0, 1, true];
+	(_vic getVariable ["STB73_BrakeAim", [0, 0]]) params ["_sent", "_next"];
+	if (time > _next && {abs (_aim - _sent) > 0.03 || {_aim == 0 && _sent > 0}}) then {		// a few steps instead of every frame: each one goes over the network
+		_vic animateSource ["Brake_tilt_source", _aim];
+		_vic setVariable ["STB73_BrakeAim", [_aim, time + 0.25]];
+	};
+	if (_flat > 16 && {_tilt < 0.7} && {airplaneThrottle _vic < 0.8}) then {_vic setAirplaneThrottle 0.8};		// the engines do the braking, so they have to burn
+
 	// engines down and slow: level it and find the throttle that neither climbs nor sinks
 	// the level is kept here: small steps read back from the aircraft get lost
 	private _steady = _vic getVariable ["STB73_BrakeThrottle", -1];

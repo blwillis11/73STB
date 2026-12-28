@@ -170,6 +170,8 @@ def animations():
             for part, back in (("base", 0), ("mid", 0.2), ("tip", 0.45)):
                 block(f"flame_{e}_{part}_hover_hide", type="hide", source="thrustVector", selection=f"flame_{e}_{part}", sourceAddress="clamp",
                       minValue=0, maxValue=1, hideValue=0.35)
+                block(f"flame_{e}_{part}_brake_hide", type="hide", source="Brake_tilt_source", selection=f"flame_{e}_{part}", sourceAddress="clamp",
+                      minValue=0, maxValue=1, hideValue=0.05)  # it cannot turn round to brake
                 if back:  # grows out of the nozzle instead of popping up
                     block(f"flame_{e}_{part}_hover_shrink", type="translation", source="thrustVector", selection=f"flame_{e}_{part}",
                           begin=f"Exhaust_{axis}_pos", end=f"Exhaust_{axis}_dir", memory=1, sourceAddress="clamp",

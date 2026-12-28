@@ -199,6 +199,7 @@ class STB73_VT37X_Base: VTOL_02_base_F
         class Canopy_source { source="user"; initPhase=0; animPeriod=3; };
         class Bay_source { source="user"; initPhase=0; animPeriod=2; };
         class Airbrake73_source { source="user"; initPhase=0; animPeriod=0.8; };
+        class Brake_tilt_source { source="user"; initPhase=0; animPeriod=2.2; };
         class Fan_spin_source { source="user"; initPhase=0; animPeriod=0.12; };
         class Canopy_gone_source { source="user"; initPhase=0; animPeriod=0.001; };
         class Seat_1_gone_source { source="user"; initPhase=0; animPeriod=0.001; };
