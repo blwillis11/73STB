@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Drop pod (SOEIV): a one-man pod in the style of Halo 3, modeled by Yngvar. The doors open or blow off, an air brake folds out above it on the way down, stored weapons show on its racks, and two live camera screens sit in the door. It can be placed in Eden and Zeus.
 
+## [1.5.1] - 2026-12-28
+
+Armor mod only.
+
 ### Changed
 
 - Marine dress uniform: one uniform for enlisted and officers, with or without the cord. The rank in the settings decides where it shows. The old officer uniform is hidden, not removed, so existing loadouts and missions that use it do not break.
@@ -21,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dress uniforms: rank pins on the shoulder straps lie the right way, warrant officers have their own pins, majors and lieutenant colonels wear TCP's leaf, and the name plate text is sharper.
 - Dress uniforms: rounder, flatter buttons and a new belt buckle with the UNSC emblem. Buttons, patches and ranks sit on the cloth instead of floating above it.
 - Dress uniforms: the collar, straps and pockets have the same cloth as the jacket, the shoulders follow the line of Arma's own Army dress uniform, the side of the jacket stays in place when the arm is raised, the sleeve runs into the chest at one clean seam, and the sleeve patch is filled.
-- Dress uniforms: ribbons sit as on the website, with a short row centered on top, and repeat awards have gold and silver stars. Run tools/update_dress_roster.py to get the counts.
+- Dress uniforms: ribbons sit as on the website, with a short row centered on top, and repeat awards have gold and silver stars.
 - Dress cap: it fits closely around the head, the crown is smaller and has no blotches, and the badge is one raised piece on the band.
 - Navy dress uniform: the cuffs show the sleeve insignia and the shoulders the shoulder board insignia of each officer and warrant officer rank, without anchors. The boards stay white.
 
