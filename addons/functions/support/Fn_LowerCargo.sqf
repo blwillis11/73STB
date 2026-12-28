@@ -69,12 +69,14 @@ waitUntil {
 		// Same as falling freely, but nothing it brushes on the way can catch it. The limit is for drops from high up
 		_fallSpeed = (_fallSpeed + 9.81 * _elapsed) min 8;
 		_drift set [2, -_fallSpeed];
-		_cargo setVelocity _drift;
 
 		// level out over about half a second, to the slope of the ground when it gets close
 		private _level = if (_height < 3) then {surfaceNormal (getPosWorld _cargo)} else {[0, 0, 1]};
-		private _step = (_elapsed * 6) min 1;
-		_cargo setVectorUp ((vectorUp _cargo) vectorAdd ((_level vectorDiff (vectorUp _cargo)) vectorMultiply _step));
+		if ((vectorUp _cargo) vectorDotProduct _level < 0.9999) then {
+			private _step = (_elapsed * 6) min 1;
+			_cargo setVectorUp ((vectorUp _cargo) vectorAdd ((_level vectorDiff (vectorUp _cargo)) vectorMultiply _step));
+		};
+		_cargo setVelocity _drift; // last, because turning an object can stop it
 	} else {
 		_cargo setVectorUp [0, 0, 1];
 		_cargo setVelocity [0, 0, [-4, -1.5] select (_height < 3)];

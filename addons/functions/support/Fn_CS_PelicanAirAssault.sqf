@@ -403,7 +403,6 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 			private _sinking = (velocity _pelican) select 2;
 			// come down slowly from higher up, near the ground only stop it from climbing
 			_sinking = if ((getPos _pelican) select 2 > 2) then {-1} else {(_sinking min 0) max -1};
-			_pelican setVelocity [0, 0, _sinking];
 
 			// It rests on air more than on its gear, so nothing else stops the pilot from turning it around
 			private _spin = angularVelocityModelSpace _pelican;
@@ -415,6 +414,7 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 				_front = vectorNormalized (_front vectorDiff (_up vectorMultiply (_front vectorDotProduct _up)));
 				_pelican setVectorDirAndUp [_front, _up];
 			};
+			_pelican setVelocity [0, 0, _sinking]; // last, because turning an object can stop it
 		}, 0, [_pelican, getDir _pelican]] call CBA_fnc_addPerFrameHandler;
 	};
 
