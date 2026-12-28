@@ -9,3 +9,7 @@ Work by others in this mod, under its own licence and not the mod's LICENSE.
   textures, distance versions, shadow and collision shapes, memory points.
 - Sounds: cut from The Free Firearm Sound Library by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney, CC0
   (https://opengameart.org/content/the-free-firearm-sound-library).
+
+## Drop pod
+
+- Model: Halo 3 style drop pod (SOEIV) by Yngvar.
