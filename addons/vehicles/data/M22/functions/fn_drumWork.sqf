@@ -47,6 +47,6 @@ if (_loading) then { _args call STB73_aceLoad; } else { _args call STB73_aceUnlo
             [{ if (alive _this) then { _this setVariable ["STB73_packing", false, true]; }; }, _mortar, [0, 0.5] select _finished] call CBA_fnc_waitAndExecute;
         };
         [_unit, false, _finished] call STB73_fnc_soldierWork;
-        if (_finished && _inHands) then { [_unit, _mortar] call STB73_fnc_stepBack; };
+        if (_inHands) then { [_unit, _mortar] call STB73_fnc_stepBack; };
     }, [_mortar, _bar, _unit, CBA_missionTime, _time, _loading, _inHands]] call CBA_fnc_waitUntilAndExecute;
 }, [_mortar, _unit, _loading], 1] call CBA_fnc_waitUntilAndExecute;

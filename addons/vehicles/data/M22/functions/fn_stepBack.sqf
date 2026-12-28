@@ -1,5 +1,5 @@
 /*
- * Moves the soldier back from the mortar once they have loaded or unloaded it, for both the M22 and the M23. Takes 0.5 s.
+ * Moves the soldier back from the mortar once they stop loading or unloading it, for both the M22 and the M23. Takes 0.5 s.
  * Left where they worked, their hands are at the muzzle, and a shell fired after the barrel swings round could hit them.
  * Does nothing if they have already moved off, or if there is no clear, level enough ground behind them.
  *
