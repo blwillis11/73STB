@@ -81,8 +81,7 @@ class Stage6
 };
 class Stage7
 {
-	texture="a3\data_f\env_land_co.paa";
-	useWorldEnvMap="true";
+	texture="#(argb,8,8,3)color(0.3,0.31,0.33,1,CO)";
 	uvSource="tex";
 	class uvTransform
 	{
