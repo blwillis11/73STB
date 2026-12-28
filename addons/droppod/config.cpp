@@ -41,3 +41,15 @@ class Extended_GetOut_EventHandlers
 		};
 	};
 };
+
+// Placed pods stand open
+class Extended_InitPost_EventHandlers
+{
+	class STB73_DropPod
+	{
+		class STB73_DropPod
+		{
+			init = "_this call STB73_DropPod_fnc_placed";
+		};
+	};
+};

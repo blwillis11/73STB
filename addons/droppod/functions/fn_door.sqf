@@ -7,6 +7,8 @@
 
     Server only.
 */
+#define THROW 5     // meters from the pod to where the blown door comes down
+
 params ["_pod", ["_what", "open"]];
 if (!isServer || {isNull _pod}) exitWith {};
 
@@ -32,8 +34,26 @@ if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitW
         _pod animateSource ["main_door_hide", 1, true];
         _pod animateSource ["left_door_rotation", 1];
         _pod animateSource ["right_door_rotation", 1];
-        _door setVelocityModelSpace [random 2 - 1, 11, 4];
-        _door addTorque (_pod vectorModelToWorld [-150 - random 150, 0, random 60 - 30]);
+        // Past whoever gets out, and down about 5 m from the pod: straight ahead, or more to the side if someone or something is there
+        private _start = getPosASL _pod;
+        private _aim = getDir _pod;
+        private _free = [0, 30, -30, 55, -55] findIf {
+            private _spot = _start vectorAdd [THROW * sin (_aim + _x), THROW * cos (_aim + _x), 0];
+            nearestObjects [ASLToAGL _spot, ["CAManBase", "LandVehicle"], 3] - [_pod] isEqualTo []
+        };
+        _aim = _aim + ([0, 30, -30, 55, -55] select (_free max 0));
+        _door setVelocity [5.5 * sin _aim, 5.5 * cos _aim, 2.5];
+        [{
+            params ["_args", "_handle"];
+            _args params ["_door", "_start", "_until"];
+            if (isNull _door || {time > _until}) exitWith {[_handle] call CBA_fnc_removePerFrameHandler};
+            // Brake it here, or it rolls and slides on for a long way
+            if (_door distance2D _start > THROW) then {
+                (velocity _door) params ["_x1", "_y1", "_z1"];
+                _door setVelocity [_x1 * 0.8, _y1 * 0.8, _z1];
+            };
+        }, 0, [_door, _start, time + 10]] call CBA_fnc_addPerFrameHandler;
+        _door addTorque (_pod vectorModelToWorld [-60 - random 60, 0, random 30 - 15]);
         playSound3D ["OPTRE_core\data\sounds\OPTRE_Sounds_HEV_Pop.ogg", _pod, false, getPosASL _pod, 5, 1, 250];
         [_pod, 0] remoteExecCall ["lock", _pod];
         // Out behind it
