@@ -35,7 +35,7 @@ class CfgWeapons
     
     NEW_VEST_43A(Black,Standard,Aviator)
     VEST_M43D_CAMOS(Standard)
-    VEST_M43D_CAMOS(Company)
+    VEST_M43D_CAMOS(Trident)
     VEST_M43D_CAMOS(Atlas)
     VEST_M43D_CAMOS(Hades)
 
@@ -91,7 +91,7 @@ class CfgWeapons
 	{
 	};
 
-    ECH55D_HELMET_VISORS(Company)
+    ECH55D_HELMET_VISORS(Trident)
     ECH55D_HELMET_VISORS(Standard)
     ECH55D_HELMET_VISORS(Atlas)
     ECH55D_HELMET_VISORS(Hades)
