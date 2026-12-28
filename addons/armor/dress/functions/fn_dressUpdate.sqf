@@ -122,7 +122,7 @@ private _text = "";
 if (_name isNotEqualTo "") then {
 	private _size = (0.2 - ((count toArray _name) max 10 - 10) * 0.01) max 0.1;
 	_plate = getArray (_vehicleCfg >> "hiddenSelectionsTextures") select 0;
-	_text = format ["#(rgb,512,256,3)text(1,1,%1,%2,""#44444400"",""#C9C9C5FC"",""%3"")", _font, _size, _name];
+	_text = format ["#(rgb,1024,512,4)text(1,1,%1,%2,""#44444400"",""#C9C9C5FC"",""%3"")", _font, _size, _name];
 };
 _textures set ["nameplate", _plate];
 _textures set ["nameplate_text", _text];
@@ -137,7 +137,10 @@ if (_isOfficer) then {
 	if (_collar isEqualTo "") then {_collar = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "black")};
 };
 _textures set ["rank_collar", _collar];
-if (_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1}) then {_textures set ["rank_shoulder", _collar]};
+if (_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1}) then {
+	private _board = getText (configFile >> "CfgSTB73Dress" >> "RanksBoard" >> _grade);
+	_textures set ["rank_shoulder", [_board, _collar] select (_board isEqualTo "")];
+};
 // Sleeve stripes show the officer's rank, enlisted ranks have no entry and stay without
 _textures set ["cuff_stripes", getText (configFile >> "CfgSTB73Dress" >> "CuffStripes" >> _grade)];
 

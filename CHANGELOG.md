@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Marine dress uniform: one uniform for enlisted and officers, with or without the cord. The rank in the settings decides where it shows. The old officer uniform is hidden, not removed, so existing loadouts and missions that use it do not break.
 - New splash screen, title and Join Server button, in the style of 73stb.com.
 - TCP's own main menu is off by default, so ours shows. It can be switched on in Addon Options.
 - The trait selector is one screen in the style of the unit website. It marks the trait you have and shows the trait log beside the choices.
@@ -31,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OPTRE, First Contact and Age of Reclamation vehicles (Vipers, Banshees, Phantoms, Scarabs and others) get back their own radar and other sensors, which our mod had blanked.
 - Black gap between the splash screens and dark strip on the map loading screens.
 - Trait log entries getting lost when two players choose a trait at the same time.
+- Dress uniforms: rank pins on the shoulder straps lie the right way, warrant officers have their own pins, and the name plate text is sharper.
+- Dress uniforms: rounder buttons and a new belt buckle with the UNSC emblem. Buttons, patches and ranks sit on the cloth instead of floating above it.
+- Dress uniforms: the collar, straps and pockets have the same cloth as the jacket, the shoulders are broader and rounder, and the sleeve patch is filled.
+- Dress cap: the badge is one raised piece on the band.
 - Navy dress uniform cuffs: officers have the gold star above their stripes, warrant officers the crossed anchors.
 - AUG A7: iron sights no longer run into the eye when firing.
 - AUG A7: the left hand rests on the gun when holding and reloading, instead of sinking into it.
