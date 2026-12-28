@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Drop pod (SOEIV): a one-man pod in the style of Halo 3, modeled by Yngvar. The doors open or blow off, reentry flames burn and an air brake folds out above it on the way down, and stored weapons show on its racks. After landing the side pockets slide out with a gun and magazines for the weapons you carry. It can be placed in Eden and Zeus.
 - Drop pod: the cockpit screens show live values, such as your group, the landing spot, spotted enemies, your weapon and the time to landing, plus your own face and the view outside or your team leader.
 - Drop Pod Console module: makes any object the console of linked drop pods. Its menu shows who sits in which pod and sets the landing spot, ship (Frigate, Corvette or none), height, spread and countdown. The linked pods stay for the next drop, and up to six named pod bays can each land somewhere else.
-- Drop pod: made for up to 28 people in one launch. Big drops land in several rings, trails and flames get lighter with the number of pods, and craters go away with their pods.
+- Drop pod: made for up to 28 people in one launch. Big drops land in several rings, trails and flames get lighter with the number of pods, and craters go away with their pods. Pods sent by script are removed after 10 minutes, or never with 0 as the fifth value.
 
 ### Changed
 

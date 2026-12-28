@@ -243,14 +243,5 @@ _console setVariable ["STB73_DropPod_countdown", [CBA_missionTime + (_all get "c
     } forEach _vessel;
 
     // Used pods go away when nobody needs them any more
-    private _minutes = _settings getOrDefault ["cleanUp", 10];
-    if (_minutes <= 0) exitWith {};
-    sleep (60 * _minutes);
-    while {_pods = _pods select {!isNull _x}; _pods isNotEqualTo []} do {
-        {
-            private _pod = _x;
-            if (isNull gunner _pod && {allPlayers findIf {_x distance _pod < 50} < 0}) then {deleteVehicle _pod};
-        } forEach _pods;
-        sleep 30;
-    };
+    [_pods, _settings getOrDefault ["cleanUp", 10]] call STB73_DropPod_fnc_cleanUp;
 };

@@ -6,12 +6,13 @@
     1: ARRAY  - the soldiers, AI or players, already on the map
     2: NUMBER - start height in meters over the ground (Default: 3000)
     3: NUMBER - how far apart the pods land, in meters (Default: 18)
+    4: NUMBER - minutes until the used pods are removed, when empty and with no player within 50 m. 0: never (Default: 10)
 
     Returns the pods. Server only.
 
     Example: [getMarkerPos "drop", units _group] call STB73_DropPod_fnc_drop
 */
-params ["_center", "_soldiers", ["_height", 3000], ["_spread", 18]];
+params ["_center", "_soldiers", ["_height", 3000], ["_spread", 18], ["_cleanUp", 10]];
 
 if (!isServer) exitWith {[]};
 
@@ -36,5 +37,7 @@ private _pods = [];
 {
     _x addCuratorEditableObjects [_pods, true];
 } forEach allCurators;
+
+[+_pods, _cleanUp] call STB73_DropPod_fnc_cleanUp;
 
 _pods
