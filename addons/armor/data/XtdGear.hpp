@@ -23,9 +23,9 @@ class XtdGearModels
 			label="Hades";
 			image="z\73STB\addons\armor\data\ui\xtdgearinfo\hades.paa";
 		};
-		class Company
+		class Trident
 		{
-			label="Company";
+			label="Trident";
 			image="z\73STB\addons\armor\data\ui\xtdgearinfo\company.paa";
 		};
 		class Officer
@@ -248,7 +248,7 @@ class XtdGearModels
                 values[]=
                 {
                     "Standard",
-					"Company",
+					"Trident",
 					"Atlas",
 					"Hades"
                 };
@@ -380,7 +380,7 @@ class XtdGearModels
                 values[]=
                 {
                     "Standard",
-					"Company",
+					"Trident",
                     "Atlas",
 					"Hades"
                 };
