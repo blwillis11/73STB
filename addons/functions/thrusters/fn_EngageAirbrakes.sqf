@@ -1,7 +1,6 @@
 params ["_vehicle"];
 
 if (speed _vehicle <= 50) exitWith {};
-if (_vehicle isKindOf "STB73_VT37X_Base") exitWith {[_vehicle] call STB73_fnc_VT37XAirbrakes};		// brakes to a standstill in hover
 
 hint "ACTIVATING AIR BRAKES";
 
