@@ -8,27 +8,30 @@
 params ["_pod"];
 if (!isServer || {isNull _pod} || {!(_pod getVariable ["STB73_DropPod_falling", false])}) exitWith {};
 _pod setVariable ["STB73_DropPod_falling", false, true];
+_pod setVariable ["STB73_DropPod_sealed", false, true];
 
-// Tied to a spot on the ground, or it slides down slopes
+// Tied to a spot on the ground, or it slides down slopes. fn_loosen.sqf does it once the side pockets are out
 private _ground = _pod getVariable "STB73_DropPod_ground";
 private _direction = getDir _pod;
 private _anchor = createVehicle ["Land_HelipadEmpty_F", ASLToATL _ground, [], 0, "CAN_COLLIDE"];
 _anchor setPosASL _ground;
 _anchor setDir _direction;
-_pod attachTo [_anchor, [0, 0, 0]];
+_pod setVariable ["STB73_DropPod_anchor", _anchor];
+[_pod, 2.4] call STB73_DropPod_fnc_loosen;
 _pod setVariable ["STB73_DropPod_landed", true, true];
-_pod addEventHandler ["Deleted", {
-    params ["_pod"];
-    deleteVehicle attachedTo _pod;
-}];
 
 private _crater = createVehicle ["CraterLong_small", ASLToATL _ground, [], 0, "CAN_COLLIDE"];
 _crater setPosASL _ground;
+_pod setVariable ["STB73_DropPod_crater", _crater];
+_pod addEventHandler ["Deleted", {
+    params ["_pod"];
+    deleteVehicle (_pod getVariable ["STB73_DropPod_anchor", objNull]);
+    deleteVehicle (_pod getVariable ["STB73_DropPod_crater", objNull]);
+}];
 
 [[_pod], {
     params ["_pod"];
     if (!hasInterface || {isNull _pod}) exitWith {};
-    _pod say3D ["STB73_DropPod_impact", 1500];
     private _distance = player distance _pod;
     if (_distance < 150) then {addCamShake [linearConversion [0, 150, _distance, 14, 1, true], 1.5, 20]};
 
@@ -44,11 +47,36 @@ _crater setPosASL _ground;
     [{deleteVehicle _this}, _dust, 0.5] call CBA_fnc_waitAndExecute;
 }] remoteExec ["call", 0];
 
-// Its inventory can be reached from now on
-_pod lock 0;
+// The sounds of OPTRE's HEV landing
+playSound3D ["A3\Sounds_F\sfx\missions\vehicle_collision.wss", _pod, false, _ground, 2, 1, 1000];
+playSound3D ["OPTRE_FunctionsLibrary\sound\OPTRE_HEV_ImpactDebris.ogg", _pod, false, _ground, 1.5, 1, 450];
 
+// Its inventory can be reached from now on
+[_pod, 0] remoteExecCall ["lock", _pod];
+
+// The side pockets slide out with the gun and the ammunition in them
 private _soldier = _pod getVariable ["STB73_DropPod_soldier", objNull];
-if (isNull _soldier || {isPlayer _soldier}) exitWith {
+if (!isNull _soldier || {magazineCargo _pod isNotEqualTo []}) then {_pod animateSource ["ammo", 1, true]};
+_pod animateSource ["hatches", 1];
+if (isNull _soldier) exitWith {
+    // Sent down with supplies only: open for everyone
+    [_pod, "blow"] call STB73_DropPod_fnc_door;
+};
+// Ammunition for the weapons the soldier carries, into the pod's storage
+[[_pod, _soldier], {
+    // On the soldier's own machine: only that one is sure to know what is loaded
+    params ["_pod", "_soldier"];
+    {
+        _x params ["_magazines", "_count"];
+        {_pod addMagazineCargoGlobal [_x, _count]} forEach (_magazines arrayIntersect _magazines);
+    } forEach [
+        [primaryWeaponMagazine _soldier, 4],
+        [handgunMagazine _soldier, 2],
+        [secondaryWeaponMagazine _soldier, 1]
+    ];
+}] remoteExec ["call", _soldier];
+
+if (isPlayer _soldier) exitWith {
     // Players blow the door themselves
     [_soldier, true] remoteExecCall ["allowDamage", _soldier];
 };
@@ -57,17 +85,12 @@ if (isNull _soldier || {isPlayer _soldier}) exitWith {
     params ["_pod", "_soldier"];
     sleep (1 + random 1.5);
     [_pod, "blow"] call STB73_DropPod_fnc_door;
-    sleep 1.2;
-    private _out = _pod modelToWorld [0, 2.6, 0];
-    _out set [2, 0];
-    moveOut _soldier;
-    [_soldier, _out] remoteExecCall ["setPosATL", _soldier];
-    [_soldier, getDir _pod] remoteExecCall ["setDir", _soldier];
+    waitUntil {sleep 0.5; isNull _pod || {isNull gunner _pod}};     // the door takes care of that
     [[_soldier], {
         params ["_soldier"];
         unassignVehicle _soldier;
         [_soldier] orderGetIn false;
-        _soldier allowDamage true;
+        [{_this allowDamage true}, _soldier, 2] call CBA_fnc_waitAndExecute;   // as for players, see fn_door.sqf
     }] remoteExec ["call", _soldier];
     // Nobody else needs a used pod
     _pod lockTurret [[0], true];
