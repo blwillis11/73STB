@@ -13,11 +13,6 @@ class SensorTemplateVisual;
 class STB73_VT37X_SensorVisual: SensorTemplateVisual {};
 class CfgMagazines
 {
-    class 8Rnd_82mm_Mo_shells;
-    class 8Rnd_82mm_Mo_Smoke_white;
-    class 8Rnd_82mm_Mo_Flare_white_illumination;
-    #include "M22\magazines.hpp"
-    #include "M23\magazines.hpp"
 
     class 4Rnd_Bomb_04_F;
     class STB73_VT37X_2Rnd_Bombs: 4Rnd_Bomb_04_F
@@ -38,9 +33,6 @@ class CfgMagazines
 };
 class CfgAmmo
 {
-    class Sh_82mm_AMOS;
-    #include "M22\ammo.hpp"
-    #include "M23\ammo.hpp"
 
     class ammo_Missile_AMRAAM_D;
     class STB73_VT37X_LRM7: ammo_Missile_AMRAAM_D
@@ -57,46 +49,12 @@ class CfgMovesBasic
         STB73_VT37X_Pilot="STB73_VT37X_Pilot_SettleIn";
         STB73_VT37X_Gunner="STB73_VT37X_Gunner";
         STB73_VT37X_Eject="STB73_VT37X_Eject";
-        // Empty like the vanilla launchers, the stances below set the gesture
-        STB73_GestureReloadM22 = "";
-    };
-    class Actions
-    {
-        class NoActions: ManActions
-        {
-            STB73_GestureReloadM22[] = {"STB73_GestureReloadM22", "Gesture"};
-        };
-        class LauncherKneelActions: NoActions
-        {
-            STB73_GestureReloadM22[] = {"STB73_GestureReloadM22Kneel", "Gesture"};
-        };
-        class LauncherStandActions: LauncherKneelActions
-        {
-            STB73_GestureReloadM22[] = {"STB73_GestureReloadM22", "Gesture"};
-        };
-        class LauncherProneActions: LauncherKneelActions
-        {
-            STB73_GestureReloadM22[] = {"GestureReloadRPG7Kneel", "Gesture"};
-        };
-    };
-};
-class CfgGesturesMale
-{
-    class States
-    {
-        #include "M22\gestures.hpp"
     };
 };
 class CfgMovesMaleSdr: CfgMovesBasic
 {
     class States
     {
-        class AinvPknlMstpSlayWrflDnon_medicOther;
-        class AinvPknlMstpSlayWpstDnon_medicOther;
-        class AinvPknlMstpSlayWnonDnon_medicOther;
-        class AinvPknlMstpSlayWlnrDnon_medicOther;
-        #include "M22\moves.hpp"
-        #include "M23\moves.hpp"
 
         class Crew;
         class STB73_VT37X_Pilot: Crew
