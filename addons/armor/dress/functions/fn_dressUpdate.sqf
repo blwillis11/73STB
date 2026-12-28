@@ -130,11 +130,19 @@ _textures set ["nameplate_text", _text];
 _textures set ["rank_sleeve", ""];
 _textures set ["rank_shoulder", ""];
 _textures set [["rank_sleeve", "rank_shoulder"] select _isOfficer, _rankTexture];
-// The Navy jacket shows every rank on the collar as well, with the pictures of the TCP rank settings. The black set is
-// made for light cloth, gold stays gold in it. Chevrons fill the picture, so they have a plane that fits the collar's height
-private _collar = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "black");
+// The Navy jacket shows every rank on the collar as well, with the picture and the raised material of the TCP ranks.
+// Officers have TCP's Navy set, gold and silver as on real pins. The unit's Navy branches list no officers, so it is
+// read from TCP's own Navy class. Chevrons are black, white ones would not show on the white cloth.
+// Chevrons fill the picture, so they have a plane of their own that fits the collar's height
+private _collarCfg = _ranksCfg >> _affiliation >> "Ranks" >> _grade;
+if (_isOfficer) then {
+	private _classes = ["NAVCOM", _affiliation, "UNICOM"] apply {_ranksCfg >> _x >> "Ranks" >> _grade};
+	_collarCfg = _classes select ((_classes findIf {isText (_x >> "white")}) max 0);
+};
+private _collar = getText (_collarCfg >> (["black", "white"] select _isOfficer));
 _textures set ["rank_collar", ["", _collar] select _isOfficer];
 _textures set ["rank_collar_enlisted", [_collar, ""] select _isOfficer];
+private _materials = createHashMapFromArray [[["rank_collar_enlisted", "rank_collar"] select _isOfficer, getText (_collarCfg >> "material")]];
 if (_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1}) then {
 	_textures set ["rank_shoulder", getText (configFile >> "CfgSTB73Dress" >> "RanksBoard" >> _grade)];
 };
@@ -200,6 +208,8 @@ private _keys = [];
 			|| {_isNew && {_key isNotEqualTo ((_default param [_forEachIndex, ""]) call _plain)}}
 		) then {
 			_unit setObjectTextureGlobal [_forEachIndex, _texture];
+			private _material = _materials getOrDefault [_x, ""];
+			if (_material isNotEqualTo "") then {_unit setObjectMaterialGlobal [_forEachIndex, _material]};
 		};
 	};
 } forEach getArray (_vehicleCfg >> "hiddenSelections");
