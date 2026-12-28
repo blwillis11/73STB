@@ -12,7 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Main menu background that fades through the unit's pictures.
 - Captions, unit name and progress bar on the loading screens.
 - HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
-- Drop pod (SOEIV): a one-man pod in the style of Halo 3, modeled by Yngvar. The doors open or blow off, an air brake folds out above it on the way down, stored weapons show on its racks, and two live camera screens sit in the door. It can be placed in Eden and Zeus.
+- Drop pod (SOEIV): a one-man pod in the style of Halo 3, modeled by Yngvar. The doors open or blow off, reentry flames burn and an air brake folds out above it on the way down, and stored weapons show on its racks. After landing the side pockets slide out with a gun and magazines for the weapons you carry. It can be placed in Eden and Zeus.
+- Drop pod: the cockpit screens show live values, such as your group, the landing spot, spotted enemies, your weapon and the time to landing, plus your own face and the view outside or your team leader.
+- Drop Pod Console module: makes any object the console of linked drop pods. Its menu shows who sits in which pod and sets the landing spot, ship (Frigate, Corvette or none), height, spread and countdown. The linked pods stay for the next drop, and up to six named pod bays can each land somewhere else.
 
 ### Changed
 

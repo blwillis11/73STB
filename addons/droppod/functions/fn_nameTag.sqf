@@ -24,6 +24,6 @@ private _grade = ["E2", "E4", "E5", "O1", "O3", "O4", "O6"] param [rankId _unit,
 
 // The strips on the screens show the middle eighth of this square
 format [
-    "#(argb,512,512,3)text(1,1,""RobotoCondensed"",0.085,""#000000b0"",""#2fd04a"",""%1  %2.%3(%4)"")",
+    "#(argb,1024,1024,3)text(1,1,""RobotoCondensed"",0.085,""#000000b0"",""#2fd04a"",""%1  %2.%3(%4)"")",
     _last, (_words select 0) select [0, 1], _number + 100000, _grade
 ]

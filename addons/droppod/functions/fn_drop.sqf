@@ -30,18 +30,9 @@ private _others = (count _soldiers - 1) max 1;
     _start set [2, (_place select 2) + _height + 60 * _forEachIndex + random 40];
 
     private _pod = createVehicle ["STB73_DropPod", [0, 0, 1000 + 20 * _forEachIndex], [], 0, "CAN_COLLIDE"];
-    _pod allowDamage false;
     _pod setDir (if (_forEachIndex > 0) then {_center getDir _place} else {random 360});
-    _pod setPosASL _start;
-    _pod setVariable ["STB73_DropPod_ground", _place, true];
-    _pod setVariable ["STB73_DropPod_falling", true, true];
-    _pod setVariable ["STB73_DropPod_soldier", _soldier];
-
-    [_soldier, false] remoteExecCall ["allowDamage", _soldier];
     [_soldier, _pod] remoteExecCall ["moveInGunner", _soldier];
-    _pod lock 2;
-
-    [_pod, _place] remoteExecCall ["STB73_DropPod_fnc_fall", 0];
+    [_pod, _soldier, _place, _start] call STB73_DropPod_fnc_start;
     _pods pushBack _pod;
 } forEach _soldiers;
 

@@ -13,6 +13,7 @@ if (isNull _pod) exitWith {};
 #define SMOKE_START 4.6     // above the pod's foot, inside the flames
 #define PUFFS 0.35          // meters from one puff of smoke to the next
 #define PUFFS_AFAR 0.7
+#define BURNS 5             // reentry flames in each picture
 
 private _effects = [];
 private _smokeFrom = [];    // where the last puff was, empty without a screen
@@ -25,7 +26,7 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started", "_heard", "_loopAt", "_seenAt", "_seen", "_seatedAt"];
 
     private _over = !alive _pod || {!(_pod getVariable ["STB73_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -39,6 +40,8 @@ if (hasInterface) then {
     };
 
     private _height = ((getPosASLVisual _pod) select 2) - (_ground select 2);
+    // Over the network the pod can still be where it was before the server moved it up. Not a landing yet
+    if (time < _started + 5 && {_height < 0.5 * (_pod getVariable ["STB73_DropPod_from", 0])} && {vectorMagnitude velocity _pod < 5}) exitWith {};
 
     // Flames bright enough to stand out from the sky by day, and not a solid shape at night. Seen on this machine only, so
     // everyone sets it. Looked at all the way down: right after a change of time the game still tells the old light.
@@ -86,6 +89,96 @@ if (hasInterface) then {
         _state set [7, _smokeFrom];
     };
 
+    // Inside: the sounds of OPTRE's HEV drop instead of the one from outside
+    if (hasInterface && {player in _pod}) then {
+        private _fnc_once = {
+            params ["_sound", ["_which", ""]];
+            if (_sound + _which in _heard) exitWith {};
+            _heard pushBack (_sound + _which);
+            _effects pushBack (playSound _sound);
+        };
+        if (_heard isEqualTo []) then {
+            {deleteVehicle _x} forEach (_effects select {typeOf _x != "#lightpoint"});
+        };
+        ["OPTRE_Sounds_Engine"] call _fnc_once;
+        ["OPTRE_Sounds_WindLoopNewLong"] call _fnc_once;
+        if (time > _started + 21) then {["OPTRE_Sounds_WindLoopNewLong", "again"] call _fnc_once};   // it lasts 22 seconds
+        if (_fire isNotEqualTo [] && {_height < _fire select 0}) then {["OPTRE_Sounds_ReEntryBuildUp"] call _fnc_once};
+        if (_phase > 0) then {["OPTRE_Sounds_HEV_Chute"] call _fnc_once};
+        if (_height < 250) then {["OPTRE_Sounds_HEV_GroundAlarm"] call _fnc_once};
+        if (time > _loopAt && {_height > 40} && {_fire isEqualTo [] || {_height < _fire select 0}}) then {
+            playSound "OPTRE_sounds_HEV_interiorDropLoop";
+            _state set [14, time + 1.5];
+        };
+    };
+
+    // Reentry: flames that start under the pod with its own speed and stream up around it. Anything attached would trail behind.
+    if (hasInterface && {_phase == 0} && {_fire isNotEqualTo []}) then {
+        private _burns = _height < (_fire select 0) && {_height > (_fire select 1)};
+        if (_burns) then {
+            if (isNull _glow) then {
+                _glow = "#lightpoint" createVehicleLocal [0, 0, 0];
+                _glow setLightColor [1, 0.45, 0.15];
+                _glow setLightAmbient [0.5, 0.2, 0.06];
+                _glow setLightAttenuation [2, 4, 4, 0, 9, 60];
+                _glow setLightDayLight true;
+                _glow lightAttachObject [_pod, [0, 1.5, 1]];
+                _effects pushBack _glow;
+                _state set [10, _glow];
+            };
+            // Atmospheric reentry: a faint glow as the pod hits the air, the peak halfway, and it dies away before the air brake
+            private _way = linearConversion [_fire select 0, _fire select 1, _height, 0, 1, true];
+            private _strength = (linearConversion [0, 0.45, _way, 0.05, 1, true]) min (linearConversion [0.65, 1, _way, 1, 0, true]);
+            _glow setLightBrightness (_strength * (2.2 + random 0.8));
+            // As fast as it is really seen to move. The speed it is told to have is higher, and the flames would run ahead of it
+            private _foot = getPosASLVisual _pod;
+            private _speed = if (_seenAt isEqualTo [] || {diag_deltaTime <= 0}) then {
+                velocity _pod
+            } else {
+                (_foot vectorDiff _seenAt) vectorMultiply (1 / (diag_deltaTime * accTime max 0.001))
+            };
+            if (_seen isNotEqualTo []) then {_speed = (_seen vectorMultiply 0.8) vectorAdd (_speed vectorMultiply 0.2)};
+            _state set [15, _foot];
+            _state set [16, _speed];
+            // Bright enough to stand out from the sky by day, like the rocket flames
+            private _light = getLighting select 1;
+            private _bright = _strength * (switch (true) do {
+                case (_light > 20000): {20000};
+                case (_light > 3000): {7000};
+                case (_light > 30): {350};
+                default {25};
+            });
+            for "_i" from 1 to BURNS do {
+                private _angle = random 360;
+                private _out = [sin _angle, cos _angle, 0];
+                drop [
+                    ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 10, 32, 1], "", "Billboard", 1, 0.3 + random 0.15,
+                    ASLToAGL (_foot vectorAdd (_out vectorMultiply (0.5 + random 0.8)) vectorAdd [0, 0, -0.4 - random 0.5]),
+                    _speed vectorAdd (_out vectorMultiply 4) vectorAdd [0, 0, 14 + random 6], random 2, 1.275, 1, 0, [1.4, 2.6, 2] apply {_x * (0.4 + 0.6 * _strength)},
+                    [[1, 0.55, 0.2, 0.9 * _strength], [1, 0.4, 0.12, 0.75 * _strength], [0.8, 0.2, 0.05, 0]],
+                    [1.5 + random 1], 0, 0, "", "", "", random 360, false, 0,
+                    [[_bright, _bright * 0.45, _bright * 0.12, 0], [_bright * 0.7, _bright * 0.22, _bright * 0.04, 0], [0, 0, 0, 0]]
+                ];
+            };
+            if (player in _pod && {time > _shakeAt}) then {
+                addCamShake [2 * _strength, 1, 11];
+                _state set [11, time + 0.6];
+            };
+        } else {
+            if (!isNull _glow) then {_glow setLightBrightness 0};
+        };
+    };
+
+    // When a player's machine drops out, the server takes over the pod and whoever is left in it. AI climb out at any height then
+    if (isServer && {time > _seatedAt}) then {
+        _state set [17, time + 0.5];
+        private _soldier = _pod getVariable ["STB73_DropPod_soldier", objNull];
+        if (alive _soldier && {local _soldier} && {!isPlayer _soldier}) then {
+            _soldier allowDamage false;
+            if (isNull gunner _pod) then {_soldier moveInGunner _pod};
+        };
+    };
+
     // Fast until the air brake is out, then slower and slower, and a hard landing at the end
     if (local _pod) then {
         private _speed = if (_height > BRAKE_GONE) then {
@@ -93,7 +186,9 @@ if (hasInterface) then {
         } else {
             linearConversion [BRAKE_GONE, 8, _height, 30, 14, true]
         };
-        if (_height < _speed * diag_deltaTime * 1.5 + 0.2 || {_height < 6 && {isTouchingGround _pod}}) then {
+        // From standing still to full speed in two seconds
+        _speed = _speed min (20 + 70 * (time - _started));
+        if (_height < _speed * (diag_deltaTime min 0.05) * 1.5 + 0.2 || {_height < 6 && {isTouchingGround _pod}}) then {
             _pod setVelocity [0, 0, 0];
             _pod setPosASL _ground;
             if !(_pod getVariable ["STB73_DropPod_reported", false]) then {
@@ -101,11 +196,12 @@ if (hasInterface) then {
                 [_pod] remoteExecCall ["STB73_DropPod_fnc_land", 2];
             };
         } else {
-            // Stay over the landing spot
+            // Over to the landing spot: gently from high up, as pods from a ship start well beside it
             private _position = getPosASL _pod;
+            private _pull = 2 min (3 * _speed / (_height max 1));
             _pod setVelocity [
-                ((_ground select 0) - (_position select 0)) * 2,
-                ((_ground select 1) - (_position select 1)) * 2,
+                ((_ground select 0) - (_position select 0)) * _pull,
+                ((_ground select 1) - (_position select 1)) * _pull,
                 -_speed
             ];
             // Only when it tips over: done every frame it stops the pod in the air
@@ -160,4 +256,4 @@ if (hasInterface) then {
             }, [_pod], 0.05] call CBA_fnc_waitAndExecute;
         };
     };
-}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none"]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["STB73_DropPod_fire", []], objNull, 0, time, [], 0, [], [], time + 1]] call CBA_fnc_addPerFrameHandler;
