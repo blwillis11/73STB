@@ -44,13 +44,13 @@ TRACE_1("clearConditionCaches: tourniquetRemove",_nearPlayers);
 private _occludedMedications = _patient getVariable [QACEGVAR(medical,occludedMedications), []];
 private _arrayModified = false;
 
-if !(((_patient getVariable [QGVAR(IV), [0,0,0,0,0,0]]) select _partIndex) isEqualTo 3) then {
+if !(((_patient getVariable ["kat_pharma_IV", [0,0,0,0,0,0]]) select _partIndex) isEqualTo 3) then {
     {
         _x params ["_bodyPartN", "_medication"];
 
         if (_partIndex == _bodyPartN) then {
             TRACE_1("delayed medication call after tourniquet removal",_x);
-            [QGVAR(medicationLocal), [_patient, _bodyPart, _medication], _patient] call CBA_fnc_targetEvent;
+            [QACEGVAR(medical_treatment,medicationLocal), [_patient, _bodyPart, _medication], _patient] call CBA_fnc_targetEvent;
             _occludedMedications set [_forEachIndex, []];
             _arrayModified = true;
         };

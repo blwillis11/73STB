@@ -41,6 +41,14 @@ if (!(isNil "STB73_ThrustersEH")) then {
 STB73_ThrustersEH = addMissionEventHandler ["EachFrame", {
 	if (diag_frameNo % 2 == 0) exitWith {}; // Every other Frame
 	private _vehicle = (_thisArgs#0);
+	// Stop when the pilot has left the seat
+	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
+	if (_unit != driver _vehicle) exitWith {
+		removeMissionEventHandler ["EachFrame", _thisEventHandler];
+		STB73_ThrustersEH = nil;
+		_vehicle setVariable ["STB73_Thrusters_Engaged", false];
+		_vehicle setVariable ["STB73_Afterburners_Engaged", false];
+	};
 	private _hullDamage = _vehicle getHitPointDamage "hithull";
 	if (_hullDamage > 0.75) exitWith {
 		removeMissionEventHandler ["EachFrame", STB73_ThrustersEH];
@@ -51,9 +59,6 @@ STB73_ThrustersEH = addMissionEventHandler ["EachFrame", {
 	private _speedBefore = speed _vehicle;
 	if (_speed == 0) exitWith {};
 	if (_speedBefore <= 350) then {
-		diag_log format ["STB73: Thruster increment computed %1 (mult=%2, fps=%3) for %4. speedBefore=%5", _speed, STB73_ThrusterMultiplier, diag_fps, typeOf _vehicle, _speedBefore];
 		[_vehicle, _speed] call STB73_fnc_ChangeSpeed;
-		private _speedAfter = speed _vehicle;
-		diag_log format ["STB73: After ChangeSpeed for %1, speedAfter=%2", typeOf _vehicle, _speedAfter];
 	};
 }, [_vehicle]];

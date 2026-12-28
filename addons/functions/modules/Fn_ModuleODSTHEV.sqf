@@ -39,43 +39,34 @@ if (isNull _logic) exitWith {}; // exit if module is deleted
 	if (_unit != "" AND _unit != "none") then {
 		if (_unit == "random") then {
 			_units pushBack (selectRandom [
-				"STB73_STB_ODST_Grenadier",
+				"STB73_ODST_U_Soldier_GL",
 				"STB73_ODST_U_Soldier",
-				"STB73_STB_ODST_AT",
-				"STB73_STB_ODST_Autorifleman",
-				"STB73_STB_ODST_Sniper",
-				"STB73_STB_ODST_Marksman",
-				"STB73_STB_ODST_Scout",
-				"STB73_STB_ODST_Demo",
-				"STB73_STB_ODST_Medic",
-				"STB73_STB_ODST_Team_Lead",
-				"STB73_STB_ODST_Squad_Lead"
+				"STB73_ODST_U_Soldier_AT",
+				"STB73_ODST_U_Soldier_AR",
+				"STB73_ODST_U_Soldier_Sniper",
+				"STB73_ODST_U_Soldier_M",
+				"STB73_ODST_U_Soldier_Spotter",
+				"STB73_ODST_U_Soldier_Exp",
+				"STB73_ODST_U_Soldier_Medic",
+				"STB73_ODST_U_Soldier_TL",
+				"STB73_ODST_U_Soldier_SL"
 			]);
 		} else {
-			// if unit className is not present in CfgVehicles, attempt to map malformed names
-			// (for example: "73_STB_ODST_Marksman" -> "STB73_STB_ODST_Marksman") by
-			// searching our known ODST pool for a matching substring.
-			private _odstPool = [
-				"STB73_STB_ODST_Grenadier",
-				"STB73_ODST_U_Soldier",
-				"STB73_STB_ODST_AT",
-				"STB73_STB_ODST_Autorifleman",
-				"STB73_STB_ODST_Sniper",
-				"STB73_STB_ODST_Marksman",
-				"STB73_STB_ODST_Scout",
-				"STB73_STB_ODST_Demo",
-				"STB73_STB_ODST_Medic",
-				"STB73_STB_ODST_Team_Lead",
-				"STB73_STB_ODST_Squad_Lead"
-			];
-
+			// Missions saved before the units were renamed still send the old names, such as "73_STB_ODST_Marksman"
 			if !(isClass (configFile >> "CfgVehicles" >> _unit)) then {
-				private _fixIdx = _odstPool findIf {
-					((toLower _x) find (toLower _unit)) != -1
-				};
-				if (_fixIdx != -1) then {
-					_unit = _odstPool select _fixIdx;
-					diag_log format ["ModuleODSTHEV: normalized unit '%1' -> '%2'", _x, _unit];
+				private _role = (_unit splitString "_") select [3, 9];
+				_unit = switch (toLower (_role joinString "_")) do {
+					case "at": {"STB73_ODST_U_Soldier_AT"};
+					case "autorifleman": {"STB73_ODST_U_Soldier_AR"};
+					case "marksman": {"STB73_ODST_U_Soldier_M"};
+					case "grenadier": {"STB73_ODST_U_Soldier_GL"};
+					case "sniper": {"STB73_ODST_U_Soldier_Sniper"};
+					case "demo": {"STB73_ODST_U_Soldier_Exp"};
+					case "scout": {"STB73_ODST_U_Soldier_Spotter"};
+					case "team_lead": {"STB73_ODST_U_Soldier_TL"};
+					case "medic": {"STB73_ODST_U_Soldier_Medic"};
+					case "squad_lead": {"STB73_ODST_U_Soldier_SL"};
+					default {"STB73_ODST_U_Soldier"};
 				};
 			};
 

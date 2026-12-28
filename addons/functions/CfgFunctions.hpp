@@ -96,6 +96,7 @@ class CfgFunctions{
             class PreInit { preInit = 1; file = "z\73STB\addons\functions\jumpack\fn_preInit.sqf"; description = "Jumpack - preInit"; };
             class Init_JP { postInit = 1; file = "z\73STB\addons\functions\jumpack\fn_init_JP.sqf"; description = "Jumpack - init"; };
             class JumpPack { file = "z\73STB\addons\functions\jumpack\fn_jumpPack.sqf"; description = "Jumpack - main"; };
+            class JumpPackSwap { file = "z\73STB\addons\functions\jumpack\fn_jumpPackSwap.sqf"; description = "Jumpack - swap backpack and keep its contents"; };
             class EventHandlers { file = "z\73STB\addons\functions\jumpack\fn_eventHandlers.sqf"; description = "Jumpack - event handlers"; };
             class JumpPackRefuel { file = "z\73STB\addons\functions\jumpack\fn_jumpPackRefuel.sqf"; description = "Jumpack - refuel"; };
             class RoofStuckCheck { file = "z\73STB\addons\functions\jumpack\fn_roofStuckCheck.sqf"; description = "Jumpack - roof stuck check"; };
@@ -107,6 +108,9 @@ class CfgFunctions{
             class CS_PelicanAirAssault {};
             class CS_PelicanResupply {};
             class PelicanAttachToPoints {};
+            class LowerCargo {};
+            class OffsetPos {};
+            class SlowApproach {};
             class CS_MonitorResupply{};
         };
         class Weapons

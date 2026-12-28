@@ -194,7 +194,7 @@ class CfgVehicles
 				{
 					class n1	{name = "Pelican Side: EAST"; value = "EAST"; }; 
 					class n2	{name = "Pelican Side: WEST"; value = "WEST"; default = 1;}; 
-					class n3    {name = "Pelican Side: Independent"; value = "INDEPENDENT ";};		
+					class n3    {name = "Pelican Side: Independent"; value = "INDEPENDENT";};		
 					class n4    {name = "Pelican Side: civilian"; value = "CIVILIAN";};						
 				};
 			};
@@ -209,6 +209,10 @@ class CfgVehicles
 				{
 					class n1	{name = "Drop Supply Pods Not Vehicles"; value = "none"; default = 1;};
                     class n2   {name = "Ammo Pallet"; value = "STB73_Space_Crate_Pallet_Large_Ammo";};
+					class n3	{name = "Warthog Unarmed"; value = "STB73_M12";};
+					class n4	{name = "Warthog M41 Machine Gun"; value = "STB73_M12_LRV";};
+					class n5	{name = "Warthog M68B Gauss"; value = "STB73_M12G1_LRV";};
+					class n6	{name = "Warthog Troop Transport"; value = "STB73_M813_TT";};
 					
 					/*class a	{name = "Insurrectionist Warthog APC"; value = "OPTRE_M12_FAV_APC";}; 
 					class b	{name = "Insurrectionist Warthog Unarmed"; value = "PTRE_M12_FAV_ins";}; 
@@ -539,57 +543,57 @@ class CfgVehicles
                     class n3
                     {
                         name="[73] ODST STB Rifleman";
-                        value="73_STB_ODST_Rifleman";
+                        value="STB73_ODST_U_Soldier";
                     };
                     class n4
                     {
                         name="[73] ODST STB Rifleman AT";
-                        value="73_STB_ODST_AT";
+                        value="STB73_ODST_U_Soldier_AT";
                     };
                     class n5
                     {
                         name="[73] ODST STB Autorifleman";
-                        value="73_STB_ODST_Autorifleman";
+                        value="STB73_ODST_U_Soldier_AR";
                     };
                     class n6
                     {
                         name="[73] ODST STB Marksman";
-                        value="73_STB_ODST_Marksman";
+                        value="STB73_ODST_U_Soldier_M";
                     };
                     class n7
                     {
                         name="[73] ODST STB Grenadier";
-                        value="73_STB_ODST_Grenadier";
+                        value="STB73_ODST_U_Soldier_GL";
                     };
                     class n8
                     {
                         name="[73] ODST STB Sniper";
-                        value="73_STB_ODST_Sniper";
+                        value="STB73_ODST_U_Soldier_Sniper";
                     };
                     class n9
                     {
                         name="[73] ODST STB Demo";
-                        value="73_STB_ODST_Demo";
+                        value="STB73_ODST_U_Soldier_Exp";
                     };
                     class n10
                     {
                         name="[73] ODST STB Scout";
-                        value="73_STB_ODST_Scout";
+                        value="STB73_ODST_U_Soldier_Spotter";
                     };
                     class n11
                     {
                         name="[73] ODST STB Team Lead";
-                        value="73_STB_ODST_Team_Lead";
+                        value="STB73_ODST_U_Soldier_TL";
                     };
                     class n12
                     {
                         name="[73] ODST STB SORC";
-                        value="73_STB_ODST_Medic";
+                        value="STB73_ODST_U_Soldier_Medic";
                     };
                     class n13
                     {
                         name="[73] ODST STB Squad Lead";
-                        value="73_STB_ODST_Squad_Lead";
+                        value="STB73_ODST_U_Soldier_SL";
                     };
                 };
             };
@@ -719,6 +723,62 @@ class CfgVehicles
                 defaultValue="180";
                 typeName="NUMBER";
             };
+            class moveOffDir
+            {
+                displayName="Move Off Direction";
+                description="The direction the squads and the vehicle head after the landing. Each stops about 40 m from the Pelican, a little apart, and waits for orders unless it has waypoints to follow.";
+                defaultValue="-1";
+                typeName="NUMBER";
+                class values
+                {
+                    class n1
+                    {
+                        name="Automatic";
+                        value=-1;
+                        default=1;
+                    };
+                    class n2
+                    {
+                        name="North";
+                        value=0;
+                    };
+                    class n3
+                    {
+                        name="North-East";
+                        value=45;
+                    };
+                    class n4
+                    {
+                        name="East";
+                        value=90;
+                    };
+                    class n5
+                    {
+                        name="South-East";
+                        value=135;
+                    };
+                    class n6
+                    {
+                        name="South";
+                        value=180;
+                    };
+                    class n7
+                    {
+                        name="South-West";
+                        value=225;
+                    };
+                    class n8
+                    {
+                        name="West";
+                        value=270;
+                    };
+                    class n9
+                    {
+                        name="North-West";
+                        value=315;
+                    };
+                };
+            };
             class distance
             {
                 displayName="Spawn / De-spawn Distance";
@@ -755,7 +815,7 @@ class CfgVehicles
                     class n3
                     {
                         name="Side: Independent";
-                        value="INDEPENDENT ";
+                        value="INDEPENDENT";
                     };
                     class n4
                     {
@@ -774,9 +834,34 @@ class CfgVehicles
                 {
                     class n1
                     {
-                        name="Don't Drop A Vehicles";
+                        name="No Vehicle";
                         value="";
                         default=1;
+                    };
+                    class n2
+                    {
+                        name="Ammo Pallet";
+                        value="STB73_Space_Crate_Pallet_Large_Ammo";
+                    };
+                    class n3
+                    {
+                        name="Warthog Unarmed";
+                        value="STB73_M12";
+                    };
+                    class n4
+                    {
+                        name="Warthog M41 Machine Gun";
+                        value="STB73_M12_LRV";
+                    };
+                    class n5
+                    {
+                        name="Warthog M68B Gauss";
+                        value="STB73_M12G1_LRV";
+                    };
+                    class n6
+                    {
+                        name="Warthog Troop Transport";
+                        value="STB73_M813_TT";
                     };
                 };
             };
@@ -846,7 +931,7 @@ class CfgVehicles
                     class n3
                     {
                         name="Patrol Around Final Waypoint";
-                        value="patrol ";
+                        value="patrol";
                     };
                 };
             };

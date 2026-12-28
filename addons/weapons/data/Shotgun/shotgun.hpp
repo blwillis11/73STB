@@ -3,7 +3,7 @@ class OPTRE_M45ATAC;
 
 class STB73_M45: OPTRE_M45TAC
 {
-    baseWeapon="STB73_M45TAC";
+    baseWeapon="STB73_M45";
     displayName="[73] M45 Tactical Shotgun";
     author= AUTHOR;
     canShootInWater=1;
@@ -17,7 +17,7 @@ class STB73_M45: OPTRE_M45TAC
 };
 class STB73_M45E: OPTRE_M45ATAC
 {
-    baseWeapon="STB73_M45ATAC";
+    baseWeapon="STB73_M45E";
     displayName="[73] M45A Combat Shotgun";
     canShootInWater=1;
     author= AUTHOR;

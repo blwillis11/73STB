@@ -22,8 +22,7 @@ class STB73_SRS99AM_Stealth:NSWep_SRS99AM_Stealth
     };
     magazineWell[]=
     {
-        "STB73_4Rnd_145x114_MagWell",
-        "STB73_8Rnd_145x114_MagWell"
+        "STB73_4Rnd_145x114_MagWell"
     };
     magazines[]=
     {

@@ -35,8 +35,8 @@ addMissionEventHandler ["EachFrame", {call STB73_fnc_HoverAssist}];
 	private _unit = [player, remoteControlled player] select (isRemoteControlling player);
 	private _vic = (vehicle _unit);
 	if (_vic == _unit) exitWith {};
-	if ((_unit != driver _vic) or !(alive _vic) or !(isEngineOn _vic) or (((getPosATL _vic) select 2) < 1) && ((count (_vic getVariable ["OPTRE_Pelican_AttachedToVehiclesEffect", []])) < 1)) exitWith {};
-	[_vic] call STB73_fnc_PelicanUnLoadValidate;
+	if ((_unit != driver _vic) or !(alive _vic) or !(isEngineOn _vic) or ((count (_vic getVariable ["OPTRE_Pelican_AttachedToVehiclesEffect", []])) < 1)) exitWith {};
+	[_vic] spawn OPTRE_fnc_PelicanUnLoadValidate;
 }, {}, [nil, [false, false, false]]] call CBA_fnc_addKeybind;
 
 ["73rd Vehicles", "STB73_Vehicles_ManualFireToggle", ["Manual Fire (Toggle)", "Swap to either manual fire or not"], {

@@ -149,7 +149,7 @@ class Support
         class Unit3
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Recon));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier));
             rank = "PRIVATE";
             position[] = {10,-10,0};
         };
