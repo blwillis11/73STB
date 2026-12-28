@@ -8,9 +8,10 @@
 Steam has to be running and logged in as the owner of the Workshop mods. The title, description and pictures on
 the Workshop are left alone, only the files and the change note are sent.
 
-Both mods come from the same build, so they share one key. HEMTT makes a new key for every build and names it after
-the version, so a version that has been uploaded is never built again: this script asks for the next one.
-To upload the other mod from the build you already have, add --last-build.
+Both mods are signed with our own key, 73rd_ODST_Aux, by the signing tool in Arma 3 Tools, so servers keep the same
+.bikey for every version. The private key stays next to that tool and is never copied, only the .bikey is uploaded.
+
+--last-build uploads the build you already have, for example when Steam stopped halfway.
 """
 import argparse
 import datetime
@@ -29,6 +30,7 @@ MODS = {
 }
 ARMOR_ADDONS = {"armor"}  # these go in the armor mod, everything else goes in aux
 PREFIX = "73STB_"
+KEY = "73rd_ODST_Aux"  # its .biprivatekey and .bikey are in the DSSignFile folder of Arma 3 Tools
 
 RELEASE = MOD / ".hemttout" / "release"
 STAGE = MOD / ".hemttout" / "publish"
@@ -64,6 +66,18 @@ def hemtt():
         if subprocess.run([exe, "publish", "--help"], capture_output=True).returncode == 0:
             return exe
     sys.exit("No HEMTT that can upload was found. Install HEMTT 1.24 or newer: winget install BrettMayson.HEMTT")
+
+
+def signing_folder():
+    """The DSSignFile folder of Arma 3 Tools, or None if it is not on this computer"""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Bohemia Interactive\arma 3 tools") as key:
+            folder = Path(winreg.QueryValueEx(key, "path")[0]) / "DSSignFile"
+    except (ImportError, OSError):
+        return None
+    needed = ("DSSignFile.exe", f"{KEY}.biprivatekey", f"{KEY}.bikey")
+    return folder if all((folder / name).is_file() for name in needed) else None
 
 
 def git(*args):
@@ -128,9 +142,6 @@ def pick_version(wanted, dry_run):
     version = tuple(map(int, wanted.split(".")))
     if version < current:
         sys.exit(f"{wanted} is older than the current version, {show(current)}.")
-    if version == current and used and not dry_run:
-        sys.exit(f"{wanted} is already uploaded ({', '.join(used)}). Pick a newer version, "
-                 "or add --last-build to upload that same build.")
     return version
 
 
@@ -146,9 +157,9 @@ def save_version(version):
     print(f"Version set to {show(version)} in script_version.hpp and CHANGELOG.md.")
 
 
-def build(exe, version, dry_run, no_bin):
+def build(exe, version, signer, dry_run, no_bin):
     LAST_BUILD.unlink(missing_ok=True)
-    command = [exe, "release", "--no-archive"] + (["--no-bin"] if no_bin else [])
+    command = [exe, "release", "--no-archive", "--no-sign"] + (["--no-bin"] if no_bin else [])
     if subprocess.run(command, cwd=MOD).returncode:
         sys.exit("The build failed, nothing was uploaded.")
     if STAGE.is_dir():
@@ -157,11 +168,27 @@ def build(exe, version, dry_run, no_bin):
     built = {p.name[len(PREFIX):-4].lower() for p in (RELEASE / "addons").glob("*.pbo")}
     if expected != built:
         sys.exit(f"The build does not match the addons folder: {', '.join(sorted(expected ^ built))}. Nothing was uploaded.")
+    if signer:
+        sign(exe, signer)
     for mod in MODS:
         stage(mod, version)
     # A dry run may lack the newest ribbons or binarized models, so --last-build does not upload one
     if not dry_run:
         LAST_BUILD.write_text(show(version))
+
+
+def sign(exe, signer):
+    """Sign the finished PBOs with our key, and check every signature against the .bikey that is uploaded"""
+    keys = RELEASE / "keys"
+    keys.mkdir(exist_ok=True)
+    bikey = Path(shutil.copy2(signer / f"{KEY}.bikey", keys))
+    for pbo in sorted((RELEASE / "addons").glob("*.pbo")):
+        subprocess.run([str(signer / "DSSignFile.exe"), str(signer / f"{KEY}.biprivatekey"), str(pbo)], cwd=pbo.parent)
+        check = subprocess.run([exe, "utils", "verify", str(pbo), str(bikey)], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+        if check.returncode or "Verified!" not in check.stdout:
+            sys.exit(f"{pbo.name} is not signed correctly with {KEY}. Nothing was uploaded.\n{check.stdout}{check.stderr}")
+    print(f"Signed with {KEY} and checked.")
 
 
 def link(source, target):
@@ -180,7 +207,7 @@ def stage(mod, version):
         addon = file.name[len(PREFIX):].split(".pbo")[0].lower()
         if (addon in ARMOR_ADDONS) == (mod == "armor"):
             link(file, folder / "addons" / file.name)
-    for key in (RELEASE / "keys").iterdir():
+    for key in (RELEASE / "keys").glob("*.bikey"):
         link(key, folder / "keys" / key.name)
     for name in ("LICENSE", "CREDITS.md"):
         shutil.copy2(MOD / name, folder / name)
@@ -215,6 +242,12 @@ def main():
         parser.error("--last-build uploads the version it was built with, leave out --version")
 
     exe = hemtt()
+    signer = signing_folder()
+    if not signer:
+        message = f"The {KEY} key or DSSignFile.exe was not found in Arma 3 Tools."
+        if not args.dry_run:
+            sys.exit(f"{message} Nothing was uploaded.")
+        print(f"Note: {message} This dry run is not signed.")
     mods = list(MODS) if args.mod == "both" else [args.mod]
     branch = git("branch", "--show-current") or "unknown"
     print(f"Branch: {branch}, last commit: {git('log', '-1', '--format=%h %s')}")
@@ -244,7 +277,7 @@ def main():
             save_version(version)
             if not args.skip_roster and subprocess.run([sys.executable, str(MOD / "tools" / "update_dress_roster.py")]).returncode:
                 sys.exit("The ribbons list could not be updated. Fix that, or add --skip-roster to keep the list you have.")
-        build(exe, version, args.dry_run, args.no_bin)
+        build(exe, version, signer, args.dry_run, args.no_bin)
 
     for mod in mods:
         print(f"\n=== {MODS[mod]['title']} ===", flush=True)
