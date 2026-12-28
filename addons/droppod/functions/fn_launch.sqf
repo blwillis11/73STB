@@ -121,6 +121,9 @@ _console setVariable ["STB73_DropPod_countdown", [CBA_missionTime + (_all get "c
     sleep FADE;
     remoteExecCall ["STB73_DropPod_fnc_preload", 0];
 
+    // The last drop's ship can still be there. All of its pods are gone by now
+    {deleteVehicle _x} forEach (_console getVariable ["STB73_DropPod_vessel", []]);
+
     // A new pod for each one that goes
     private _drops = [];
     {
@@ -145,6 +148,7 @@ _console setVariable ["STB73_DropPod_countdown", [CBA_missionTime + (_all get "c
             _vessel append ([_ship, [_where select 0, _where select 1, (getTerrainHeightASL _where max 0) + _height], _together] call STB73_DropPod_fnc_ship);
         } forEach _ships;
     };
+    _console setVariable ["STB73_DropPod_vessel", _vessel];
     private _hooks = [];
     {
         // No ship, or no free bay in it: hung up in the air
