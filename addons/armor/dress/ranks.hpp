@@ -2,11 +2,12 @@
 // Officer pins are the same for every branch and lie on the shoulder straps, with their top to the neck. A rank that is not listed here uses the white TCP art.
 class Ranks {
     class Officer {
+        // The leaves (O4 and O5) are TCP's own, read from TCP
         O1 = "z\73STB\addons\armor\dress\data\ranks\o1_ca.paa";
         O2 = "z\73STB\addons\armor\dress\data\ranks\o2_ca.paa";
         O3 = "z\73STB\addons\armor\dress\data\ranks\o3_ca.paa";
-        O4 = "z\73STB\addons\armor\dress\data\ranks\o4_ca.paa";
-        O5 = "z\73STB\addons\armor\dress\data\ranks\o5_ca.paa";
+        O4 = "\TCP\Data\Decals\Ranks\UNICOM\White\rank_O4_CA.paa";
+        O5 = "\TCP\Data\Decals\Ranks\UNICOM\White\rank_O5_CA.paa";
         O6 = "z\73STB\addons\armor\dress\data\ranks\o6_ca.paa";
         O7 = "z\73STB\addons\armor\dress\data\ranks\o7_ca.paa";
         O8 = "z\73STB\addons\armor\dress\data\ranks\o8_ca.paa";

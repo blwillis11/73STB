@@ -144,18 +144,40 @@ if (_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1}) then {
 // Sleeve stripes show the officer's rank, enlisted ranks have no entry and stay without
 _textures set ["cuff_stripes", getText (configFile >> "CfgSTB73Dress" >> "CuffStripes" >> _grade)];
 
-// --- Ribbons, three in a row. The highest award is top left, the rest follow left to right, then down.
-//     The last row always sits right above the name plate
-for "_i" from 1 to 21 do {
-	_textures set [format ["ribbon_%1%2", ["", "0"] select (_i < 10), _i], ""];
+// --- Ribbons in rows of three, as on the website: the highest award is on top, a short row goes on top too and is centered.
+//     ribbon_01 to 21 are the full rows from the top, ribbon_22 to 35 the places in between for a row of two, two for each row.
+//     The last row always sits right above the name plate. star_01 to 35 lie on the ribbons with the same number
+for "_i" from 1 to 35 do {
+	private _place = format ["%1%2", ["", "0"] select (_i < 10), _i];
+	_textures set ["ribbon_" + _place, ""];
+	_textures set ["star_" + _place, ""];
 };
 private _wanted = (getArray (_entry >> "awards")) apply {toLower _x};
+private _times = getArray (_entry >> "times");
 private _awards = ("true" configClasses (configFile >> "CfgSTB73Dress" >> "Awards")) select {toLower configName _x in _wanted};
 if (count _awards > 21) then {_awards resize 21};
-private _first = (7 - ceil (count _awards / 3)) * 3 + 1;
+private _short = (count _awards) % 3;
+private _rows = ceil (count _awards / 3);
 {
-	private _slot = _first + _forEachIndex;
-	_textures set [format ["ribbon_%1%2", ["", "0"] select (_slot < 10), _slot], getText (_x >> "texture")];
+	// The row from the top of a full rack, and the place in it
+	private _slot = (7 - _rows) * 3 + 1 + _forEachIndex;
+	if (_short > 0) then {
+		if (_forEachIndex < _short) then {
+			_slot = [(7 - _rows) * 3 + 2, 22 + (7 - _rows) * 2 + _forEachIndex] select (_short - 1);
+		} else {
+			_slot = _slot + 3 - _short;
+		};
+	};
+	private _place = format ["%1%2", ["", "0"] select (_slot < 10), _slot];
+	_textures set ["ribbon_" + _place, getText (_x >> "texture")];
+
+	// Repeat awards: a gold star for each extra time, a silver one for every five, four stars at most
+	private _extra = ((_times param [_wanted find toLower configName _x, 1, [0]]) - 1) max 0;
+	if (_extra > 0) then {
+		private _silver = (floor (_extra / 5)) min 4;
+		private _gold = (_extra % 5) min (4 - _silver);
+		_textures set ["star_" + _place, format ["z\73STB\addons\armor\dress\data\ribbons\stars_%1_%2_ca.paa", _silver, _gold]];
+	};
 } forEach _awards;
 
 // --- Silver chest pin of the wearer's branch, everyone wears it unless the roster says 0
