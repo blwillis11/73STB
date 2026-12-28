@@ -2,8 +2,8 @@ class StageTI
 {
 	texture = "#(argb,8,8,3)color(0,0,0,0)";
 };
-ambient[] = {0.26,0.26,0.26,1};    // darker than the white collar, or silver would not show in the sun
-diffuse[] = {0.26,0.26,0.26,1};
+ambient[] = {0.11,0.11,0.11,1};    // darker than the white collar, or silver would not show in the sun
+diffuse[] = {0.11,0.11,0.11,1};
 forcedDiffuse[] = {0,0,0,0};
 emmisive[] = {0,0,0,1};
 specular[] = {0,0,0,1};
