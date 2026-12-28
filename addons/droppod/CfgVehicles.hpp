@@ -17,6 +17,10 @@ class CfgVehicles
 	class LandVehicle;
 	class StaticWeapon: LandVehicle
 	{
+		class ACE_Actions
+		{
+			class ACE_MainActions;
+		};
 		class Turrets
 		{
 			class MainTurret;
@@ -62,6 +66,16 @@ class CfgVehicles
 		transportMaxBackpacks = 1;
 		supplyRadius = 3;
 		memoryPointSupply = "door_action";
+
+		// In front of the door. A static weapon has it at the gunner's eyes, which is inside of the closed pod
+		class ACE_Actions: ACE_Actions
+		{
+			class ACE_MainActions: ACE_MainActions
+			{
+				selection = "";
+				position = "[0, 0.65, 1.5]";
+			};
+		};
 
 		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2", "jets", "name_l", "name_r", "squad_0", "squad_1", "squad_2", "squad_3", "squad_4", "squad_5", "squad_6", "squad_7", "live"};	// the screens show live cameras, see RenderTargets below
 		hiddenSelectionsTextures[] =

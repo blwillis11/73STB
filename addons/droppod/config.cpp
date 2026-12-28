@@ -12,6 +12,7 @@ class CfgPatches {
             "A3_Static_F",
             "A3_Anims_F_Config_Sdr",
             "cba_common",
+            "ace_interaction",
             "OPTRE_Vehicles_HEV",
             "OPTRE_MJOLNIR_data_anims_Anims_F_Config_Sdr"
         };
