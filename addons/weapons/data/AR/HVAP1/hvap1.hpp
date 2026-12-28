@@ -175,7 +175,7 @@ class STB73_HVAP1_NoStock: STB73_HVAP1
     displayName="[73] HVAP-1 (No Stock)";
     baseWeapon="STB73_HVAP1_NoStock";
     model = "\z\73STB\addons\weapons\data\AR\HVAP1\HVAP1_NS.p3d";
-    picture = "\z\73STB\addons\weapons\data\AR\HVAP1\ui\icon_hvap1_ns_ca.paa";
+    picture = "\z\73STB\addons\weapons\data\AR\HVAP1\ui\icon_hvap1nostock_ca.paa";
     pictureWire = "\z\73STB\addons\weapons\data\AR\HVAP1\ui\icon_hvap1_ns_w_ca.paa"; // white icon on the weapon HUD
     dexterity = 1.8;
     inertia = 0.3;
