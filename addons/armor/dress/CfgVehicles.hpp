@@ -177,7 +177,7 @@ class CfgVehicles {
         uniformClass = "STB73_dress_enlisted_cord";
         hiddenSelectionsTextures[] = {
             "z\73STB\addons\armor\dress\data\dress_uniform_co.paa",
-            "z\73STB\addons\armor\dress\data\dress_uniform_co.paa",
+            "z\73STB\addons\armor\dress\data\dress_cord_co.paa",
             "",
             "",
             "",
@@ -348,6 +348,7 @@ class CfgVehicles {
             "star_34",
             "star_35",
             "rank_collar",
+            "rank_collar_enlisted",
             "cuff_stripes"
         };
         hiddenSelectionsTextures[] = {
@@ -359,6 +360,7 @@ class CfgVehicles {
             "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
             "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
             "z\73STB\addons\armor\dress\data\pins\pin_navy_ca.paa",
+            "",
             "",
             "",
             "",
@@ -515,6 +517,7 @@ class CfgVehicles {
             "",
             "",
             "",
+            "",
             ""
         };
     };
@@ -529,6 +532,7 @@ class CfgVehicles {
             "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
             "z\73STB\addons\armor\dress\data\patch_light_ca.paa",
             "z\73STB\addons\armor\dress\data\pins\pin_navy_ca.paa",
+            "",
             "",
             "",
             "",

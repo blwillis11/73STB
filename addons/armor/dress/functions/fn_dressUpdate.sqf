@@ -130,13 +130,11 @@ _textures set ["nameplate_text", _text];
 _textures set ["rank_sleeve", ""];
 _textures set ["rank_shoulder", ""];
 _textures set [["rank_sleeve", "rank_shoulder"] select _isOfficer, _rankTexture];
-// The Navy jacket shows every rank on the collar as well, white TCP art would not show up there
-private _collar = _rankTexture;
-if (_isOfficer) then {
-	_collar = getText (configFile >> "CfgSTB73Dress" >> "RanksCollar" >> _grade);
-	if (_collar isEqualTo "") then {_collar = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "black")};
-};
-_textures set ["rank_collar", _collar];
+// The Navy jacket shows every rank on the collar as well, with the pictures of the TCP rank settings. The black set is
+// made for light cloth, gold stays gold in it. Chevrons fill the picture, so they have a plane that fits the collar's height
+private _collar = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "black");
+_textures set ["rank_collar", ["", _collar] select _isOfficer];
+_textures set ["rank_collar_enlisted", [_collar, ""] select _isOfficer];
 if (_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1}) then {
 	_textures set ["rank_shoulder", getText (configFile >> "CfgSTB73Dress" >> "RanksBoard" >> _grade)];
 };
