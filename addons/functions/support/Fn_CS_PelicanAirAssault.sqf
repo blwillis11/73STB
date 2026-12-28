@@ -325,6 +325,7 @@ private _squadOrders = [
 	[_group2, _pos, ([_pos, _moveOffDistance, _squadBearings select 1] call STB73_fnc_OffsetPos), _markerPositions, 270, _endWaypoint]
 ];
 private _squadWaypointCounts = [count waypoints _group1, count waypoints _group2];
+private _crewWaypointCount = count waypoints _crewGroup;
 
 // Add all groups to curator 
 _allUnits = if _isVehicleDrop then {
@@ -376,9 +377,10 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 	_moveOffDistance,
 	_sendSquad,
 	_squadOrders,
-	_squadWaypointCounts
+	_squadWaypointCounts,
+	_crewWaypointCount
 ] spawn {
-	params ["_pelican", "_pad", "_squads", "_veh", "_crewGroup", "_vehPositions", "_exitPos", "_flyInHeight", "_moveOffDir", "_moveOffDistance", "_sendSquad", "_squadOrders", "_squadWaypointCounts"];
+	params ["_pelican", "_pad", "_squads", "_veh", "_crewGroup", "_vehPositions", "_exitPos", "_flyInHeight", "_moveOffDir", "_moveOffDistance", "_sendSquad", "_squadOrders", "_squadWaypointCounts", "_crewWaypointCount"];
 
 	private _isLost = {!alive _pelican || {!alive driver _pelican}};
 	private _getAboard = {_squads select {alive _x && {_x in _pelican}}};
@@ -493,31 +495,36 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 	} forEach _squadOrders;
 
 	if (!isNull _veh && {!(_veh in attachedObjects _pelican)}) then {
-		[_veh, _pelican, _crewGroup, _squads, _vehPositions, _landingPos, _moveOffDir, _moveOffDistance] spawn {
-			params ["_veh", "_pelican", "_crewGroup", "_squads", "_vehPositions", "_landingPos", "_moveOffDir", "_moveOffDistance"];
+		[_veh, _pelican, _crewGroup, _crewWaypointCount, _squads, _vehPositions, _landingPos, _moveOffDir, _moveOffDistance] spawn {
+			params ["_veh", "_pelican", "_crewGroup", "_waypointCount", "_squads", "_vehPositions", "_landingPos", "_moveOffDir", "_moveOffDistance"];
 
 			// Without waypoints it stays put. Wait until the squads are clear of it, so it doesn't drive through them,
 			// and until the Pelican is gone: LowerCargo holds it in place up to then
 			private _timeout = time + 60;
-			private _waypointCount = count waypoints _crewGroup;
 			private _hasOrders = {count waypoints _crewGroup > _waypointCount};
 			waitUntil {
 				sleep 1;
-				!alive _veh || {time > _timeout} || {call _hasOrders} || {
+				!alive _veh || {time > _timeout} || {
 					_pelican distance _veh > 15
-					&& {_squads findIf {alive _x && {_x distance _veh < 25}} < 0}
+					&& {call _hasOrders || {_squads findIf {alive _x && {_x distance _veh < 25}} < 0}}
 				}
 			};
-			// Zeus may have sent it somewhere already
-			if (!alive _veh || {call _hasOrders}) exitWith {};
+			if (!alive _veh) exitWith {};
 
 			// Between the two squads when a direction was picked. Otherwise they went east and west, so it goes
 			// north or south, whichever is closer to straight ahead
 			private _bearing = if (_moveOffDir < 0) then {[180, 0] select (cos (getDir _veh) > 0)} else {_moveOffDir};
 			private _stopPos = _landingPos getPos [_moveOffDistance, _bearing];
-			_vehPositions = [_stopPos] + _vehPositions;
-
 			private _firstStop = -1;
+			if (call _hasOrders) then {
+				// Zeus has sent it somewhere already. That can count as reached while it was held, so start it again
+				_vehPositions = [];
+				_firstStop = _waypointCount;
+				_stopPos = waypointPosition [_crewGroup, _firstStop];
+			} else {
+				_vehPositions = [_stopPos] + _vehPositions;
+			};
+
 			{
 				private _wp = _crewGroup addWaypoint [_x, 0];
 				if (_forEachIndex == 0) then {

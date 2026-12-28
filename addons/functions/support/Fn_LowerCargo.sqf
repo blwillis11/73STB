@@ -25,12 +25,20 @@ private _direction = getDir _cargo;
 detach _cargo;
 _cargo setDir _direction;
 
+// Height above whatever is below it, other than the Pelican
+private _getHeight = {
+	private _pos = getPosASL _cargo;
+	private _hits = lineIntersectsSurfaces [_pos vectorAdd [0, 0, 0.5], _pos vectorAdd [0, 0, -100], _cargo, _carrier, true, 1];
+	private _ground = if (_hits isEqualTo []) then {getTerrainHeightASL _pos} else {((_hits select 0) select 0) select 2};
+	(_pos select 2) - (_ground max 0)
+};
+
 private _timeout = time + 20;
 private _lowest = 1e6;
 private _lastDrop = time;
 
 waitUntil {
-	private _height = (getPos _cargo) select 2;
+	private _height = call _getHeight;
 	if (_height < _lowest - 0.05) then {
 		_lowest = _height;
 		_lastDrop = time;
@@ -39,8 +47,26 @@ waitUntil {
 	_cargo setVectorUp [0, 0, 1];
 	_cargo setVelocity [0, 0, [-4, -1.5] select (_height < 3)];
 
+	// In the air the Pelican tends to sink onto the cargo, so have it climb slowly. In Air Assault it is held down instead
+	if (
+		alive _carrier
+		&& {!(_carrier getVariable ["STB73_CS_HoldDown", false])}
+		&& {_height > 0.2}
+		&& {_carrier distance _cargo < 30}
+	) then {
+		private _velocity = velocity _carrier;
+		if (_velocity select 2 < 1) then {
+			_velocity set [2, ((_velocity select 2) + 1) min 1];
+			_carrier setVelocity _velocity;
+		};
+	};
+
 	sleep 0.05;
-	isNull _cargo || {_height < 0.2} || {isTouchingGround _cargo} || {time - _lastDrop > 1} || {time > _timeout}
+	// touching something or hanging still higher up means the Pelican is in the way, not that it has landed
+	isNull _cargo
+	|| {_height < 0.2}
+	|| {_height < 1 && {isTouchingGround _cargo || {time - _lastDrop > 1}}}
+	|| {time > _timeout}
 };
 
 if (isNull _cargo) exitWith {};
@@ -50,12 +76,18 @@ _cargo setVectorUp (surfaceNormal (getPosWorld _cargo));
 _cargo setVelocity [0, 0, 0];
 
 // The Pelican above it can tip it over when it takes off, so hold it in place until the Pelican is gone
-if (isNull _carrier) exitWith {};
+if (isNull _carrier || {call _getHeight > 1}) exitWith {};
 
 // a vehicle needs some room to move on its suspension
 private _isVehicle = _cargo isKindOf "LandVehicle";
 private _maxShift = [0.03, 0.1] select _isVehicle;
 private _minUpright = [0.9995, 0.996] select _isVehicle; // cosine of about 2 and 5 degrees
+
+// a driver who sets off now would shake it back and forth
+private _driver = driver _cargo;
+if (!isNull _driver && {!isPlayer _driver}) then {
+	_driver disableAI "MOVE";
+};
 
 private _up = surfaceNormal (getPosWorld _cargo);
 private _front = vectorDir _cargo;
@@ -86,4 +118,8 @@ waitUntil {
 	|| {!alive _carrier}
 	|| {_carrier distance _cargo > 15}
 	|| {time > _timeout}
+};
+
+if (!isNull _driver) then {
+	_driver enableAI "MOVE";
 };
