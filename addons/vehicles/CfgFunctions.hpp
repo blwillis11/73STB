@@ -19,6 +19,7 @@ class CfgFunctions
             class packUp {};
             class soldierWork {};
             class stepIn {};
+            class stepBack {};
             class carryPath {};
             class showCarried {};
             class packLift {};

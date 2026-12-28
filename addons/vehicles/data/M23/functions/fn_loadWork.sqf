@@ -23,13 +23,15 @@ if (_loading) then { _args call STB73_M23_aceLoad; } else { _args call STB73_M23
     if (_inHands) then { ["STB73_M23_round", [_unit, _kind, _speed, _mortar]] call CBA_fnc_globalEvent; };
 
     [{ isNull (_this select 1) }, {
-        params ["", "", "_unit", "_start", "_time", "_loading", "_inHands", "_speed", "_id"];
+        params ["_mortar", "", "_unit", "_start", "_time", "_loading", "_inHands", "_speed", "_id"];
         private _finished = alive _unit && {CBA_missionTime - _start >= _time - 0.25};
         ["STB73_M23_roundEnd", [_unit, [0, 0.05] select _finished]] call CBA_fnc_globalEvent;
         // After dropping a round the soldier still ducks away from the barrel
         [{
-            params ["_unit", "_finished", "_id"];
-            if ((_unit getVariable ["STB73_M23_workId", 0]) == _id) then { [_unit, false, _finished] call STB73_M23_fnc_soldierWork; };
-        }, [_unit, _finished, _id], [0, 1.1 / _speed] select (_finished && _loading && _inHands)] call CBA_fnc_waitAndExecute;
+            params ["_unit", "_finished", "_id", "_mortar", "_inHands"];
+            if ((_unit getVariable ["STB73_M23_workId", 0]) != _id) exitWith {};
+            [_unit, false, _finished] call STB73_M23_fnc_soldierWork;
+            if (_finished && _inHands) then { [_unit, _mortar] call STB73_fnc_stepBack; };
+        }, [_unit, _finished, _id, _mortar, _inHands], [0, 1.1 / _speed] select (_finished && _loading && _inHands)] call CBA_fnc_waitAndExecute;
     }, [_mortar, _bar, _unit, CBA_missionTime, _time, _loading, _inHands, _speed, _id]] call CBA_fnc_waitUntilAndExecute;
 }, [_mortar, _unit, _loading], 1] call CBA_fnc_waitUntilAndExecute;

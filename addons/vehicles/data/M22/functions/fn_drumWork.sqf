@@ -38,7 +38,7 @@ if (_loading) then { _args call STB73_aceLoad; } else { _args call STB73_aceUnlo
     };
 
     [{ isNull (_this select 1) }, {
-        params ["_mortar", "", "_unit", "_start", "_time", "_loading"];
+        params ["_mortar", "", "_unit", "_start", "_time", "_loading", "_inHands"];
         private _finished = alive _unit && {CBA_missionTime - _start >= _time - 0.25};
         ["STB73_m22_drumEnd", [_unit, [0, 0.4] select _finished]] call CBA_fnc_globalEvent;
         if (!_finished) then { ["STB73_m22_soundStop", [_unit]] call CBA_fnc_globalEvent; };
@@ -47,5 +47,6 @@ if (_loading) then { _args call STB73_aceLoad; } else { _args call STB73_aceUnlo
             [{ if (alive _this) then { _this setVariable ["STB73_packing", false, true]; }; }, _mortar, [0, 0.5] select _finished] call CBA_fnc_waitAndExecute;
         };
         [_unit, false, _finished] call STB73_fnc_soldierWork;
-    }, [_mortar, _bar, _unit, CBA_missionTime, _time, _loading]] call CBA_fnc_waitUntilAndExecute;
+        if (_finished && _inHands) then { [_unit, _mortar] call STB73_fnc_stepBack; };
+    }, [_mortar, _bar, _unit, CBA_missionTime, _time, _loading, _inHands]] call CBA_fnc_waitUntilAndExecute;
 }, [_mortar, _unit, _loading], 1] call CBA_fnc_waitUntilAndExecute;
