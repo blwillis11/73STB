@@ -15,6 +15,7 @@ params ["_center", "_soldiers", ["_height", 3000], ["_spread", 18]];
 
 if (!isServer) exitWith {[]};
 
+remoteExecCall ["STB73_DropPod_fnc_preload", 0];
 private _pods = [];
 {
     private _soldier = _x;

@@ -119,6 +119,7 @@ _console setVariable ["STB73_DropPod_countdown", [CBA_missionTime + (_all get "c
     // Black while they change pods. They hang there in the dark at first, then see the ship and the ground until they are let go
     ["dark"] call _fnc_tell;
     sleep FADE;
+    remoteExecCall ["STB73_DropPod_fnc_preload", 0];
 
     // A new pod for each one that goes
     private _drops = [];
@@ -225,8 +226,17 @@ _console setVariable ["STB73_DropPod_countdown", [CBA_missionTime + (_all get "c
 
     sleep 3;
     _console setVariable ["STB73_DropPod_countdown", [], true];
-    sleep 25;
-    {deleteVehicle _x} forEach _vessel;
+    // Taking away something as big as a ship can stop the picture for a moment, so not while anyone is still in the air
+    private _latest = time + 120;
+    waitUntil {
+        sleep 1;
+        time > _latest || {_pods findIf {!isNull _x && {_x getVariable ["STB73_DropPod_falling", false]}} < 0}
+    };
+    sleep 20;
+    {
+        deleteVehicle _x;
+        sleep 0.5;
+    } forEach _vessel;
 
     // Used pods go away when nobody needs them any more
     private _minutes = _settings getOrDefault ["cleanUp", 10];

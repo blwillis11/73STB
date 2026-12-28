@@ -162,7 +162,7 @@ STB73_DropPod_fnc_rackSize = {
         } forEach _weapons;
         STB73_DropPod_racked pushBack [_pod, _weapons, _holders];
         [_pod, _holders] call STB73_DropPod_fnc_rackPlace;
-    } forEach (_near - _done);
+    } forEach ((_near - _done) select [0, 3]);     // a few at a time, or 28 pods that land together stop the picture
 
     // Pods can still settle a little after landing
     {[_x select 0, _x select 2] call STB73_DropPod_fnc_rackPlace} forEach STB73_DropPod_racked;
