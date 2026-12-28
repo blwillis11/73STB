@@ -10,13 +10,14 @@ if (!isServer || {isNull _pod} || {!(_pod getVariable ["STB73_DropPod_falling", 
 _pod setVariable ["STB73_DropPod_falling", false, true];
 _pod setVariable ["STB73_DropPod_sealed", false, true];
 
-// Tied to a spot on the ground, or it slides down slopes
+// Tied to a spot on the ground, or it slides down slopes. fn_loosen.sqf does it once the side pockets are out
 private _ground = _pod getVariable "STB73_DropPod_ground";
 private _direction = getDir _pod;
 private _anchor = createVehicle ["Land_HelipadEmpty_F", ASLToATL _ground, [], 0, "CAN_COLLIDE"];
 _anchor setPosASL _ground;
 _anchor setDir _direction;
-_pod attachTo [_anchor, [0, 0, 0]];
+_pod setVariable ["STB73_DropPod_anchor", _anchor];
+[_pod, 2.4] call STB73_DropPod_fnc_loosen;
 _pod setVariable ["STB73_DropPod_landed", true, true];
 
 private _crater = createVehicle ["CraterLong_small", ASLToATL _ground, [], 0, "CAN_COLLIDE"];
@@ -24,7 +25,7 @@ _crater setPosASL _ground;
 _pod setVariable ["STB73_DropPod_crater", _crater];
 _pod addEventHandler ["Deleted", {
     params ["_pod"];
-    deleteVehicle attachedTo _pod;
+    deleteVehicle (_pod getVariable ["STB73_DropPod_anchor", objNull]);
     deleteVehicle (_pod getVariable ["STB73_DropPod_crater", objNull]);
 }];
 

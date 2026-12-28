@@ -10,6 +10,7 @@ class CfgFunctions
 			class fall {};		// every machine: flies one pod and shows its smoke and sounds
 			class preload {};	// every machine: loads the loose parts before the first drop
 			class land {};		// server: the pod is down
+			class loosen {};	// server: a landed pod's doors and pockets move smoothly
 			class door {};		// server: open, close or blow the doors
 			class nextCamera {};	// one player: another picture on the right screen
 			class leaderCamera {postInit = 1;};	// every player: films the team leader for that screen

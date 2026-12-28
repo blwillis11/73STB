@@ -28,6 +28,7 @@ if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitW
         _door disableCollisionWith _pod;
         _door setVectorDirAndUp [vectorDir _pod, vectorUp _pod];
         _door setPosWorld (_pod modelToWorldVisualWorld [0, 0.24, 1.912]);
+        [_pod, 1.9] call STB73_DropPod_fnc_loosen;
         _pod animateSource ["main_door_hide", 1, true];
         _pod animateSource ["left_door_rotation", 1];
         _pod animateSource ["right_door_rotation", 1];
@@ -54,6 +55,7 @@ if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitW
 };
 
 private _open = parseNumber (_what != "close");
+[_pod, 1.9] call STB73_DropPod_fnc_loosen;
 _pod animateSource ["left_door_rotation", _open];
 _pod animateSource ["right_door_rotation", _open];
 _pod animateSource ["main_door_rotation", _open];
