@@ -65,7 +65,6 @@ class EventHandlers;
 #include "data\VT37X_moves.hpp"
 
 // configs go here
-#include "CfgEventHandlers.hpp"
 
 #include "CfgWeapons.hpp"
 #include "CfgVehicles.hpp"

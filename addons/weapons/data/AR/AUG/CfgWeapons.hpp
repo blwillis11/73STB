@@ -4,6 +4,8 @@
 #define AUG_SLOT_SIDE class PointerSlot: asdg_FrontSideRail { iconPosition[] = {0.0,0.45}; iconScale = 0.2; class compatibleItems: compatibleItems { STB73_acc_AUGA7_PEQ = 1; STB73_acc_AUGA7_PEQ_IR = 1; STB73_acc_AUGA7_PEQ_Light = 1; STB73_acc_AUGA7_Flashlight = 1; }; };
 #define AUG_SLOT_UNDER class UnderBarrelSlot: asdg_UnderSlot { iconPosition[] = {0.0,0.45}; iconScale = 0.2; class compatibleItems: compatibleItems { STB73_bipod_AUGA7_VGrip = 1; STB73_bipod_AUGA7_Handle = 1; STB73_bipod_AUGA7_M301 = 1; STB73_bipod_AUGA7_SCQS = 1; }; };
 #define AUG_HANDS(pose) handAnim[] = {"OFP2_ManSkeleton", QUOTE(z\73STB\addons\weapons\data\AR\AUG\anim\AugA7_##pose##_HandAnim.rtm)}; reloadAction = QUOTE(GestureReloadAugA7_##pose)
+// Suppressed shot on the normal sound class: for a rifle whose suppressor is part of the gun
+#define AUG_SUPPRESSED class StandardSound: StandardSound { soundSetShot[] = {"TCP_VKSup_Shot_SoundSet", "TCP_VKSup_tail_SoundSet", "TCP_VKSup_InteriorTail_SoundSet"}; };
 #define AUG_XTD(b) class XtdGearInfo { model = "STB73_ACE_AUGA7"; barrel = b; }
 
 class CfgWeapons
@@ -301,10 +303,11 @@ class CfgWeapons
             };
         };
     };
-    class STB73_arifle_AUGA7_SB: STB73_arifle_AUGA7
+    class STB73_arifle_AUGA7_SB: STB73_arifle_AUGA7 // suppressor built into the gun: always quiet, no flash, no muzzle slot
     {
         scope = 2;
         displayName = "[73] AUG A7 SB";
+        descriptionShort = "Assault rifle with integral suppressor<br/>Caliber: 6.8x51 mm";
         baseWeapon = "STB73_arifle_AUGA7_SB";
         model = "z\73STB\addons\weapons\data\AR\AUG\AugA7_SB.p3d";
         picture = "\z\73STB\addons\weapons\data\AR\AUG\ui\icon_AUGA7_SB_ca.paa";
@@ -320,21 +323,23 @@ class CfgWeapons
         initSpeed = __EVAL(-1 * (853 / DEFAULT_VELOCITY));
         dexterity = 1.9;
         inertia = 0.45;
+        selectionFireAnim = "";
+        fireLightDuration = 0;
+        fireLightIntensity = 0;
         class WeaponSlotsInfo
         {
             allowedSlots[] = {901};
-            mass = __EVAL(6.3 * 10);
+            mass = __EVAL(7 * 10);
             AUG_SLOT_COWS
-            AUG_SLOT_MUZZLE
         };
-        class Single: Single { dispersion = __EVAL(MOA(0.8)); };
-        class Single_Close_Optics: Single_Close_Optics { dispersion = __EVAL(MOA(0.8)); };
-        class Single_Medium_Optics: Single_Medium_Optics { dispersion = __EVAL(MOA(0.8)); };
-        class Single_Far_Optics: Single_Far_Optics { dispersion = __EVAL(MOA(0.8)); };
-        class FullAuto: FullAuto { dispersion = __EVAL(MOA(0.8)); };
-        class FullAuto_Close_Optics: FullAuto_Close_Optics { dispersion = __EVAL(MOA(0.8)); };
+        class Single: Single { AUG_SUPPRESSED dispersion = __EVAL(MOA(0.8)); };
+        class Single_Close_Optics: Single_Close_Optics { AUG_SUPPRESSED dispersion = __EVAL(MOA(0.8)); };
+        class Single_Medium_Optics: Single_Medium_Optics { AUG_SUPPRESSED dispersion = __EVAL(MOA(0.8)); };
+        class Single_Far_Optics: Single_Far_Optics { AUG_SUPPRESSED dispersion = __EVAL(MOA(0.8)); };
+        class FullAuto: FullAuto { AUG_SUPPRESSED dispersion = __EVAL(MOA(0.8)); };
+        class FullAuto_Close_Optics: FullAuto_Close_Optics { AUG_SUPPRESSED dispersion = __EVAL(MOA(0.8)); };
     };
-    class STB73_smg_AUGA7: STB73_arifle_AUGA7_SB // short barrel in 5x23 mm: M7 ammunition in an AUG magazine
+    class STB73_smg_AUGA7: STB73_arifle_AUGA7 // short barrel in 5x23 mm: M7 ammunition in an AUG magazine
     {
         displayName = "[73] AUG A7 SMG";
         descriptionShort = "Submachine gun<br/>Caliber: 5x23 mm Caseless";
@@ -342,6 +347,11 @@ class CfgWeapons
         model = "z\73STB\addons\weapons\data\AR\AUG\AugA7_SMG.p3d";
         picture = "\z\73STB\addons\weapons\data\AR\AUG\ui\icon_AUGA7_SMG_ca.paa";
         pictureWire = "\z\73STB\addons\weapons\data\AR\AUG\ui\icon_AUGA7_SMG_w_ca.paa";
+        hiddenSelectionsTextures[] = {"z\73STB\addons\weapons\data\AR\AUG\camo\AugA7_SB_CO.paa"};
+        hiddenSelectionsMaterials[] = {"z\73STB\addons\weapons\data\AR\AUG\camo\AUG7_SB_01.rvmat"};
+        handAnim[] = {"OFP2_ManSkeleton", "z\73STB\addons\weapons\data\AR\AUG\anim\AugA7_SB_HandAnim.rtm"};
+        class TCP_weaponTypes {};
+        ACE_barrelLength = 368;
         reloadAction = "GestureReloadAugA7_SMG"; // short barrel hold, magazine runs straight down out of the well adapter
         magazines[] = {"STB73_60Rnd_5x23_AUG_Mag"};
         magazineWell[] = {"STB73_60Rnd_5x23_AUG_MagWell"};
@@ -352,6 +362,14 @@ class CfgWeapons
         recoil = "recoil_smg_05";
         dexterity = 2;
         inertia = 0.4;
+
+        class WeaponSlotsInfo
+        {
+            allowedSlots[] = {901};
+            mass = __EVAL(6.3 * 10);
+            AUG_SLOT_COWS
+            AUG_SLOT_MUZZLE
+        };
         class Single: Single
         {
             class StandardSound: StandardSound { soundSetShot[] = {"TCP_M7_Shot_SoundSet", "TCP_M7_tail_SoundSet", "TCP_M7_InteriorTail_SoundSet"}; };

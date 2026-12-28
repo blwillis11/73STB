@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Main menu background that fades through the unit's pictures.
+- Captions, unit name and progress bar on the loading screens.
+- HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
+
+### Changed
+
+- New splash screen, title and Join Server button, in the style of 73stb.com.
+- TCP's own main menu is off by default, so ours shows. It can be switched on in Addon Options.
+- The trait selector is one screen in the style of the unit website. It marks the trait you have and shows the trait log beside the choices.
+- AUG A7 SB: the suppressor is built into the rifle. It is always suppressed, has no muzzle flash and no muzzle slot.
+- AUG A7 with the full length barrel, including the top handle and launcher versions: the bottom rail ends at the front of the handguard.
+- AUG A7 underbarrel handle: sits further back, flush with the shorter bottom rail.
+
+### Fixed
+
+- "Script not found" box when the game starts.
+- "No entry" error boxes on the main menu, from our own addons and from Age of Reclamation and Naval Special Weapons.
+- Creed of Phaelia backpacks and BR55HBs, which were built on items that don't exist. They now use the matching TCP and Naval Special Weapons ones.
+- OPTRE, First Contact and Age of Reclamation vehicles (Vipers, Banshees, Phantoms, Scarabs and others) get back their own radar and other sensors, which our mod had blanked.
+- Black gap between the splash screens and dark strip on the map loading screens.
+- Trait log entries getting lost when two players choose a trait at the same time.
+- Navy dress uniform cuffs: officers have the gold star above their stripes, warrant officers the crossed anchors.
+- AUG A7: iron sights no longer run into the eye when firing.
+- AUG A7: the left hand rests on the gun when holding and reloading, instead of sinking into it.
+- AUG A7: the left elbow no longer swings up beside the head halfway through a prone reload.
+- AUG A7: no more dark triangles above the trigger and on top of the grip, or stripes on the block in front of the magazine.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added

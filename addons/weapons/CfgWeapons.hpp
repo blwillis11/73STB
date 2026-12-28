@@ -1,6 +1,9 @@
 class CfgWeapons {
-    class Single;
-    class TCP_launch_M301;
+    class TCP_GrenadeLauncher_Base;
+    class TCP_launch_M301: TCP_GrenadeLauncher_Base
+    {
+        class Single; // only in here: directly in CfgWeapons, Arma reads it as a weapon and shows an error box
+    };
 	class STB73_launch_M301: TCP_launch_M301
 	{
 		author=AUTHOR;

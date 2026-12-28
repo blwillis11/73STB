@@ -24,11 +24,6 @@ class CfgVehicles
     VEH_TSHIRT_CLASS(SrLeader)
     VEH_TSHIRT_CLASS(Cadre)
 
-	class ItemInfo;
-	class UniformItem;
-    class OPTRE_Rucksack;
-    class TCP_equipmentTypes;
-
     //*****************************************************************************************************************************\\	
     class OPTRE_UNSC_Rucksack;
     class STB73_Rucksack_invis: OPTRE_UNSC_Rucksack
@@ -65,4 +60,15 @@ class CfgVehicles
             Role = "Invis RTO";
         };
     };
+
+    // Age of Reclamation leaves six empty classes here, such as "class Turrets;". Arma reads them as vehicles and shows a
+    // "No entry" box at the main menu. All has every value Arma looks for, and scope 0 keeps them out of the editor.
+    // Keep these last, so nothing above can inherit from them.
+    class All;
+    class EventHandlers: All {scope=0;};
+    class Turrets: All {scope=0;};
+    class MainTurret: All {scope=0;};
+    class CopilotTurret: All {scope=0;};
+    class CargoTurret: All {scope=0;};
+    class ViewOptics: All {scope=0;};
 };
