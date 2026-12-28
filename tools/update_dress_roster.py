@@ -34,7 +34,7 @@ def fetch_members(url, key):
     members = []
     while True:
         query = urllib.parse.urlencode({
-            "select": "id,name,status,awards(name)",
+            "select": "id,name,status,awards(name,times_awarded)",
             "status": "not.in.(Discharged,Retired)",
             "order": "id",
             "limit": PAGE,
@@ -87,15 +87,21 @@ def build(members, classes):
         name = f"{initial}. {last}" if initial else last
         if shared:
             warnings.append(f"{held[0]['name']} shares a last name, their TCP name needs the initial: {name}")
-        names = {a["name"] for a in held[0]["awards"]}
+        # The same award can be on file more than once, and each entry has its own count
+        names, times = set(), {}
+        for award in held[0]["awards"]:
+            names.add(award["name"])
+            times[award["name"].lower()] = times.get(award["name"].lower(), 0) + (award.get("times_awarded") or 1)
         for missing in sorted(n for n in names if n.lower() not in classes):
             warnings.append(f"{held[0]['name']}: \"{missing}\" is not in awards.hpp, its ribbon will not show.")
         worn = {n.lower() for n in names}
         awards = [cls for award, cls in classes.items() if award in worn]
+        counts = [times[award] for award in classes if award in worn]
         if awards:
             listed = ", ".join(f'"{a}"' for a in awards)
+            repeats = f"    times[] = {{{', '.join(map(str, counts))}}};\n" if max(counts) > 1 else ""
             flag = "    shared = 1;\n" if shared else ""
-            entries.append(f'class Web_{len(entries) + 1} {{\n    name = "{name}";\n{flag}    awards[] = {{{listed}}};\n}};\n')
+            entries.append(f'class Web_{len(entries) + 1} {{\n    name = "{name}";\n{flag}    awards[] = {{{listed}}};\n{repeats}}};\n')
 
     head = "// Made by tools/update_dress_roster.py from the website. Do not edit, the next run replaces it.\n"
     return head + "".join(entries), len(entries), warnings

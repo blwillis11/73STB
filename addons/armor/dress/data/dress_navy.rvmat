@@ -24,7 +24,7 @@ class Stage1
 };
 class Stage2
 {
-	texture = "z\73STB\addons\armor\dress\data\dress_cloth_dt.paa";
+	texture = "z\73STB\addons\armor\dress\data\dress_cloth_light_dt.paa";
 	uvSource = "tex";
 	class uvTransform
 	{

@@ -1,17 +1,23 @@
 // Rank art for the dress uniform: branch and pay grade, named as in CfgTCPRanks.
-// Officer pins are the same for every branch. A rank that is not listed here uses the white TCP art.
+// Officer pins are the same for every branch and lie on the shoulder straps, with their top to the neck. A rank that is not listed here uses the white TCP art.
 class Ranks {
     class Officer {
+        // The leaves (O4 and O5) are TCP's own, read from TCP
         O1 = "z\73STB\addons\armor\dress\data\ranks\o1_ca.paa";
         O2 = "z\73STB\addons\armor\dress\data\ranks\o2_ca.paa";
         O3 = "z\73STB\addons\armor\dress\data\ranks\o3_ca.paa";
-        O4 = "z\73STB\addons\armor\dress\data\ranks\o4_ca.paa";
-        O5 = "z\73STB\addons\armor\dress\data\ranks\o5_ca.paa";
+        O4 = "\TCP\Data\Decals\Ranks\UNICOM\White\rank_O4_CA.paa";
+        O5 = "\TCP\Data\Decals\Ranks\UNICOM\White\rank_O5_CA.paa";
         O6 = "z\73STB\addons\armor\dress\data\ranks\o6_ca.paa";
         O7 = "z\73STB\addons\armor\dress\data\ranks\o7_ca.paa";
         O8 = "z\73STB\addons\armor\dress\data\ranks\o8_ca.paa";
         O9 = "z\73STB\addons\armor\dress\data\ranks\o9_ca.paa";
         O10 = "z\73STB\addons\armor\dress\data\ranks\o10_ca.paa";
+        W1 = "z\73STB\addons\armor\dress\data\ranks\w1_ca.paa";
+        W2 = "z\73STB\addons\armor\dress\data\ranks\w2_ca.paa";
+        W3 = "z\73STB\addons\armor\dress\data\ranks\w3_ca.paa";
+        W4 = "z\73STB\addons\armor\dress\data\ranks\w4_ca.paa";
+        W5 = "z\73STB\addons\armor\dress\data\ranks\w5_ca.paa";
     };
     class UNSC_MC {
         E2 = "z\73STB\addons\armor\dress\data\ranks\pfc_ca.paa";
@@ -95,10 +101,35 @@ class RanksCollar {
     O8 = "z\73STB\addons\armor\dress\data\ranks\o8_collar_ca.paa";
     O9 = "z\73STB\addons\armor\dress\data\ranks\o9_collar_ca.paa";
     O10 = "z\73STB\addons\armor\dress\data\ranks\o10_collar_ca.paa";
+    W1 = "z\73STB\addons\armor\dress\data\ranks\w1_collar_ca.paa";
+    W2 = "z\73STB\addons\armor\dress\data\ranks\w2_collar_ca.paa";
+    W3 = "z\73STB\addons\armor\dress\data\ranks\w3_collar_ca.paa";
+    W4 = "z\73STB\addons\armor\dress\data\ranks\w4_collar_ca.paa";
+    W5 = "z\73STB\addons\armor\dress\data\ranks\w5_collar_ca.paa";
+};
+
+// Shoulder board insignia for the Navy jacket, as shown on war.gov/Resources/Insignias but without anchors.
+// A picture covers the whole board, the white cloth shows where it is clear
+class RanksBoard {
+    O1 = "z\73STB\addons\armor\dress\data\ranks\o1_board_ca.paa";
+    O2 = "z\73STB\addons\armor\dress\data\ranks\o2_board_ca.paa";
+    O3 = "z\73STB\addons\armor\dress\data\ranks\o3_board_ca.paa";
+    O4 = "z\73STB\addons\armor\dress\data\ranks\o4_board_ca.paa";
+    O5 = "z\73STB\addons\armor\dress\data\ranks\o5_board_ca.paa";
+    O6 = "z\73STB\addons\armor\dress\data\ranks\o6_board_ca.paa";
+    O7 = "z\73STB\addons\armor\dress\data\ranks\o7_board_ca.paa";
+    O8 = "z\73STB\addons\armor\dress\data\ranks\o8_board_ca.paa";
+    O9 = "z\73STB\addons\armor\dress\data\ranks\o9_board_ca.paa";
+    O10 = "z\73STB\addons\armor\dress\data\ranks\o10_board_ca.paa";
+    W1 = "z\73STB\addons\armor\dress\data\ranks\w1_board_ca.paa";
+    W2 = "z\73STB\addons\armor\dress\data\ranks\w2_board_ca.paa";
+    W3 = "z\73STB\addons\armor\dress\data\ranks\w3_board_ca.paa";
+    W4 = "z\73STB\addons\armor\dress\data\ranks\w4_board_ca.paa";
+    W5 = "z\73STB\addons\armor\dress\data\ranks\w5_board_ca.paa";
 };
 
 // Gold sleeve stripes on the Navy jacket, as in the US Navy uniform regulations (NAVPERS 15665, articles 4101 and 4102):
-// officers have the line star above the stripes, warrant officers crossed anchors (the settings hold no specialty to pick from).
+// officers have the line star above the stripes. No anchors, they stand for a specialty and not for a rank.
 // Only commissioned and warrant officers wear them
 class CuffStripes {
     O1 = "z\73STB\addons\armor\dress\data\ranks\o1_cuff_ca.paa";
