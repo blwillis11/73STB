@@ -20,7 +20,7 @@ private _pods = [];
 {
     private _soldier = _x;
     private _wanted = [_center, _forEachIndex, count _soldiers, _spread] call STB73_DropPod_fnc_spotFor;
-    private _place = [_wanted, _pods apply {_x getVariable "STB73_DropPod_ground"}] call STB73_DropPod_fnc_placeFor;
+    private _place = [_wanted] call STB73_DropPod_fnc_placeFor;
 
     // Staggered, so they come down one after another
     private _start = +_place;

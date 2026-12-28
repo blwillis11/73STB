@@ -112,7 +112,7 @@ _console setVariable ["STB73_DropPod_countdown", [CBA_missionTime + (_all get "c
         private _pod = _x;
         (_groups select (_groups findIf {_pod in (_x select 1)})) params ["_where", "_together"];
         private _wanted = [_where, _together find _pod, count _together, _all get "spread"] call STB73_DropPod_fnc_spotFor;
-        _places pushBack ([_wanted, _places] call STB73_DropPod_fnc_placeFor);
+        _places pushBack ([_wanted] call STB73_DropPod_fnc_placeFor);
     } forEach _pods;
     sleep DOORS;
 
