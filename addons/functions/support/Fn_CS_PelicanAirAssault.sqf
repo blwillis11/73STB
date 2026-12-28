@@ -403,8 +403,12 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 				[_handle] call CBA_fnc_removePerFrameHandler;
 			};
 			private _sinking = (velocity _pelican) select 2;
-			// come down slowly from higher up, near the ground only stop it from climbing
-			_sinking = if ((getPos _pelican) select 2 > 2) then {-1} else {(_sinking min 0) max -1};
+			// slow down to 1 m/s from higher up, near the ground only stop it from climbing
+			_sinking = if ((getPos _pelican) select 2 > 2) then {
+				(_sinking + 10 * diag_deltaTime) min -1
+			} else {
+				(_sinking min 0) max -1
+			};
 
 			// It rests on air more than on its gear, so nothing else stops the pilot from turning it around
 			private _spin = angularVelocityModelSpace _pelican;
@@ -425,14 +429,14 @@ private _pad = createVehicle ["Land_HelipadEmpty_F", [_posFinal select 0, _posFi
 	private _landed = -1; // when it first came down low enough, -1 before that
 
 	waitUntil {
-		sleep 0.5;
+		sleep ([0.5, 0.1] select (_landed < 0)); // it can sink several meters in half a second
 		if (call _isLost) exitWith {true};
 
 		private _height = (getPos _pelican) select 2;
 
 		if (_landed < 0) then {
-			// after a minute settle for a little higher, in case the ground is too rough to get lower
-			private _isDown = isTouchingGround _pelican || {_height < ([3, 5] select (time - _arrived > 60))};
+			// Let go of the vehicle before the Pelican is on the ground, or it gets stuck under the tail
+			private _isDown = isTouchingGround _pelican || {_height < 6};
 
 			if (_isDown && {abs (speed _pelican) < 10}) then {
 				_landed = time;
