@@ -308,7 +308,7 @@ def main():
         for v in read(a.vests): P, T = v['pts'][:, :3].astype(float), tris(v['F']); S.append(sample(P, T)); VP.append(P); VW.append(weights(v)); show = show or (P, T)
         bones = {b for w in VW for b in w if b in BONES}
         vest = dict(tree=Tree(np.concatenate(VP)), W={b: np.concatenate([w.get(b, np.zeros(len(p))) for w, p in zip(VW, VP)]) for b in bones})
-        vest['arm'] = sum(vest['W'].get(b, 0) for b in ARM)
+        vest['arm'] = sum(vest['W'].get(b, 0) for b in ARM) + np.zeros(len(vest['tree'].data))
         solid = Solid(np.concatenate(S), lo, hi)
         for l in lods:
             if len(l['pts']): fit(l, solid, vest, a.clear * (.4 if shadow(l) else 1), a.reach)   # shadow sits a little inside
