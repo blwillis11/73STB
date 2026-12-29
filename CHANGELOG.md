@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The Hannibal Weapon Systems mod is required now.
+- The AUG A7's launcher and shotgun take the 73rd's 40 mm and 12 gauge shells on top of Hannibal's own.
+
 ### Removed
 
-- AUG A7 and HVAP-1, with their attachments, 6.8x51 mm, .45 ACP and 5x23 mm AUG magazines. They are in the Hannibal Weapon Systems mod now, under new item names. The ammo pallet no longer holds HVAP-1s.
+- AUG A7 and HVAP-1, with their attachments, 6.8x51 mm, .45 ACP and 5x23 mm AUG magazines. They are in the Hannibal Weapon Systems mod now, under new item names.
 - FV-37 Jackdaw, all versions, with its key binds. It is in the Hannibal Weapon Systems mod now, under new item names.
 
 ## [1.5.1] - 2026-12-28
