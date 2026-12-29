@@ -12,6 +12,7 @@ With --helmet the hood is widened in the same way until it clears those helmets,
 it the hood stays as it is. Vests can be left out to change only the hood.
 --draped is for a cloak that tools/drape_cloak.py has laid on the vest: it is only moved by up to --reach. The number,
 0 to 1, says how much it takes over the vest's weights where it rests on it. Which works best depends on the vest.
+With --body character.p3d it also takes them over from the wearer, for vests that leave the upper arm bare.
 """
 import argparse, struct, sys
 import numpy as np
@@ -302,7 +303,7 @@ def draw(items, view, W=620, c=(0, .47, .03), s=.98, up=0):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='*'); a.add_argument('--helmet', nargs='+', default=[]); a.add_argument('--helmet-clear', type=float, default=.007)
-    a.add_argument('--png'); a.add_argument('--clear', type=float, default=.010); a.add_argument('--reach', type=float, default=.14); a.add_argument('--draped', type=float); a = a.parse_args()
+    a.add_argument('--png'); a.add_argument('--clear', type=float, default=.010); a.add_argument('--reach', type=float, default=.14); a.add_argument('--draped', type=float); a.add_argument('--body'); a = a.parse_args()
     head, lods = load(a.cloak); before = [(l['pts'][:, :3].astype(float).copy(), tris(l['F'])) for l in lods]
     allp = np.concatenate([l['pts'][:, :3] for l in lods if len(l['pts'])]); lo, hi = allp.min(0) - a.reach - .03, allp.max(0) + a.reach + .03
     show = None; shadow = lambda l: 9999 < l['res'] < 20000
@@ -310,6 +311,9 @@ def main():
     if a.vests:
         S, VP, VW = [], [], []
         for v in read(a.vests): P, T = v['pts'][:, :3].astype(float), tris(v['F']); S.append(sample(P, T)); VP.append(P); VW.append(weights(v)); show = show or (P, T)
+        for l in read([a.body] if a.body else []):                                        # points spread over the wearer, only for the weights
+            P, T, w = l['pts'][:, :3].astype(float), tris(l['F']), weights(l); w = {b: w[b] for b in w if b in BONES}; T = T[(sum(w.values()) > .5)[T].all(1)]
+            b = np.array([[5 - i - j, i, j] for i in range(6) for j in range(6 - i)]) / 5; over = lambda A: np.einsum('kc,fc...->fk...', b, A[T]).reshape(-1, *A.shape[1:]); VP.append(over(P)); VW.append({n: over(x) for n, x in w.items()})
         bones = {b for w in VW for b in w if b in BONES}
         vest = dict(tree=Tree(np.concatenate(VP)), W={b: np.concatenate([w.get(b, np.zeros(len(p))) for w, p in zip(VW, VP)]) for b in bones})
         vest['arm'] = sum(vest['W'].get(b, 0) for b in ARM) + np.zeros(len(vest['tree'].data))

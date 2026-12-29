@@ -10,7 +10,7 @@ Each run writes the sheet next to the cloak (out.npz). With --below only the hoo
 lies as in that other run, so two hoods can share one pair of shoulders. --sheet out.npz skips the simulation and uses that result.
 
 Used for the cloaks in this repo (clearance in m, other options, --draped of the second command):
-    None .022 --hold 0 --low .2, 1       Light .022 --hold 0 --low .2, 1    Pads .033, .5         ODST .032, .5
+    None and Light .022 --hold 0 --low .2 --body-clear .032, .7 --body character.p3d     Pads .033, .5     ODST .032, .5
     Sharpshooter .028, 1                 Breacher .028, 1                   one-size .022, 1      A_BaseSec .042 --extra .06, 1
 """
 import argparse
@@ -108,13 +108,13 @@ def follow(P, X0, X1, T, keep=.02):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='+'); a.add_argument('--helmet', nargs='+', required=True); a.add_argument('--clear', type=float, default=.016); a.add_argument('--helmet-clear', type=float, default=.007)
-    a.add_argument('--body', required=True); a.add_argument('--below'); a.add_argument('--sheet'); a.add_argument('--hold', type=float, default=.03); a.add_argument('--extra', type=float, default=.05); a.add_argument('--bend', type=float, default=.2); a.add_argument('--low', type=float, default=.6); a = a.parse_args(); head, lods = f.load(a.cloak); l = lods[0]
+    a.add_argument('--body', required=True); a.add_argument('--body-clear', type=float, default=.004); a.add_argument('--below'); a.add_argument('--sheet'); a.add_argument('--hold', type=float, default=.03); a.add_argument('--extra', type=float, default=.05); a.add_argument('--bend', type=float, default=.2); a.add_argument('--low', type=float, default=.6); a = a.parse_args(); head, lods = f.load(a.cloak); l = lods[0]
     fine = lambda p: min(f.load(p)[1], key=lambda l: l['res']); solid = lambda ps, s: np.concatenate([f.sample(v['pts'][:, :3].astype(float), f.tris(v['F']), s) for v in map(fine, ps)]); SV, SHm = solid(a.vests, .0025), solid(a.helmet, .002)
     X0, T, ids = sheet(l, l['pts'][:, :3].astype(float)); lo, hi = X0.min(0) - .12, X0.max(0) + .06; W = f.weights(l); P = l['pts'][:, :3].astype(float); near = Tree(P).query(X0)[1]
     lay = f.outward(P, f.tris(l['F']), W)[1]; pc = f.pieces(P, f.tris(l['F'])); th = np.minimum(Tree(P[(lay == 0) & (pc == 0)]).query(X0)[0], .012)
     stiff = f.ride(P, pc)[3]; dc = Tree(P[stiff]).query(X0)[0]; pin = np.clip((dc - .02) / .04, 0, 1); hd = np.clip((X0[:, 1] - .56) / .08, 0, 1)
     E, _, rim = links(T); soft = np.full(len(X0), .0002); end = rim[np.abs(X0[rim, 0]) > .3]; soft = np.maximum(soft, a.hold * np.clip(1 - Tree(X0[end]).query(X0)[0] / .07, 0, 1)) if len(end) else soft
-    solids = [(Field(f.sample(*body(a.body), .0025), lo, hi), .004 + th), (Field(SV, lo, hi), np.where(dc < .06, .004, a.clear) + th), (Field(SHm, lo, hi, h=.003), a.helmet_clear + th)]
+    solids = [(Field(f.sample(*body(a.body), .0025), lo, hi), np.where(dc < .06, .004, a.body_clear) + th), (Field(SV, lo, hi), np.where(dc < .06, .004, a.clear) + th), (Field(SHm, lo, hi, h=.003), a.helmet_clear + th)]
     start = X0
     if a.below: B = np.load(a.below)['X1']; start = B + (X0 - B) * hd[:, None]; pin = pin * hd
     X1 = np.load(a.sheet)['X1'] if a.sheet else simulate(X0, T, solids, pin, soft, a.extra * (a.low + (1 - a.low) * hd), a.bend, start)
