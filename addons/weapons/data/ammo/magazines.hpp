@@ -476,36 +476,6 @@ class STB73_60Rnd_5x23Caseless_FMJ_Mag_Tracer_IR: STB73_60Rnd_5x23Caseless_FMJ_M
     ammo="STB73_5x23_Caseless_Tracer_IR";
 };
 
-// 5x23mm in an AUG A7 magazine, for the AUG A7 SMG
-
-class STB73_60Rnd_5x23_AUG_Mag: STB73_60Rnd_5x23Caseless_FMJ_Mag{
-    displayName="[73] 60Rnd 5x23mm FMJ AUG Magazine";
-    picture="\z\73STB\addons\weapons\data\ammo\5x23\data\mag_aug_5x23_icon.paa";
-    model="\z\73STB\addons\weapons\data\ammo\5x23\item_aug_5x23_60Rnd.p3d";
-    modelSpecial="\z\73STB\addons\weapons\data\ammo\5x23\mag_aug_5x23_60Rnd.p3d";
-};
-class STB73_60Rnd_5x23_AUG_NARQ_Mag: STB73_60Rnd_5x23_AUG_Mag{
-    displayName="[73] 60Rnd 5x23mm NARQ AUG Magazine";
-    displayNameShort="NARQ";
-    picture="\z\73STB\addons\weapons\data\ammo\5x23\data\mag_aug_5x23_NARQ_icon.paa";
-    ammo="STB73_5x23_Caseless_NARQ";
-};
-
-// .45 ACP magazines
-
-class 30Rnd_45ACP_Mag_SMG_01;
-
-class STB73_32Rnd_45ACP_Mag: 30Rnd_45ACP_Mag_SMG_01
-{
-    author=AUTHOR;
-    scope=2;
-    displayName="[73] 32Rnd .45 ACP Magazine";
-    descriptionShort="Caliber: .45 ACP<br/>Rounds: 32<br/>Used in: HVAP-1";
-    model="\z\73STB\addons\weapons\data\AR\HVAP1\HVAP1_mag.p3d"; // on the ground
-    ammo="STB73_B_45ACP_Ball";
-    count=32;
-};
-
 // 14.5x114mm magazines
 
 class NSWep_M232_145x114x4_APFSDS;

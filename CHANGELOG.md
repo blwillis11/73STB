@@ -7,15 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
+### Changed
 
-- Drop pod (SOEIV): a one-man pod in the style of Halo 3, modeled by Yngvar. The doors open or blow off, reentry flames burn and an air brake folds out above it on the way down, and stored weapons show on its racks. Placed pods stand with their doors open, unless they are locked. After landing the side pockets slide out with a gun and magazines for the weapons you carry. It can be placed in Eden and Zeus.
-- Drop pod: the cockpit screens show live values, such as your group, the landing spot, spotted enemies, your weapon and the time to landing, plus your own face and the view outside or your team leader.
-- Drop Pod Console module: makes any object the console of linked drop pods. Its menu shows who sits in which pod and sets the landing spot, ship (Frigate, Corvette or none), height, spread and countdown. The linked pods stay for the next drop, and up to six named pod bays can each land somewhere else.
-- Drop pod: made for up to 28 people in one launch. Big drops land in several rings, trails and flames get lighter with the number of pods, and craters go away with their pods. Pods sent by script are removed after 10 minutes, or never with 0 as the fifth value.
-- M22 Hooligan: a 60 mm mortar with a five-round drum for HE, smoke or illumination. It is carried on the back, set up and packed with ACE, and can be fired from the shoulder.
-- M23 Gurrier: a 60 mm single-shot mortar, loaded at the muzzle one round at a time. It folds up to be carried on the back.
-- Supply boxes for both mortars, under Crates in Eden and Zeus. The mortars are under Artillery.
+- The Hannibal Weapon Systems mod is required now.
+- The AUG A7's launcher and shotgun take the 73rd's 40 mm and 12 gauge shells on top of Hannibal's own.
+
+### Removed
+
+- AUG A7 and HVAP-1, with their attachments, 6.8x51 mm, .45 ACP and 5x23 mm AUG magazines. They are in the Hannibal Weapon Systems mod now, under new item names.
+- FV-37 Jackdaw, all versions, with its key binds. It is in the Hannibal Weapon Systems mod now, under new item names.
 
 ## [1.5.1] - 2026-12-28
 

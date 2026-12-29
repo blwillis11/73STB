@@ -15,23 +15,4 @@ class CfgWeapons
 			mass=25;
 		};
 	};
-    #include "data\VT37X_weapon.hpp"
-
-    class CannonCore;
-    class mortar_82mm: CannonCore
-    {
-        class Single1;
-        class Single2;
-        class Single3;
-        class Burst1;
-        class Burst2;
-        class Burst3;
-    };
-    class Launcher;
-    class Launcher_Base_F: Launcher
-    {
-        class WeaponSlotsInfo;
-    };
-    #include "data\M22\weapons.hpp"
-    #include "data\M23\weapons.hpp"
 };

@@ -145,13 +145,6 @@ class STB73_5x23_Caseless_NARQ_Tracer:STB73_5x23_Caseless_NARQ
     model="\A3\Weapons_f\Data\bullettracer\tracer_green";
 };
 
-// .45 ACP, vanilla damage
-
-class B_45ACP_Ball;
-class STB73_B_45ACP_Ball: B_45ACP_Ball
-{
-};
-
 // 12.7x40mm
 
 class TCP_B_127x30_Ball;

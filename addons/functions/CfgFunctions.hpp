@@ -75,21 +75,6 @@ class CfgFunctions{
             class EngageForwardThruster { file = "z\73STB\addons\functions\thrusters\fn_EngageForwardThruster.sqf"; description = "Thrusters - engage forward thruster"; };
             
         };
-        class VT37X
-        {
-            file = "z\73STB\addons\functions\vt37x";
-            class VtolModeSwap { file = "z\73STB\addons\functions\vt37x\fn_VtolModeSwap.sqf"; description = "VTOL - swap hover and forward flight"; };
-            class SightLock { file = "z\73STB\addons\functions\vt37x\fn_SightLock.sqf"; description = "Gunner - lock sight on a spot"; };
-            class VT37XDisplays { file = "z\73STB\addons\functions\vt37x\fn_VT37XDisplays.sqf"; description = "VT-37X - live cockpit screens"; };
-            class VT37XStore { file = "z\73STB\addons\functions\vt37x\fn_VT37XStore.sqf"; description = "VT-37X - stores leave from their own rack"; };
-            class HoverAssist { file = "z\73STB\addons\functions\vt37x\fn_HoverAssist.sqf"; description = "VT-37X - steady nose in hover"; };
-            class VT37XAirbrakes { file = "z\73STB\addons\functions\vt37x\fn_VT37XAirbrakes.sqf"; description = "VT-37X - air brakes down to a standstill in hover"; };
-            class VT37XJammer { file = "z\73STB\addons\functions\vt37x\fn_VT37XJammer.sqf"; description = "VT-37X EW - jammer pods"; };
-            class VT37XJammerToggle { file = "z\73STB\addons\functions\vt37x\fn_VT37XJammerToggle.sqf"; description = "VT-37X EW - jammer on or off"; };
-            class LiftFan { file = "z\73STB\addons\functions\vt37x\fn_LiftFan.sqf"; description = "VT-37X - lift fan"; };
-            class VT37XEject { file = "z\73STB\addons\functions\vt37x\fn_VT37XEject.sqf"; description = "VT-37X - ejection"; };
-            class VT37XEjectSeat { file = "z\73STB\addons\functions\vt37x\fn_VT37XEjectSeat.sqf"; description = "VT-37X - one ejection seat"; };
-        };
         class Jumpack
         {
             file = "z\73STB\addons\functions\jumpack";
@@ -115,34 +100,6 @@ class CfgFunctions{
         };
         class Weapons
         {
-            class augCounterInit
-            {
-                description = "AUG A7 - top handle ammo counter and compass";
-                file = "z\73STB\addons\functions\weapons\fn_augCounterInit.sqf";
-            };
-            class augReadoutInit
-            {
-                description = "AUG A7 - ammo and range shown in the sights";
-                file = "z\73STB\addons\functions\weapons\fn_augReadoutInit.sqf";
-            };
-            class arsenalLauncherMags
-            {
-                description = "ACE Arsenal - launcher magazines for swapped weapon classes";
-                file = "z\73STB\addons\functions\weapons\fn_arsenalLauncherMags.sqf";
-                postInit = 1;
-            };
-            class weaponTypeLoadout
-            {
-                description = "Weapons - matches the weapon class to its attachments after a loadout is applied";
-                file = "z\73STB\addons\functions\weapons\fn_weaponTypeLoadout.sqf";
-                postInit = 1;
-            };
-            class opticModeItem
-            {
-                description = "Optics - changes the item with the optics mode (flip aside magnifier)";
-                file = "z\73STB\addons\functions\weapons\fn_opticModeItem.sqf";
-                postInit = 1;
-            };
             file="z\73STB\addons\functions\weapons";
             class Init_wep
             {
@@ -175,15 +132,6 @@ class CfgFunctions{
         class MenuFunctions
         {
             class HEVRoom { description = "Menus - HEV room menu"; file = "z\73STB\addons\functions\menufunctions\Fn_HEVRoom.sqf"; };
-        };
-    };
-    class TCP
-    {
-        class Weapons { 
-            class weaponTypeChange { 
-                description = "TCP - weapon type change"; 
-                file = "z\73STB\addons\functions\weapons\fn_weaponTypeChange.sqf"; 
-            };
         };
     };
 };
