@@ -22,8 +22,9 @@ class cfgGlasses
         hoa_sling_slingWithHelmet = 0;
 	};
 
-	// One cloak shape per M43/D armor type. TCP_fnc_equipmentTypeChange swaps the worn cloak to
-	// baseEquipment + "_" + type when the vest changes; any other vest gets STB73_ReconCloak, which clears them all.
+	// One cloak shape per armor type of the M43/D and M43/A vests, the 73rd's and TCP's. TCP_fnc_equipmentTypeChange
+	// swaps the worn cloak to baseEquipment + "_" + type when the vest changes; any other vest gets STB73_ReconCloak,
+	// which clears them all. A vest must match one type only, TCP joins the names of all that match.
 	// To turn the cloak on, set scope = 2 here. The shapes below stay at 1, so they never show in an arsenal.
 	class STB73_ReconCloak : None
 	{
@@ -40,17 +41,36 @@ class cfgGlasses
 			{
 				class None
 				{
-					indirectCompatibility = 1; // direct children only: every M43/D comes from this class
+					indirectCompatibility = 1; // direct children only: all the other vests come from these classes too
 					class compatibleItems
 					{
 						STB73_M43D_Light_Base = 1;
+						TCP_V_M43D_Light_Base = 1;
+						TCP_V_M43A_Light_Base = 1;
+						TCP_V_M43A_Light_Olive = 1; // CoP_V_M43A_Light_Olive
 					};
 				};
-				RECON_CLOAK_TYPE(Light,STB73_M43D_Light_1_Base);
-				RECON_CLOAK_TYPE(Pads,STB73_M43D_Pads_1_Base);
-				RECON_CLOAK_TYPE(ODST,STB73_M43D_ODST_1_Base);
-				RECON_CLOAK_TYPE(Sharpshooter,STB73_M43D_SHARPSHOOTER_1_Base);
-				RECON_CLOAK_TYPE(Breacher,STB73_M43D_BREACHER_1_Base);
+				RECON_CLOAK_TYPE(Light,STB73_M43D_Light_1_Base = 1; TCP_V_M43D_Light_1_Base = 1; TCP_V_M43A_Light_1_Base = 1;);
+				RECON_CLOAK_TYPE(Pads,STB73_M43D_Pads_1_Base = 1; TCP_V_M43D_Pads_1_Base = 1; TCP_V_M43A_Pads_1_Base = 1;);
+				class ODST
+				{
+					indirectCompatibility = 2;
+					class compatibleItems
+					{
+						STB73_M43D_ODST_1_Base = 1;
+						// TCP's Breacher and Sharpshooter come from TCP_V_M43D_ODST_1_Base, so that one can't be listed
+						TCP_V_M43D_ODST_1_Black = 1;
+						TCP_V_M43D_ODST_1_1_Base = 1;
+						TCP_V_M43D_ODST_1_2_Base = 1;
+						TCP_V_M43D_ODST_2_Base = 1;
+						// the ODST shape also clears the Gungnir shoulders
+						TCP_V_M43A_GungnirS_1_Base = 1;
+						TCP_V_M43A_GungnirL_1_Base = 1;
+					};
+				};
+				RECON_CLOAK_TYPE(Sharpshooter,STB73_M43D_SHARPSHOOTER_1_Base = 1; TCP_V_M43D_SHARPSHOOTER_1_Base = 1;);
+				RECON_CLOAK_TYPE(Breacher,STB73_M43D_BREACHER_1_Base = 1; TCP_V_M43D_BREACHER_1_Base = 1;);
+				RECON_CLOAK_TYPE(A_BaseSec,STB73_M43D_BaseSec_Base = 1; TCP_V_M43A_BaseSec_1_Base = 1;);
 			};
 		};
 	};
@@ -60,4 +80,5 @@ class cfgGlasses
 	RECON_CLOAK(ODST);
 	RECON_CLOAK(Sharpshooter);
 	RECON_CLOAK(Breacher);
+	RECON_CLOAK(A_BaseSec);
 };

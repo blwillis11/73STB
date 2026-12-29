@@ -5477,13 +5477,13 @@ class HitpointsProtectionInfo {  \
 #define CN_SOUND(base,dur) QUOTE(TRIPLES(ADDON,base,dur))
 
 // The Recon Cloak, see CfgGlasses.hpp
-#define RECON_CLOAK_TYPE(TYPE,VEST) \
+#define RECON_CLOAK_TYPE(TYPE,VESTS) \
   class TYPE \
   { \
     indirectCompatibility = 2; \
     class compatibleItems \
     { \
-      VEST = 1; \
+      VESTS \
     }; \
   }
 
