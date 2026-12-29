@@ -7,15 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-28
+
+The items that moved to Hannibal Weapon Systems were never in the Workshop version of the aux mod.
+
+### Added
+
+- ODST vest and shoulder textures by Kermitlefrawg for Trident, Atlas and Hades, in all five colors. The Standard shoulders have them for Atlas only.
+- The unit's four Warthogs can be picked in Pelican Air Assault and Resupply.
+- Pelican Air Assault: a setting for the direction the squads move off in.
+
 ### Changed
 
 - The Hannibal Weapon Systems mod is required now.
 - The AUG A7's launcher and shotgun take the 73rd's 40 mm and 12 gauge shells on top of Hannibal's own.
+- The Pelican Air Assault, Pelican Resupply and ODST Drop windows look like the trait selector, and ODST Drop remembers its picks.
+- Pelican Air Assault: squads and vehicle stop about 40 m from the Pelican and wait for orders, unless they have map markers to follow.
+- Hold Pressure stops bleeding from the head or body while someone holds it, up to 30 seconds at a time.
+- Jump pack: landings slower than 5 m/s are protected with the pack on too.
+- Supply crates and pods hold current weapons in place of ones that no longer exist.
+- Dress uniforms: smoother trousers and waist, a better fit at the neck and shoulders, and a shoulder cord that follows the cloth.
+- Navy dress uniform: the collar shows TCP's Navy ranks for officers and black chevrons for enlisted.
 
 ### Removed
 
 - AUG A7 and HVAP-1, with their attachments, 6.8x51 mm, .45 ACP and 5x23 mm AUG magazines. They are in the Hannibal Weapon Systems mod now, under new item names.
 - FV-37 Jackdaw, all versions, with its key binds. It is in the Hannibal Weapon Systems mod now, under new item names.
+
+### Fixed
+
+- Pelican Air Assault, Pelican Resupply and ODST Drop: wrong or missing units, pods and waypoints, tipping cargo, and squads left aboard.
+- Tropic ODSTs, default kits and squads that used items which no longer exist.
+- Jump pack: magazines keep their ammo and weapons keep their attachments.
+- Vehicles: the unload key, thrusters after the pilot leaves, and the paint lists.
+- Dress uniforms: the name plate and rank no longer go missing after a uniform change.
 
 ## [1.5.1] - 2026-12-28
 
