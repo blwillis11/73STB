@@ -1,5 +1,5 @@
-// TCP swaps the Recon Cloak to the shape for the worn vest when something is put on. It does not see
-// saved loadouts, units that start with a cloak, or a vest that is taken off. This passes those on.
+// TCP swaps the Recon Cloak to the shape for the worn vest and helmet when something is put on. It does not see
+// saved loadouts, units that start with a cloak, or a vest or helmet that is taken off. This passes those on.
 STB73_cloak_update = {
 	params ["_unit"];
 	private _cloak = goggles _unit;
@@ -14,7 +14,7 @@ STB73_cloak_update = {
 
 ["CAManBase", "SlotItemChanged", {
 	params ["_unit", "", "_slot", "_assigned"];
-	if (_assigned || {_slot != 701}) exitWith {};
+	if (_assigned || {!(_slot in [605, 701])}) exitWith {};
 	[{_this call STB73_cloak_update}, [_unit]] call CBA_fnc_execNextFrame;
 }] call CBA_fnc_addClassEventHandler;
 

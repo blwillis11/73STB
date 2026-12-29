@@ -25,6 +25,7 @@ class cfgGlasses
 	// One cloak shape per armor type of the M43/D and M43/A vests, the 73rd's and TCP's. TCP_fnc_equipmentTypeChange
 	// swaps the worn cloak to baseEquipment + "_" + type when the vest changes; any other vest gets STB73_ReconCloak,
 	// which clears them all. A vest must match one type only, TCP joins the names of all that match.
+	// The Army's helmets add _Army to that name, for a hood draped over them. The other hood is draped over the ECH55D.
 	// To turn the cloak on, set scope = 2 here. The shapes below stay at 1, so they never show in an arsenal.
 	class STB73_ReconCloak : None
 	{
@@ -72,6 +73,11 @@ class cfgGlasses
 				RECON_CLOAK_TYPE(Breacher,STB73_M43D_BREACHER_1_Base = 1; TCP_V_M43D_BREACHER_1_Base = 1;);
 				RECON_CLOAK_TYPE(A_BaseSec,STB73_M43D_BaseSec_Base = 1; TCP_V_M43A_BaseSec_1_Base = 1;);
 			};
+			// has to stay below Vest: the names are joined in this order, as in STB73_ReconCloak_ODST_Army
+			class Headgear
+			{
+				RECON_CLOAK_TYPE(Army,TCP_H_Helmet_CH43A_Base = 1; TCP_H_Helmet_ECH43A_Base = 1; TCP_H_Helmet_ECH35J_Base = 1;);
+			};
 		};
 	};
 	RECON_CLOAK(None);
@@ -81,4 +87,12 @@ class cfgGlasses
 	RECON_CLOAK(Sharpshooter);
 	RECON_CLOAK(Breacher);
 	RECON_CLOAK(A_BaseSec);
+	RECON_CLOAK(Army);
+	RECON_CLOAK(None_Army);
+	RECON_CLOAK(Light_Army);
+	RECON_CLOAK(Pads_Army);
+	RECON_CLOAK(ODST_Army);
+	RECON_CLOAK(Sharpshooter_Army);
+	RECON_CLOAK(Breacher_Army);
+	RECON_CLOAK(A_BaseSec_Army);
 };
