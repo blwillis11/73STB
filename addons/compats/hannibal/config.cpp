@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 
-// Fits the items of Hannibal Weapon Systems into the 73rd. That mod is required: it holds the AUG A7, HVAP-1, mortars,
-// Jackdaw, drop pod and drop bay, which used to be here.
+// Fits the items of Hannibal Weapon Systems into the 73rd. That mod is optional: without it the game skips this config,
+// so everything that names a HWS_ class belongs here and nowhere else in the mod.
 class CfgPatches
 {
 	class SUBADDON
@@ -13,15 +13,13 @@ class CfgPatches
 		requiredVersion = REQUIRED_VERSION;
 		requiredAddons[] = {
 			QUOTE(ADDON),
+			"STB73_Objects",
 			"STB73_Units",
 			"HWS_Weapons",
-			"HWS_Weapons_AUG",
-			"HWS_Weapons_AUG_Attachments",
 			"HWS_Jackdaw",
-			"HWS_DropPod",
-			"HWS_DropBay",
-			"HWS_Mortars"
+			"HWS_DropPod"
 		};
+		skipWhenMissingDependencies = 1;
 	};
 };
 
@@ -77,5 +75,17 @@ class CfgVehicles
 		editorCategory = "STB73_STB";
 		editorSubcategory = "STB73_SOEIV_EdSubCat";
 		crew = "STB73_ODST_U_Soldier";
+	};
+
+	// HVAP-1s for the submachine gun crate and supply pod
+	class STB73_Crate_Small_Base_Olive;
+	class STB73_Crate_Small_SMG_Olive: STB73_Crate_Small_Base_Olive
+	{
+		#include "transportHVAP1.hpp"
+	};
+	class STB73_SupplyPod;
+	class STB73_SupplyPod_SMG: STB73_SupplyPod
+	{
+		#include "transportHVAP1.hpp"
 	};
 };
