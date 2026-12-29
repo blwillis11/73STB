@@ -5475,3 +5475,22 @@ class HitpointsProtectionInfo {  \
   WEP_CLASS_GLOVES_BLOUSED_UNZIPPED_KNEEPADS(CAMO,TacShirt,QuarterRoll)                        
 
 #define CN_SOUND(base,dur) QUOTE(TRIPLES(ADDON,base,dur))
+
+// The Recon Cloak, see CfgGlasses.hpp
+#define RECON_CLOAK_TYPE(TYPE,VEST) \
+  class TYPE \
+  { \
+    indirectCompatibility = 2; \
+    class compatibleItems \
+    { \
+      VEST = 1; \
+    }; \
+  }
+
+#define RECON_CLOAK(TYPE) \
+  class STB73_ReconCloak_##TYPE : STB73_ReconCloak \
+  { \
+    scope = 1; \
+    ace_arsenal_uniqueBase = "STB73_ReconCloak"; \
+    model = Q(z\73STB\addons\armor\data\facewear\data\reconHood\ReconCloak_##TYPE.p3d); \
+  }

@@ -31,6 +31,19 @@ class CfgPatches {
 // configs go here
 
 
+class CfgFunctions {
+    class STB73 {
+        tag = "STB73";
+        class Armor {
+            file = "z\73STB\addons\armor\functions";
+            class cloakInit {
+                description = "Recon Cloak - swaps its shape in the cases TCP does not see";
+                postInit = 1;
+            };
+        };
+    };
+};
+
 class TCP_equipmentTypes;
 class TCP_uniformDecals;
 
