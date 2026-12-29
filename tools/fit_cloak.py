@@ -1,13 +1,15 @@
 """Reshape the recon cloak so it lies over a vest. Needs numpy and scipy.
 
-    python tools/fit_cloak.py in.p3d out.p3d vest.p3d [vest.p3d ...] [--png fit.png] [--clear 0.010]
+    python tools/fit_cloak.py in.p3d out.p3d vest.p3d [vest.p3d ...] [--helmet helmet.p3d ...] [--png fit.png] [--clear 0.010]
 
 Only editable (MLOD) files. The vests are only read, to measure how far out the cloth has to go.
 Each cloth point is pushed out along the direction the cloth faces until it clears every vest, and the
 cloth between those points is pulled taut, so it bridges gaps and pouches as fabric does. Points that rest
 on the vest take over the vest's bone weights in part, so that cloth and vest bend together.
 Loose pieces (sleeve bands, straps) ride on the cloth under them, and small stiff ones (the buckle) move as one
-rigid piece. Hood, UVs, textures and triangles stay as they are.
+rigid piece. UVs, textures and triangles stay as they are.
+With --helmet the hood is widened in the same way until it clears those helmets, and it turns with the head. Without
+it the hood stays as it is. Vests can be left out to change only the hood.
 """
 import argparse, struct, sys
 import numpy as np
@@ -89,12 +91,12 @@ def sample(P, T, step=.0025):
 
 class Solid:
     """Distance to the surface of all vests; clear() is positive outside."""
-    def __init__(self, S, lo, hi):
-        self.lo = lo; n = np.ceil((hi - lo) / H).astype(int) + 1; g = np.zeros(n, bool)
+    def __init__(self, S, lo, hi, H=H):
+        self.lo = lo; self.H = H; n = np.ceil((hi - lo) / H).astype(int) + 1; g = np.zeros(n, bool)
         i = np.rint((S - lo) / H).astype(int); i = i[((i >= 0) & (i < n)).all(1)]; g[tuple(i.T)] = True
         self.d = ndi.distance_transform_edt(~g).astype('f4') * H
 
-    def __call__(self, p): return ndi.map_coordinates(self.d, ((p - self.lo) / H).reshape(-1, 3).T, order=1, mode='nearest').reshape(p.shape[:-1])
+    def __call__(self, p): return ndi.map_coordinates(self.d, ((p - self.lo) / self.H).reshape(-1, 3).T, order=1, mode='nearest').reshape(p.shape[:-1])
 
 
 # ---- the cloth ----
@@ -170,6 +172,18 @@ def need(P, D, S, clear, reach):
     last = np.where(bad.any(1), len(t) - 1 - bad[:, ::-1].argmax(1), -1); return np.where(last < 0, 0, t[np.minimum(last + 1, len(t) - 1)]), last >= len(t) - 2
 
 
+def renormal(l, P, Q):
+    """Rotate each stored normal with its surface, which keeps hard and soft edges."""
+    n0, n1 = np.zeros((len(l['nor']), 3)), np.zeros((len(l['nor']), 3)); V = np.concatenate([np.array(f)[None] for f in l['N']] , 1)[0] if l['N'] else []
+    for X, n in ((P, n0), (Q, n1)):
+        k = 0
+        f = np.array([np.cross(X[v[1]] - X[v[0]], X[v[2]] - X[v[0]]) + (np.cross(X[v[2]] - X[v[0]], X[v[3]] - X[v[0]]) if len(v) > 3 else 0) for v in l['F']])
+        np.add.at(n, V, np.repeat(f, [len(v) for v in l['F']], 0))
+        n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
+    old = l['nor'].astype(float); sgn = np.sign((old * n0).sum(1))[:, None]; new = old + (n1 - n0) * np.where(sgn == 0, 1, sgn)
+    l['nor'][:] = new / (np.linalg.norm(new, axis=1)[:, None] + 1e-12)
+
+
 def fit(l, S, vest, clear, reach):
     P = l['pts'][:, :3].astype(float); T = tris(l['F']); W = weights(l); D, layer, arm = outward(P, T, W); d0 = D; piece = pieces(P, T); A = graph(P, T, layer, piece)
     loose, on, share, stiff = ride(P, piece)
@@ -206,15 +220,7 @@ def fit(l, S, vest, clear, reach):
             if len(strap): move = lift(P, P + move, T, d0, layer, piece, strap) - P
         Q = P + move; u = np.linalg.norm(move, axis=1)
     l['pts'][:, :3] = Q
-    # normals: rotate each stored normal with its surface, which keeps hard and soft edges
-    n0, n1 = np.zeros((len(l['nor']), 3)), np.zeros((len(l['nor']), 3)); V = np.concatenate([np.array(f)[None] for f in l['N']] , 1)[0] if l['N'] else []
-    for X, n in ((P, n0), (Q, n1)):
-        k = 0
-        f = np.array([np.cross(X[v[1]] - X[v[0]], X[v[2]] - X[v[0]]) + (np.cross(X[v[2]] - X[v[0]], X[v[3]] - X[v[0]]) if len(v) > 3 else 0) for v in l['F']])
-        np.add.at(n, V, np.repeat(f, [len(v) for v in l['F']], 0))
-        n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
-    old = l['nor'].astype(float); sgn = np.sign((old * n0).sum(1))[:, None]; new = old + (n1 - n0) * np.where(sgn == 0, 1, sgn)
-    l['nor'][:] = new / (np.linalg.norm(new, axis=1)[:, None] + 1e-12)
+    renormal(l, P, Q)
     # weights: move with the vest where the cloth rests on it
     d, j = vest['tree'].query(Q); k = np.clip(1 - (d - clear) / .05, 0, 1) * np.clip(u / .01, 0, 1) * (1 - np.clip(head, 0, 1))
     near = 1 / (vest['tree'].query(Q, 12)[0] + .004); on_arm = (vest['arm'][vest['tree'].query(Q, 12)[1]] * near).sum(1) / near.sum(1)
@@ -228,13 +234,48 @@ def fit(l, S, vest, clear, reach):
     M[~base & (k <= .02)] = 0
     M[loose] = (M[on] * share[:, :, None]).sum(1)
     if len(stiff): M[stiff] = M[stiff].mean(0)
-    np.put_along_axis(M, np.argsort(-M, 1)[:, 4:], 0, 1); M /= np.maximum(M.sum(1), 1e-6)[:, None]
-    set_weights(l, {b: M[:, i] for i, b in enumerate(bones)})
+    limit(M); set_weights(l, {b: M[:, i] for i, b in enumerate(bones)})
     q = S(Q); chk = ~ribs & (head < .5)
     e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]]]); s = np.linalg.norm(Q[e[:, 0]] - Q[e[:, 1]], axis=1) / np.maximum(np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1), 1e-4)
     flip = ((fnormals(P, T) * fnormals(Q, T)).sum(1) < 0).mean()
     print('LOD %-7g points %5d moved %5d  largest %.1f cm  still under the reach limit %d  too close %d  stretch 95%% %.2f  folded over %.2f%%' % (
         l['res'], len(P), (u > .002).sum(), 100 * u.max(), far.sum(), ((q < clear * .4) & chk).sum(), np.quantile(s, .95), 100 * flip))
+
+
+def limit(M):
+    """At most four bones for each point, adding up to one."""
+    np.put_along_axis(M, np.argsort(-M, 1)[:, 4:], 0, 1); M /= np.maximum(M.sum(1), 1e-6)[:, None]; return M
+
+
+def hood(l, S, clear, reach=.06, taper=.10, spread=.035):
+    """Widen the hood until it clears the helmet solid S. The rest of the cloth, taper metres away from it, stays put."""
+    P = l['pts'][:, :3].astype(float); T = tris(l['F']); W = weights(l); head = W.get('head', 0) + np.zeros(len(P))
+    if not (head > .9).any(): return                                                  # the pilot view has no hood
+    D, layer, _ = outward(P, T, W); piece = pieces(P, T); A = graph(P, T, layer, piece); loose, on, share, _ = ride(P, piece)
+    for _ in range(25): D = .4 * D + .6 * (A @ D); D /= np.linalg.norm(D, axis=1)[:, None] + 1e-9
+    core = np.stack([0 * head, P[:, 1].clip(S.box[0][1], S.box[1][1] - .13), P[:, 2].clip(S.box[0][2], S.box.mean(0)[2])], 1); R = P - core
+    D += R / (np.linalg.norm(R, axis=1)[:, None] + 1e-9) * np.clip(3 * head, 0, 1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None] + 1e-9   # away from the middle of the head, never forwards
+    inner = np.nonzero(layer == 0)[0]; c = clear + (np.where(layer == 1, np.minimum(Tree(P[inner]).query(P)[0], .012), 0) if len(inner) else 0)
+    free = (S(P) < taper) & (piece == 0); C = A.tocoo(); e2 = np.bincount(C.row, C.data * ((P[C.row] - P[C.col]) ** 2).sum(1), len(P))
+    hold = np.where(free, 1 / (1 + e2 / (4 * spread ** 2)), 0)                          # a raised spot fades out over the same distance on every LOD
+    t = np.where(free, need(P, D, S, c, reach)[0], 0); tt = T[free[T].all(1)]
+    i, j = np.meshgrid(np.arange(9), np.arange(9)); m = i + j < 9; b = np.stack([8 - i[m] - j[m], i[m], j[m]], 1) / 8
+    for _ in range(30):
+        u = t.copy()
+        for k in range(3000): u = np.maximum(t, hold * (A @ u))
+        for k in range(8): u = np.where(free, .5 * u + .5 * (A @ u), 0)
+        Q = P + D * u[:, None]; X = np.einsum('kc,fcx->fkx', b, Q[tt]).reshape(-1, 3); d = np.einsum('kc,fcx->fkx', b, D[tt]).reshape(-1, 3); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9
+        more = need(X, d, S, np.einsum('kc,fc->fk', b, c[tt]).ravel(), .03)[0].reshape(len(tt), -1).max(1)
+        if more.max() < .0015: break
+        du = np.zeros(len(P)); np.maximum.at(du, tt.ravel(), np.repeat(more, 3)); t = np.where(du > 0, np.maximum(t, u) + .5 * du, t)
+    move = Q - P; move[loose] = (move[on] * share[:, :, None]).sum(1); Q = P + move; l['pts'][:, :3] = Q; renormal(l, P, Q)
+    k = np.clip(1 - (S(Q) - c) / .03, 0, 1) * np.clip(u / .01, 0, 1)
+    for _ in range(10): k = np.where(free, .5 * k + .5 * (A @ k), 0)
+    bones = [n for n in W if n in BONES]; M = np.stack([W[n] for n in bones], 1) * (1 - k)[:, None]; M[:, bones.index('head')] += k
+    set_weights(l, {n: w for n, w in zip(bones, limit(M).T)})
+    e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]]]); s = np.linalg.norm(Q[e[:, 0]] - Q[e[:, 1]], axis=1) / np.maximum(np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1), 1e-4)
+    print('LOD %-7g hood: moved %5d  largest %.1f cm  nearest to the helmet %.1f mm  stretch 95%% %.2f  folded over %.2f%%' % (
+        l['res'], (u > .002).sum(), 100 * np.linalg.norm(move, axis=1).max(), 1000 * S(np.einsum('kc,fcx->fkx', b, Q[tt])).min(), np.quantile(s[(u[e] > .002).any(1)], .95), 100 * ((fnormals(P, T) * fnormals(Q, T)).sum(1) < 0).mean()))
 
 
 # ---- picture ----
@@ -256,19 +297,26 @@ def draw(items, view, W=620, c=(0, .47, .03), s=.98, up=0):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='+')
+    a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='*'); a.add_argument('--helmet', nargs='+', default=[]); a.add_argument('--helmet-clear', type=float, default=.007)
     a.add_argument('--png'); a.add_argument('--clear', type=float, default=.010); a.add_argument('--reach', type=float, default=.14); a = a.parse_args()
     head, lods = load(a.cloak); before = [(l['pts'][:, :3].astype(float).copy(), tris(l['F'])) for l in lods]
     allp = np.concatenate([l['pts'][:, :3] for l in lods if len(l['pts'])]); lo, hi = allp.min(0) - a.reach - .03, allp.max(0) + a.reach + .03
-    S, VP, VW, show = [], [], [], None
-    for p in a.vests:
-        v = min(load(p)[1], key=lambda l: l['res']); P, T = v['pts'][:, :3].astype(float), tris(v['F']); S.append(sample(P, T)); VP.append(P); VW.append(weights(v)); show = show or (P, T)
-    bones = {b for w in VW for b in w if b in BONES}
-    vest = dict(tree=Tree(np.concatenate(VP)), W={b: np.concatenate([w.get(b, np.zeros(len(p))) for w, p in zip(VW, VP)]) for b in bones})
-    vest['arm'] = sum(vest['W'].get(b, 0) for b in ARM)
-    solid = Solid(np.concatenate(S), lo, hi)
-    for l in lods:
-        if len(l['pts']): fit(l, solid, vest, a.clear * (.4 if 9999 < l['res'] < 20000 else 1), a.reach)   # shadow sits a little inside
+    show = None; shadow = lambda l: 9999 < l['res'] < 20000
+    def read(paths): return [min(load(p)[1], key=lambda l: l['res']) for p in paths]
+    if a.vests:
+        S, VP, VW = [], [], []
+        for v in read(a.vests): P, T = v['pts'][:, :3].astype(float), tris(v['F']); S.append(sample(P, T)); VP.append(P); VW.append(weights(v)); show = show or (P, T)
+        bones = {b for w in VW for b in w if b in BONES}
+        vest = dict(tree=Tree(np.concatenate(VP)), W={b: np.concatenate([w.get(b, np.zeros(len(p))) for w, p in zip(VW, VP)]) for b in bones})
+        vest['arm'] = sum(vest['W'].get(b, 0) for b in ARM)
+        solid = Solid(np.concatenate(S), lo, hi)
+        for l in lods:
+            if len(l['pts']): fit(l, solid, vest, a.clear * (.4 if shadow(l) else 1), a.reach)   # shadow sits a little inside
+    if a.helmet:
+        M = [(h['pts'][:, :3].astype(float), tris(h['F'])) for h in read(a.helmet)]; S = np.concatenate([sample(P, T, .001) for P, T in M]); show = show or M[0]
+        solid = Solid(S, S.min(0) - .15, S.max(0) + .15, .002); solid.box = np.array([S.min(0), S.max(0)])
+        for l in lods:
+            if len(l['pts']): hood(l, solid, a.helmet_clear - (.001 if shadow(l) else 0))
     save(a.out, head, lods)
     if a.png:
         from PIL import Image
