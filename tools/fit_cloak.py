@@ -53,8 +53,31 @@ def load(path):
     return b[:12], lods
 
 
+def fix_uv(l):
+    """The original has a few corners on tiny faces with texture coordinates in the hundreds. Arma stores the coordinates in
+    16 bits over their whole range, so those few make the texture jagged everywhere. Each gets the one of the same point in a neighboring face."""
+    raw, o, C = bytearray(l['raw']), 0, []
+    for i in range(len(l['F'])):
+        k = struct.unpack_from('<I', raw, o)[0]
+        C += [(i, o + 12 + 16 * j, *struct.unpack_from('<I4xff', raw, o + 4 + 16 * j)) for j in range(k)]
+        o = raw.index(b'\0', o + 72) + 1; o = raw.index(b'\0', o) + 1
+    ok, good = lambda c: all(-.02 <= x <= 1.02 for x in c[3:]), {}
+    bad = [j for j, c in enumerate(C) if not ok(c)]
+    if not bad: return
+    uv = next(t for t in l['tags'] if t[1] == b'#UVSet#' and t[2][:4] == b'\0' * 4); d = bytearray(uv[2])
+    for c in C:
+        if ok(c): good.setdefault(c[2], []).append(c[3:])
+    for j in bad:
+        same = [c[3:] for c in C[max(0, j - 3):j + 4] if c[0] == C[j][0] and ok(c)]
+        near = good.get(C[j][2]) or same
+        u = min(near, key=lambda x: sum(np.hypot(x[0] - y[0], x[1] - y[1]) for y in same))
+        struct.pack_into('<ff', raw, C[j][1], *u); struct.pack_into('<ff', d, 4 + 8 * j, *u)
+    l['raw'], uv[2] = bytes(raw), bytes(d)
+
+
 def save(path, head, lods):
     for l in lods:
+        fix_uv(l)
         for old, new in PATHS.items(): l['raw'] = l['raw'].replace(old.encode() + b'\0', new.encode() + b'\0')
     with open(path, 'wb') as f:
         f.write(head)
