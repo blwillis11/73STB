@@ -1,17 +1,19 @@
 """Reshape the recon cloak so it lies over a vest. Needs numpy and scipy.
 
-    python tools/fit_cloak.py in.p3d out.p3d vest.p3d [vest.p3d ...] [--png fit.png] [--clear 0.008]
+    python tools/fit_cloak.py in.p3d out.p3d vest.p3d [vest.p3d ...] [--png fit.png] [--clear 0.010]
 
 Only editable (MLOD) files. The vests are only read, to measure how far out the cloth has to go.
 Each cloth point is pushed out along the direction the cloth faces until it clears every vest, and the
 cloth between those points is pulled taut, so it bridges gaps and pouches as fabric does. Points that rest
 on the vest take over the vest's bone weights in part, so that cloth and vest bend together.
-Hood, UVs, textures and triangles stay as they are.
+Loose pieces (sleeve bands, straps) ride on the cloth under them, and small stiff ones (the buckle) move as one
+rigid piece. Hood, UVs, textures and triangles stay as they are.
 """
 import argparse, struct, sys
 import numpy as np
 from scipy.spatial import cKDTree as Tree
 from scipy import ndimage as ndi, sparse as sp
+from scipy.sparse.csgraph import connected_components
 
 ARM = ('leftarm', 'leftarmroll', 'leftforearm', 'rightarm', 'rightarmroll', 'rightforearm')
 H = .004  # grid cell of the vest solid, metres
@@ -105,7 +107,38 @@ def vnormals(P, T):
     return n / (np.linalg.norm(n, axis=1)[:, None] + 1e-12)
 
 
-def graph(P, T, layer):
+def pieces(P, T):
+    """Number of the connected piece each point belongs to; 0 is the largest one. Points in the same place are joined."""
+    _, u = np.unique(np.round(P, 5), axis=0, return_inverse=True); u = u.ravel(); e = u[np.concatenate([T[:, [0, 1]], T[:, [1, 2]]])]
+    c = connected_components(sp.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (u.max() + 1,) * 2), directed=False)[1][u]
+    return np.argsort(np.argsort(-np.bincount(c), kind='stable'), kind='stable')[c]
+
+
+def ride(P, piece):
+    """Points of the loose pieces with the cloth points they follow and how much, and the points of the stiff group."""
+    main = np.nonzero(piece == 0)[0]; loose = np.nonzero(piece > 0)[0]; d, j = Tree(P[main]).query(P[loose], min(6, len(main)))
+    w = 1 / (d + .003) ** 2; stiff = [k for k in range(1, piece.max() + 1) if np.ptp(P[piece == k], axis=0).max() < .06]
+    return loose, main[j], w / w.sum(1)[:, None], np.nonzero(np.isin(piece, stiff))[0]
+
+
+def lift(P, Q, T, D, layer, piece, strap):
+    """Raise straps that sink into the curved cloth to the height above it that they had before."""
+    m = T[(layer[T] == 1).all(1) & (piece[T[:, 0]] == 0)]; t = T[np.isin(T[:, 0], strap)]; Q = Q.copy()
+    n = 12; i, j = np.meshgrid(np.arange(n + 1), np.arange(n + 1)); k = i + j <= n; b = np.stack([n - i[k] - j[k], i[k], j[k]], 1) / n
+    at = lambda X, F: np.einsum('kc,fcx->fkx', b, X[F]).reshape(-1, 3)
+    def height(X, x):
+        f = fnormals(X, m); f *= np.sign((f * D[m].sum(1)).sum(1))[:, None]; f = np.repeat(f / (np.linalg.norm(f, axis=1)[:, None] + 1e-12), len(b), 0)
+        s = at(X, m); j = Tree(s).query(x)[1]; return ((x - s[j]) * f[j]).sum(1), f[j]
+    h0 = height(P, at(P, t))[0].reshape(len(t), -1); near = Tree(P[strap]).query_ball_point(P[strap], .012)
+    for _ in range(4):
+        h, f = height(Q, at(Q, t)); low = np.clip(h0 - h.reshape(h0.shape), 0, None); up = np.zeros(len(P)); dn = np.zeros_like(P)
+        for c in range(3): np.maximum.at(up, t[:, c], low.max(1)); np.add.at(dn, t[:, c], f.reshape(len(t), -1, 3).mean(1))
+        go = np.array([up[strap[q]].max() for q in near]); d = np.array([dn[strap[q]].sum(0) for q in near]); Q[strap] += d / (np.linalg.norm(d, axis=1)[:, None] + 1e-12) * go[:, None]
+    was = height(P, P[strap])[0]; h, f = height(Q, Q[strap]); Q[strap] += (np.where(was < -.0005, np.minimum(was - .002 - h, 0), 0))[:, None] * f   # tucked-in ends stay tucked in
+    return Q
+
+
+def graph(P, T, layer, piece):
     """Row-normalised neighbour matrix: mesh edges, plus the point just across the cloth's thickness."""
     n = len(P); e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
     w = 1 / np.maximum(np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1), .004)
@@ -113,7 +146,7 @@ def graph(P, T, layer):
     for s in (0, 1):
         a, b = np.nonzero(layer == s)[0], np.nonzero(layer != s)[0]
         if len(a) and len(b):
-            d, j = Tree(P[b]).query(P[a]); m = d < .02; A = A + sp.coo_matrix((np.full(m.sum(), 400.), (a[m], b[j[m]])), (n, n)).tocsr()
+            d, j = Tree(P[b]).query(P[a]); m = (d < .02) & (piece[a] == piece[b[j]]); A = A + sp.coo_matrix((np.full(m.sum(), 400.), (a[m], b[j[m]])), (n, n)).tocsr()
     A = A.maximum(A.T); return sp.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1e-9)) @ A
 
 
@@ -138,8 +171,8 @@ def need(P, D, S, clear, reach):
 
 
 def fit(l, S, vest, clear, reach):
-    P = l['pts'][:, :3].astype(float); T = tris(l['F']); W = weights(l); D, layer, arm = outward(P, T, W); A = graph(P, T, layer)
-    d0 = D
+    P = l['pts'][:, :3].astype(float); T = tris(l['F']); W = weights(l); D, layer, arm = outward(P, T, W); d0 = D; piece = pieces(P, T); A = graph(P, T, layer, piece)
+    loose, on, share, stiff = ride(P, piece)
     for _ in range(25): D = .4 * D + .6 * (A @ D); D /= np.linalg.norm(D, axis=1)[:, None] + 1e-9
     head = W.get('head', 0) + np.zeros(len(P))
     # cloth thickness, so that the outer face keeps its distance from the inner one
@@ -148,7 +181,7 @@ def fit(l, S, vest, clear, reach):
     c = clear + th
     # skip the inside of the sleeves, which faces the ribs and not outwards
     side = (D * np.stack([np.sign(P[:, 0]), 0 * P[:, 0], 0 * P[:, 0]], 1)).sum(1); ribs = (arm > .5) & (side < -.1)
-    t, far = need(P, D, S, c, reach); t = np.where(ribs, 0, t) * (1 - np.clip(head, 0, 1)); far &= ~ribs
+    t, far = need(P, D, S, c, reach); t = np.where(ribs, 0, t) * (1 - np.clip(head, 0, 1)); far &= ~ribs & (piece == 0)
     u = t.copy()
     for k in range(400): u = np.maximum(t, np.where(head > .9, 0, .995 * (A @ u)))           # taut cloth over the bumps
     for k in range(6): u = .5 * u + .5 * (A @ u)                                       # round off the peaks
@@ -157,6 +190,21 @@ def fit(l, S, vest, clear, reach):
         q = S(Q); m = (q < c * .75) & ~ribs & (head < .5)
         if not m.any(): break
         du = np.where(m, c - q, 0); du = np.maximum(du, .7 * (A @ du)); u = u + du; Q = P + D * u[:, None]
+    tt = T[((piece == 0) & ~ribs & (head < .5))[T].all(1)]; i, j = np.meshgrid(np.arange(7), np.arange(7)); m = i + j < 7; b = np.stack([6 - i[m] - j[m], i[m], j[m]], 1) / 6
+    for _ in range(5):                                                                 # corners may clear while the middle of a big triangle does not
+        X = np.einsum('kc,fcx->fkx', b, Q[tt]).reshape(-1, 3); d = np.einsum('kc,fcx->fkx', b, D[tt]).reshape(-1, 3); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9
+        more = need(X, d, S, np.full(len(X), max(clear * .3, .002)), .03)[0].reshape(len(tt), -1).max(1)
+        if not more.any(): break
+        du = np.zeros(len(P)); np.maximum.at(du, tt.ravel(), np.repeat(more, 3)); u = u + np.maximum(du, .7 * (A @ du)); Q = P + D * u[:, None]
+    if len(loose):
+        move = Q - P; move[loose] = (move[on] * share[:, :, None]).sum(1)
+        if len(stiff):                                                                 # one shift for the whole buckle, far enough to clear
+            out = move[stiff].mean(0); out /= np.linalg.norm(out) + 1e-9; at = P[stiff] + move[stiff].mean(0)
+            shift = move[stiff].mean(0) + out * need(at, np.repeat(out[None], len(at), 0), S, np.full(len(at), clear * .5), .03)[0].max(); move[stiff] = shift
+            strap = np.setdiff1d(loose, stiff); d = Tree(P[stiff]).query(P[strap])[0]; g = np.clip(1 - d / .03, 0, 1)[:, None]; move[strap] = g * shift + (1 - g) * move[strap]
+            strap = strap[np.isin(piece[strap], np.unique(piece[strap[d < .02]]))]
+            if len(strap): move = lift(P, P + move, T, d0, layer, piece, strap) - P
+        Q = P + move; u = np.linalg.norm(move, axis=1)
     l['pts'][:, :3] = Q
     # normals: rotate each stored normal with its surface, which keeps hard and soft edges
     n0, n1 = np.zeros((len(l['nor']), 3)), np.zeros((len(l['nor']), 3)); V = np.concatenate([np.array(f)[None] for f in l['N']] , 1)[0] if l['N'] else []
@@ -168,14 +216,19 @@ def fit(l, S, vest, clear, reach):
     old = l['nor'].astype(float); sgn = np.sign((old * n0).sum(1))[:, None]; new = old + (n1 - n0) * np.where(sgn == 0, 1, sgn)
     l['nor'][:] = new / (np.linalg.norm(new, axis=1)[:, None] + 1e-12)
     # weights: move with the vest where the cloth rests on it
-    d, j = vest['tree'].query(Q); k = np.clip(1 - (d - clear) / .03, 0, 1) * np.clip(u / .01, 0, 1) * (1 - np.clip(head, 0, 1)) * (1 - np.clip(arm * 1.5 - .5, 0, 1)) * .8
+    d, j = vest['tree'].query(Q); k = np.clip(1 - (d - clear) / .05, 0, 1) * np.clip(u / .01, 0, 1) * (1 - np.clip(head, 0, 1))
+    near = 1 / (vest['tree'].query(Q, 12)[0] + .004); on_arm = (vest['arm'][vest['tree'].query(Q, 12)[1]] * near).sum(1) / near.sum(1)
+    k *= np.maximum(1 - np.clip(arm * 2 - 1, 0, 1), on_arm > .5)                         # on the sleeve only where an arm plate lies under it
     for _ in range(10): k = .5 * k + .5 * (A @ k)
     bones = sorted(set(vest['W']) | {b for b in W if b not in ('camo',)}); M = np.stack([W.get(b, np.zeros(len(P))) for b in bones], 1); base = M.sum(1) > 0
     dd, jj = vest['tree'].query(Q, 12); ww = 1 / (dd + .004); ww /= ww.sum(1)[:, None]
     V_ = np.stack([(vest['W'][b][jj] * ww).sum(1) if b in vest['W'] else np.zeros(len(P)) for b in bones], 1); ok = V_.sum(1) > .5; k = np.where(ok, k, 0)
     M = M / np.maximum(M.sum(1), 1e-6)[:, None] * (1 - k)[:, None] + V_ / np.maximum(V_.sum(1), 1e-6)[:, None] * k[:, None]
     for _ in range(4): M = np.where((k > .02)[:, None], .5 * M + .5 * (A @ M), M)
-    top = np.sort(M, 1)[:, -4][:, None]; M = np.where(M >= top, M, 0); M /= np.maximum(M.sum(1), 1e-6)[:, None]; M[~base & (k <= .02)] = 0
+    M[~base & (k <= .02)] = 0
+    M[loose] = (M[on] * share[:, :, None]).sum(1)
+    if len(stiff): M[stiff] = M[stiff].mean(0)
+    np.put_along_axis(M, np.argsort(-M, 1)[:, 4:], 0, 1); M /= np.maximum(M.sum(1), 1e-6)[:, None]
     set_weights(l, {b: M[:, i] for i, b in enumerate(bones)})
     q = S(Q); chk = ~ribs & (head < .5)
     e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]]]); s = np.linalg.norm(Q[e[:, 0]] - Q[e[:, 1]], axis=1) / np.maximum(np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1), 1e-4)
@@ -204,7 +257,7 @@ def draw(items, view, W=620, c=(0, .47, .03), s=.98, up=0):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='+')
-    a.add_argument('--png'); a.add_argument('--clear', type=float, default=.008); a.add_argument('--reach', type=float, default=.14); a = a.parse_args()
+    a.add_argument('--png'); a.add_argument('--clear', type=float, default=.010); a.add_argument('--reach', type=float, default=.14); a = a.parse_args()
     head, lods = load(a.cloak); before = [(l['pts'][:, :3].astype(float).copy(), tris(l['F'])) for l in lods]
     allp = np.concatenate([l['pts'][:, :3] for l in lods if len(l['pts'])]); lo, hi = allp.min(0) - a.reach - .03, allp.max(0) + a.reach + .03
     S, VP, VW, show = [], [], [], None
@@ -212,6 +265,7 @@ def main():
         v = min(load(p)[1], key=lambda l: l['res']); P, T = v['pts'][:, :3].astype(float), tris(v['F']); S.append(sample(P, T)); VP.append(P); VW.append(weights(v)); show = show or (P, T)
     bones = {b for w in VW for b in w if b in BONES}
     vest = dict(tree=Tree(np.concatenate(VP)), W={b: np.concatenate([w.get(b, np.zeros(len(p))) for w, p in zip(VW, VP)]) for b in bones})
+    vest['arm'] = sum(vest['W'].get(b, 0) for b in ARM)
     solid = Solid(np.concatenate(S), lo, hi)
     for l in lods:
         if len(l['pts']): fit(l, solid, vest, a.clear * (.4 if 9999 < l['res'] < 20000 else 1), a.reach)   # shadow sits a little inside
