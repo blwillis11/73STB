@@ -5487,10 +5487,27 @@ class HitpointsProtectionInfo {  \
     }; \
   }
 
-#define RECON_CLOAK(TYPE) \
-  class STB73_ReconCloak_##TYPE : STB73_ReconCloak \
+#define RECON_CLOAK(COLOR,TYPE) \
+  class COLOR##_##TYPE : COLOR \
   { \
     scope = 1; \
-    ace_arsenal_uniqueBase = "STB73_ReconCloak"; \
+    ace_arsenal_uniqueBase = QUOTE(COLOR); \
     model = Q(z\73STB\addons\armor\data\facewear\data\reconHood\ReconCloak_##TYPE.p3d); \
   }
+
+#define RECON_CLOAK_SHAPES(COLOR) \
+  RECON_CLOAK(COLOR,None); \
+  RECON_CLOAK(COLOR,Light); \
+  RECON_CLOAK(COLOR,Pads); \
+  RECON_CLOAK(COLOR,ODST); \
+  RECON_CLOAK(COLOR,Sharpshooter); \
+  RECON_CLOAK(COLOR,Breacher); \
+  RECON_CLOAK(COLOR,A_BaseSec); \
+  RECON_CLOAK(COLOR,Army); \
+  RECON_CLOAK(COLOR,None_Army); \
+  RECON_CLOAK(COLOR,Light_Army); \
+  RECON_CLOAK(COLOR,Pads_Army); \
+  RECON_CLOAK(COLOR,ODST_Army); \
+  RECON_CLOAK(COLOR,Sharpshooter_Army); \
+  RECON_CLOAK(COLOR,Breacher_Army); \
+  RECON_CLOAK(COLOR,A_BaseSec_Army)

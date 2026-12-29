@@ -26,73 +26,107 @@ class cfgGlasses
 	// swaps the worn cloak to baseEquipment + "_" + type when the vest changes; any other vest gets STB73_ReconCloak,
 	// which clears them all. A vest must match one type only, TCP joins the names of all that match.
 	// The Army's helmets add _Army to that name, for a hood draped over them. The other hood is draped over the ECH55D.
-	// To turn the cloak on, set scope = 2 here. The shapes below stay at 1, so they never show in an arsenal.
+	// The colors below are the same models with another texture, STB73_ReconCloak itself is olive.
+	// To turn the cloak on in all colors, set scope = 2 here. The shapes stay at 1, so they never show in an arsenal.
 	class STB73_ReconCloak : None
 	{
 		author = AUTHOR;
 		scope = 0;
-		displayName = "[73] Recon Cloak";
+		displayName = "[73] Recon Cloak (Olive)";
 		model = "z\73STB\addons\armor\data\facewear\data\reconHood\ReconCloak.p3d";
+		hiddenSelections[] = {"camo"};
+		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_oli_co.paa"};
 		identityTypes[] = {
         };
 		class TCP_equipmentTypes
 		{
 			baseEquipment = "STB73_ReconCloak";
-			class Vest
-			{
-				class None
-				{
-					indirectCompatibility = 1; // direct children only: all the other vests come from these classes too
-					class compatibleItems
-					{
-						STB73_M43D_Light_Base = 1;
-						TCP_V_M43D_Light_Base = 1;
-						TCP_V_M43A_Light_Base = 1;
-						TCP_V_M43A_Light_Olive = 1; // CoP_V_M43A_Light_Olive
-					};
-				};
-				RECON_CLOAK_TYPE(Light,STB73_M43D_Light_1_Base = 1; TCP_V_M43D_Light_1_Base = 1; TCP_V_M43A_Light_1_Base = 1;);
-				RECON_CLOAK_TYPE(Pads,STB73_M43D_Pads_1_Base = 1; TCP_V_M43D_Pads_1_Base = 1; TCP_V_M43A_Pads_1_Base = 1;);
-				class ODST
-				{
-					indirectCompatibility = 2;
-					class compatibleItems
-					{
-						STB73_M43D_ODST_1_Base = 1;
-						// TCP's Breacher and Sharpshooter come from TCP_V_M43D_ODST_1_Base, so that one can't be listed
-						TCP_V_M43D_ODST_1_Black = 1;
-						TCP_V_M43D_ODST_1_1_Base = 1;
-						TCP_V_M43D_ODST_1_2_Base = 1;
-						TCP_V_M43D_ODST_2_Base = 1;
-						// the ODST shape also clears the Gungnir shoulders
-						TCP_V_M43A_GungnirS_1_Base = 1;
-						TCP_V_M43A_GungnirL_1_Base = 1;
-					};
-				};
-				RECON_CLOAK_TYPE(Sharpshooter,STB73_M43D_SHARPSHOOTER_1_Base = 1; TCP_V_M43D_SHARPSHOOTER_1_Base = 1;);
-				RECON_CLOAK_TYPE(Breacher,STB73_M43D_BREACHER_1_Base = 1; TCP_V_M43D_BREACHER_1_Base = 1;);
-				RECON_CLOAK_TYPE(A_BaseSec,STB73_M43D_BaseSec_Base = 1; TCP_V_M43A_BaseSec_1_Base = 1;);
-			};
-			// has to stay below Vest: the names are joined in this order, as in STB73_ReconCloak_ODST_Army
-			class Headgear
-			{
-				RECON_CLOAK_TYPE(Army,TCP_H_Helmet_CH43A_Base = 1; TCP_H_Helmet_ECH43A_Base = 1; TCP_H_Helmet_ECH35J_Base = 1;);
-			};
+			#include "data\cfg\CloakTypes.hpp"
 		};
 	};
-	RECON_CLOAK(None);
-	RECON_CLOAK(Light);
-	RECON_CLOAK(Pads);
-	RECON_CLOAK(ODST);
-	RECON_CLOAK(Sharpshooter);
-	RECON_CLOAK(Breacher);
-	RECON_CLOAK(A_BaseSec);
-	RECON_CLOAK(Army);
-	RECON_CLOAK(None_Army);
-	RECON_CLOAK(Light_Army);
-	RECON_CLOAK(Pads_Army);
-	RECON_CLOAK(ODST_Army);
-	RECON_CLOAK(Sharpshooter_Army);
-	RECON_CLOAK(Breacher_Army);
-	RECON_CLOAK(A_BaseSec_Army);
+	RECON_CLOAK_SHAPES(STB73_ReconCloak);
+
+	class STB73_ReconCloak_Black : STB73_ReconCloak
+	{
+		displayName = "[73] Recon Cloak (Black)";
+		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_blk_co.paa"};
+		class TCP_equipmentTypes
+		{
+			baseEquipment = "STB73_ReconCloak_Black";
+			#include "data\cfg\CloakTypes.hpp"
+		};
+	};
+	RECON_CLOAK_SHAPES(STB73_ReconCloak_Black);
+
+	class STB73_ReconCloak_Sand : STB73_ReconCloak
+	{
+		displayName = "[73] Recon Cloak (Sand)";
+		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_snd_co.paa"};
+		class TCP_equipmentTypes
+		{
+			baseEquipment = "STB73_ReconCloak_Sand";
+			#include "data\cfg\CloakTypes.hpp"
+		};
+	};
+	RECON_CLOAK_SHAPES(STB73_ReconCloak_Sand);
+
+	class STB73_ReconCloak_Arid : STB73_ReconCloak
+	{
+		displayName = "[73] Recon Cloak (Arid)";
+		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_ard_co.paa"};
+		class TCP_equipmentTypes
+		{
+			baseEquipment = "STB73_ReconCloak_Arid";
+			#include "data\cfg\CloakTypes.hpp"
+		};
+	};
+	RECON_CLOAK_SHAPES(STB73_ReconCloak_Arid);
+
+	class STB73_ReconCloak_Arctic : STB73_ReconCloak
+	{
+		displayName = "[73] Recon Cloak (Arctic)";
+		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_arc_co.paa"};
+		class TCP_equipmentTypes
+		{
+			baseEquipment = "STB73_ReconCloak_Arctic";
+			#include "data\cfg\CloakTypes.hpp"
+		};
+	};
+	RECON_CLOAK_SHAPES(STB73_ReconCloak_Arctic);
+
+	class STB73_ReconCloak_Urban : STB73_ReconCloak
+	{
+		displayName = "[73] Recon Cloak (Urban)";
+		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_urb_co.paa"};
+		class TCP_equipmentTypes
+		{
+			baseEquipment = "STB73_ReconCloak_Urban";
+			#include "data\cfg\CloakTypes.hpp"
+		};
+	};
+	RECON_CLOAK_SHAPES(STB73_ReconCloak_Urban);
+
+	class STB73_ReconCloak_Woodland : STB73_ReconCloak
+	{
+		displayName = "[73] Recon Cloak (Woodland)";
+		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_wdl_co.paa"};
+		class TCP_equipmentTypes
+		{
+			baseEquipment = "STB73_ReconCloak_Woodland";
+			#include "data\cfg\CloakTypes.hpp"
+		};
+	};
+	RECON_CLOAK_SHAPES(STB73_ReconCloak_Woodland);
+
+	class STB73_ReconCloak_Tiger : STB73_ReconCloak
+	{
+		displayName = "[73] Recon Cloak (Tiger)";
+		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_tgr_co.paa"};
+		class TCP_equipmentTypes
+		{
+			baseEquipment = "STB73_ReconCloak_Tiger";
+			#include "data\cfg\CloakTypes.hpp"
+		};
+	};
+	RECON_CLOAK_SHAPES(STB73_ReconCloak_Tiger);
 };
