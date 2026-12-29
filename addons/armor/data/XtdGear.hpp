@@ -3710,18 +3710,12 @@ class XtdGearModels
                     "Arid",
                     "Arctic",
                     "Urban",
-                    "Woodland",
-                    "Tiger"
+                    "Woodland"
                 };
                 class Sand
                 {
                     label="Sand";
                     image="#(rgb,8,8,3)color(0.55,0.49,0.38,1)";
-                };
-                class Tiger
-                {
-                    label="Tiger";
-                    image="#(rgb,8,8,3)color(0.20,0.21,0.19,1)";
                 };
             };
         };
@@ -3769,11 +3763,6 @@ class XtdGearInfos
         {
             model = "STB73_ReconCloak";
             camo = "Woodland";
-        };
-        class STB73_ReconCloak_Tiger
-        {
-            model = "STB73_ReconCloak";
-            camo = "Tiger";
         };
     };
 };

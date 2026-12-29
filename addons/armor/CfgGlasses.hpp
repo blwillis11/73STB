@@ -117,16 +117,4 @@ class cfgGlasses
 		};
 	};
 	RECON_CLOAK_SHAPES(STB73_ReconCloak_Woodland);
-
-	class STB73_ReconCloak_Tiger : STB73_ReconCloak
-	{
-		displayName = "[73] Recon Cloak (Tiger)";
-		hiddenSelectionsTextures[] = {"z\73STB\addons\armor\data\facewear\data\reconHood\recon_cloak_tgr_co.paa"};
-		class TCP_equipmentTypes
-		{
-			baseEquipment = "STB73_ReconCloak_Tiger";
-			#include "data\cfg\CloakTypes.hpp"
-		};
-	};
-	RECON_CLOAK_SHAPES(STB73_ReconCloak_Tiger);
 };
