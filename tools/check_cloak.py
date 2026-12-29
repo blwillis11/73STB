@@ -3,11 +3,11 @@
     python tools/check_cloak.py cloak.p3d [cloak.p3d ...]
 
 Prints, per detail level, how many triangles cross another one: at the hood's lower edge left and right, at the
-clasp, and elsewhere. Straps and clasp are separate parts that lie on the cloth, so the original has some too.
+clasp, and elsewhere. The last number leaves out the straps and the clasp: that is cloth through cloth. Straps and clasp are separate parts that lie on the cloth, so the original has some too.
 """
 import sys
 import numpy as np
-from fit_cloak import load, tris
+from fit_cloak import load, tris, pieces
 
 
 def crossings(X, T):
@@ -32,6 +32,6 @@ if __name__ == '__main__':
         print(path)
         for l in load(path)[1]:
             if not len(l['pts']): continue
-            X, T = l['pts'][:, :3].astype(float), tris(l['F']); g = X[T].mean(1)[crossings(X, T)]
+            X, T = l['pts'][:, :3].astype(float), tris(l['F']); pc = pieces(X, T)[T[:, 0]]; own = crossings(X, T[pc == 0]).sum(); g = X[T].mean(1)[crossings(X, T)]   # piece 0 is the cloth itself
             clasp = (abs(g[:, 0]) < .06) & (g[:, 2] < -.06) & (g[:, 1] < .56); edge = ~clasp & (g[:, 1] > .5) & (g[:, 1] < .68)
-            print('  LOD %-7g hood edge left %3d right %3d  clasp %3d  elsewhere %3d' % (l['res'], (edge & (g[:, 0] > 0)).sum(), (edge & (g[:, 0] <= 0)).sum(), clasp.sum(), (~clasp & ~edge).sum()))
+            print('  LOD %-7g hood edge left %3d right %3d  clasp %3d  elsewhere %3d  | cloth alone, straps and buckle left out %3d' % (l['res'], (edge & (g[:, 0] > 0)).sum(), (edge & (g[:, 0] <= 0)).sum(), clasp.sum(), (~clasp & ~edge).sum(), own))

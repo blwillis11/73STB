@@ -1,21 +1,27 @@
-"""Let a fitted cloak hang like cloth. Needs numpy and scipy. Run tools/fit_cloak.py first.
+"""Let a fitted cloak hang like a stiff, coated shell fabric. Needs numpy and scipy. Run tools/fit_cloak.py first.
 
-    python tools/drape_cloak.py fitted.p3d out.p3d vest.p3d [vest.p3d ...] --body character.p3d --helmet helmet.p3d [...] [--clear 0.016] [--below other.npz]
-    python tools/fit_cloak.py out.p3d out.p3d vest.p3d [...] --helmet helmet.p3d [...] --clear 0.016 --reach 0.02 --draped 1
+    python tools/drape_cloak.py fitted.p3d draped.p3d vest.p3d [...] --start original.p3d --body character.p3d --helmet helmet.p3d [...] --clear 0.032 --ease 0 --cord .2 --cord-width .12 [--room room.npz] [--below other.npz]
+    python tools/fit_cloak.py draped.p3d fitted2.p3d vest.p3d [...] --helmet helmet.p3d [...] --clear 0.032 --reach 0.02 --draped 0.5
+    python tools/tidy_cloak.py fitted2.p3d out.p3d --start original.p3d --helmet helmet.p3d [...]
+    python tools/check_cloak.py out.p3d
 
-The outer face of the finest LOD becomes a cloth sheet that falls under gravity onto the vests, the helmets and the
-wearer, pinned at the clasp. All LODs then follow that sheet, so triangles, UVs and selections stay as they are.
-The second command pushes out whatever still touches.
-Each run writes the sheet next to the cloak (out.npz). With --below only the hood is draped, and everything under it
-lies as in that other run, so two hoods can share one pair of shoulders. --sheet out.npz skips the simulation and uses that result.
+The outer face of the finest LOD becomes a cloth sheet. It starts as the original cloak, where no cloth passes through
+cloth, while the vests, the helmets and the wearer grow from deep inside it to full size and the edges grow to the lengths
+of the fitted cloak. Then gravity sets in. The sheet is pinned at the clasp, hardly stretches, resists bending (--stiff,
+--panel) and keeps --gap between its own layers; the drawcord (--cord) holds the hood at the front opening.
+Each run writes the sheet next to the cloak (draped.npz). With --below only the hood is draped, and everything under it
+lies as in that other run, so two hoods can share one pair of shoulders.
+--room is an npz with 'room': extra clearance in m for each point of the sheet, for places where a pose such as aiming or
+crouching pushes armor, uniform or helmet through. It has to be measured on the finished cloak in those poses.
 
-Used for the cloaks in this repo (clearance in m, other options, --draped of the second command):
-    None and Light .022 --hold 0 --low .2 --body-clear .032, .7 --body character.p3d     Pads .033, .5     ODST .032, .5
-    Sharpshooter .028, 1                 Breacher .028, 1                   one-size .022, 1      A_BaseSec .042 --extra .06, 1
+Used for the cloaks in this repo (clearance, --draped of the second command; all but the one-size cloak with --room):
+    None and Light .022, .7, and --body-clear .032 in the first and --body character.p3d in the second command
+    Pads .033, .5     ODST .032, .5     Sharpshooter and Breacher .028, 1     A_BaseSec .042, 1     one-size .022, 1
 """
 import argparse
 import numpy as np
 from scipy import ndimage as ndi
+from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree as Tree
 import fit_cloak as f
 
@@ -50,6 +56,11 @@ def sheet(l, P0):
     n0, n1, n2 = T.T; return X, np.concatenate([np.stack(t, 1) for t in ((n0, a, c), (a, n1, b), (c, b, n2), (a, b, c))]), ids
 
 
+def T_coarse(T, n):
+    """The triangles before each was split in four; the points they add are numbered from n."""
+    q = len(T) // 4; return np.stack([T[:q, 0], T[q:2 * q, 1], T[2 * q:3 * q, 2]], 1)
+
+
 def links(T):
     """Edges, the pairs across each edge that resist bending, and the points on open edges."""
     e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); o = np.concatenate([T[:, 2], T[:, 0], T[:, 1]]); s = np.sort(e, 1); k = np.lexsort(s.T); s, o = s[k], o[k]; m = (s[1:] == s[:-1]).all(1)
@@ -66,36 +77,61 @@ def colours(E, n):
     return [np.nonzero(c == k)[0] for k in range(c.max() + 1)]
 
 
-def simulate(X0, T, solids, pin, soft, extra, bend, start, seconds=1.6, sub=900, seed=3):
-    """Position based cloth. solids: (field, clearance per point); pin: 0 fixed, 1 free; extra: how much longer the cloth is than it lies now."""
-    E, B, rim = links(T); L = np.linalg.norm(X0[E[:, 0]] - X0[E[:, 1]], axis=1) * (1 + extra[E].mean(1)); LB = np.linalg.norm(X0[B[:, 0]] - X0[B[:, 1]], axis=1) * (1 + extra[B].mean(1))
-    jobs = [(E[g], L[g], 1.) for g in colours(E, len(X0))] + [(B[g], LB[g], bend) for g in colours(B, len(X0))]
-    r = np.random.default_rng(seed); amp = sum(r.normal() * np.sin(X0 @ (r.normal(size=3) * 45) + r.uniform(0, 6)) for _ in range(8)); X = start.copy(); X += .0012 * (amp * pin)[:, None] * f.vnormals(X0, T)   # a crumple, so that folds start and the sides differ
-    V = np.zeros_like(X); dt = seconds / sub; G = np.array([.25, -9.8, .15]) * dt * dt
+def within(X, E, far):
+    """Pairs of points no more than far apart along the cloth, with that distance."""
+    n = len(X); G = f.sp.coo_matrix((np.linalg.norm(X[E[:, 0]] - X[E[:, 1]], axis=1), (E[:, 0], E[:, 1])), (n, n)).tocsr(); out = []
+    for i in range(0, n, 500):
+        D = dijkstra(G, False, np.arange(i, min(i + 500, n)), limit=far); a, b = np.nonzero(np.isfinite(D)); out.append(np.stack([a + i, b, D[a, b]], 1))
+    out = np.concatenate(out); return out[:, :2].astype(int), out[:, 2]
+
+
+class Push:
+    """Moves pairs of points to a wanted distance, all at once, averaged per point."""
+    def __init__(self, Q, n): self.Q, self.M = Q, f.sp.coo_matrix((np.r_[-np.ones(len(Q)), np.ones(len(Q))], (np.r_[Q[:, 0], Q[:, 1]], np.r_[:len(Q), :len(Q)])), (n, len(Q))).tocsr(); self.N = np.maximum(np.bincount(Q.ravel(), minlength=n), 1)[:, None]
+
+    def __call__(self, X, L, pin, k, only=0):
+        a, b = self.Q.T; d = X[b] - X[a]; n = np.linalg.norm(d, axis=1) + 1e-9; g = (L - n) if not only else np.maximum(L - n, 0); X += k * pin[:, None] * (self.M @ (d * (g / n / 2)[:, None])) / self.N
+
+
+class Folds:
+    """Keeps cloth out of cloth: points that are far apart along the sheet stay a gap apart, or as far as they were at the start."""
+    def __init__(self, X0, E, gap): q, _ = within(X0, E, 1.7 * gap); self.near = np.sort(q[:, 0] * len(X0) + q[:, 1]); self.X0, self.gap = X0, gap
+
+    def __call__(self, X, pin):
+        q = Tree(X).query_pairs(self.gap, output_type='ndarray')
+        if not len(q): return 0
+        q.sort(1); c = q[:, 0] * len(X) + q[:, 1]; q = q[self.near[np.searchsorted(self.near, c).clip(max=len(self.near) - 1)] != c]
+        if not len(q): return 0
+        w = np.minimum(self.gap, np.linalg.norm(self.X0[q[:, 0]] - self.X0[q[:, 1]], axis=1)); Push(q, len(X))(X, w, pin, 1.6, only=1); return len(q)
+
+
+def simulate(X0, T, grow, solids, pin, clasp, soft, stiff, panel, gap, deep, sub=1100, seconds=1.8, seed=3):
+    """Position based cloth for a coated shell fabric: it hardly stretches, and larger panels resist bending.
+    X0 is the clean shape it starts from. grow: how much longer each edge gets while vests, helmets and wearer (solids: field, clearance
+    per point) swell from deep under their surface to full size. pin: 0 fixed, 1 free; fixed points travel to clasp."""
+    E, B, rim = links(T); n = len(X0); L0 = np.linalg.norm(X0[E[:, 0]] - X0[E[:, 1]], axis=1); LB0 = np.linalg.norm(X0[B[:, 0]] - X0[B[:, 1]], axis=1); ge, gb = grow[E].mean(1), grow[B].mean(1)
+    q, D = within(X0, E, .075); m = (q[:, 0] < q[:, 1]) & (D > .045); q, D = q[m], D[m]; e = np.linalg.norm(X0[q[:, 0]] - X0[q[:, 1]], axis=1); m = e > .9 * D; q, D, e = q[m], D[m], e[m]; far = Push(q, n); gp = grow[q].mean(1); LP = .5 * D * .985 + .5 * e
+    one = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); one, c = np.unique(one, axis=0, return_counts=True); hq, hD = within(X0, one[c == 1], .07); m = (hq[:, 0] < hq[:, 1]) & (hD > .02); hq = hq[m]; hem = Push(hq, n); LH = np.linalg.norm(X0[hq[:, 0]] - X0[hq[:, 1]], axis=1); gh = grow[hq].mean(1)
+    cE, cB = colours(E, n), colours(B, n); fold = Folds(X0, E, gap); A = f.graph(X0, T, np.ones(n, int), np.zeros(n, int))
+    r = np.random.default_rng(seed); amp = sum(r.normal() * np.sin(X0 @ (r.normal(size=3) * 22) + r.uniform(0, 6)) for _ in range(8)); X = X0 + .0015 * (amp * pin)[:, None] * f.vnormals(X0, T)      # uneven to begin with, so that the sides differ
+    V = np.zeros_like(X); dt = seconds / sub; G = np.array([.25, -9.8, .15]) * dt * dt; home = clasp - X0
     for it in range(sub):
-        Y = X.copy(); X = X + (V * .994 + G) * pin[:, None]
-        for E_, L_, k in jobs:
-            a, b = E_.T; d = X[b] - X[a]; n = np.linalg.norm(d, axis=1) + 1e-9; w = pin[a] + pin[b]; c = np.where(n > L_, 1, .5 if k == 1 else 1) * k * (n - L_) / n / np.maximum(w, 1e-6); d *= c[:, None]; X[a] += d * pin[a, None]; X[b] -= d * pin[b, None]
-        X += (start - X) * soft[:, None]
+        t = min(1, it / (.45 * sub)); t = t * t * (3 - 2 * t); L, LB = L0 * (1 + t * ge), LB0 * (1 + t * gb); Y = X.copy(); w = np.clip(it / (.45 * sub) - .75, 0, .25) * 4; X = X + (V * (.3 + .692 * w) + G * w) * pin[:, None]; X = np.where(pin[:, None] > 0, X, X0 + t * home)
+        for k in range(2):
+            for Q_, L_, C_, s in ((E, L, cE, 1.), (B, LB, cB, stiff)):
+                for g in C_:
+                    a, b = Q_[g].T; d = X[b] - X[a]; l = np.linalg.norm(d, axis=1) + 1e-9; p_ = pin[a] + pin[b]; d *= (s * (l - L_[g]) / l / np.maximum(p_, 1e-6))[:, None]; X[a] += d * pin[a, None]; X[b] -= d * pin[b, None]
+        X += (X0 + home - X) * (.004 * (1 - w) * t); far(X, LP * (1 + t * gp), pin, panel); hem(X, LH * (1 + t * gh), pin, .5); X += (X0 + t * home - X) * soft[:, None]
+        if it % 2 == 0: fold(X, pin)
         for S, c in solids:
-            d, n = S(X); m = (d < c) & (pin > 0)
-            if m.any(): X[m] += n[m] * (c[m] - d[m])[:, None]; s = X[m] - Y[m]; X[m] -= .35 * (s - (s * n[m]).sum(1)[:, None] * n[m])     # friction
-        if it % 6 == 0:                                                                                                            # folds do not pass through each other
-            q = Tree(X).query_pairs(.006, output_type='ndarray')
-            if len(q):
-                q = q[np.linalg.norm(X0[q[:, 0]] - X0[q[:, 1]], axis=1) > .02]; d = X[q[:, 1]] - X[q[:, 0]]; n = np.linalg.norm(d, axis=1)[:, None] + 1e-6; d *= .25 * (.006 - n) / n; np.add.at(X, q[:, 0], -d * pin[q[:, 0], None]); np.add.at(X, q[:, 1], d * pin[q[:, 1], None])
-        V = X - Y
-    free = pin.copy(); free[rim] *= .3; A = f.graph(X0, T, np.ones(len(X0), int), np.zeros(len(X0), int))
-    for k in range(6):                                                                                                             # no creases finer than the model can show
-        X += (.55 if k % 2 == 0 else -.4) * free[:, None] * (A @ X - X)
-        for S, c in solids: d, n = S(X); X += n * (np.clip(c - d, 0, None) * (pin > 0))[:, None]
-    one = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); one, n = np.unique(one, axis=0, return_counts=True); one = one[n == 1]; R = f.sp.coo_matrix((np.ones(len(one)), (one[:, 0], one[:, 1])), (len(X),) * 2).tocsr(); R = R + R.T
-    R = f.sp.diags(1 / np.maximum(np.asarray(R.sum(1)).ravel(), 1)) @ R; m = np.zeros(len(X)); m[rim] = 1; d = X - start; g = d.copy()
-    for _ in range(25): g = np.where(m[:, None] > 0, .5 * g + .5 * (R @ g), g)                                                        # hems hang in long curves, without frayed corners
-    near = np.clip(1 - Tree(X0[rim]).query(X0)[0] / .03, 0, 1)[:, None] * pin[:, None]; h = g.copy()
-    for _ in range(8): h = np.where(m[:, None] > 0, g, .5 * h + .5 * (A @ h))
-    X = start + d + (h - d) * near
-    s = np.linalg.norm(X[E[:, 0]] - X[E[:, 1]], axis=1) / L; print('drape: moved up to %.1f cm, mean %.1f cm; still moving %.2f mm per step; stretch 95%% %.3f' % (100 * np.linalg.norm(X - X0, axis=1).max(), 100 * np.linalg.norm(X - X0, axis=1).mean(), 1000 * np.linalg.norm(V, axis=1).max(), np.quantile(s, .95)))
+            d, nn = S(X); c = c - deep * (1 - t); m = (d < c) & (pin > 0)
+            if m.any(): X[m] += nn[m] * (c[m] - d[m])[:, None]; s = X[m] - Y[m]; X[m] -= .3 * (s - (s * nn[m]).sum(1)[:, None] * nn[m])     # friction
+        V = X - Y; v = np.linalg.norm(V, axis=1)[:, None]; V *= np.minimum(1, .004 / (v + 1e-9))
+    for k in range(4): X += (.5 if k % 2 == 0 else -.35) * pin[:, None] * (A @ X - X)                                                    # no creases finer than the model can show
+    for k in range(40):
+        c_ = fold(X, pin); far(X, LP * (1 + gp), pin, .1 * panel); hem(X, LH * (1 + gh), pin, .3)
+        for S, c in solids: d, nn = S(X); X += nn * (np.clip(c - d, 0, None) * (pin > 0))[:, None]
+    s = np.linalg.norm(X[E[:, 0]] - X[E[:, 1]], axis=1) / L; print('drape: still moving %.2f mm per step; stretch 5%% %.3f, 95%% %.3f; folds touching %d' % (1000 * v.max(), *np.quantile(s, [.05, .95]), c_))
     return X
 
 
@@ -107,22 +143,25 @@ def follow(P, X0, X1, T, keep=.02):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='+'); a.add_argument('--helmet', nargs='+', required=True); a.add_argument('--clear', type=float, default=.016); a.add_argument('--helmet-clear', type=float, default=.007)
-    a.add_argument('--body', required=True); a.add_argument('--body-clear', type=float, default=.004); a.add_argument('--below'); a.add_argument('--sheet'); a.add_argument('--hold', type=float, default=.03); a.add_argument('--extra', type=float, default=.05); a.add_argument('--bend', type=float, default=.2); a.add_argument('--low', type=float, default=.6); a = a.parse_args(); head, lods = f.load(a.cloak); l = lods[0]
-    fine = lambda p: min(f.load(p)[1], key=lambda l: l['res']); solid = lambda ps, s: np.concatenate([f.sample(v['pts'][:, :3].astype(float), f.tris(v['F']), s) for v in map(fine, ps)]); SV, SHm = solid(a.vests, .0025), solid(a.helmet, .002)
-    X0, T, ids = sheet(l, l['pts'][:, :3].astype(float)); lo, hi = X0.min(0) - .12, X0.max(0) + .06; W = f.weights(l); P = l['pts'][:, :3].astype(float); near = Tree(P).query(X0)[1]
-    lay = f.outward(P, f.tris(l['F']), W)[1]; pc = f.pieces(P, f.tris(l['F'])); th = np.minimum(Tree(P[(lay == 0) & (pc == 0)]).query(X0)[0], .012)
-    stiff = f.ride(P, pc)[3]; dc = Tree(P[stiff]).query(X0)[0]; pin = np.clip((dc - .02) / .04, 0, 1); hd = np.clip((X0[:, 1] - .56) / .08, 0, 1)
-    E, _, rim = links(T); soft = np.full(len(X0), .0002); end = rim[np.abs(X0[rim, 0]) > .3]; soft = np.maximum(soft, a.hold * np.clip(1 - Tree(X0[end]).query(X0)[0] / .07, 0, 1)) if len(end) else soft
-    solids = [(Field(f.sample(*body(a.body), .0025), lo, hi), np.where(dc < .06, .004, a.body_clear) + th), (Field(SV, lo, hi), np.where(dc < .06, .004, a.clear) + th), (Field(SHm, lo, hi, h=.003), a.helmet_clear + th)]
-    start = X0
-    if a.below: B = np.load(a.below)['X1']; start = B + (X0 - B) * hd[:, None]; pin = pin * hd
-    X1 = np.load(a.sheet)['X1'] if a.sheet else simulate(X0, T, solids, pin, soft, a.extra * (a.low + (1 - a.low) * hd), a.bend, start)
-    for m in lods:
-        if not len(m['pts']): continue
-        A = m['pts'][:, :3].astype(float); U = follow(A, X0, X1, T); t = f.tris(m['F']); q = f.pieces(A, t); s = f.ride(A, q)[3] if q.max() else []
-        if len(s): U[s] = A[s] + (U[s] - A[s]).mean(0)
-        m['pts'][:, :3] = U; f.renormal(m, A, U)
+    a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='+'); a.add_argument('--start', required=True); a.add_argument('--helmet', nargs='+', required=True); a.add_argument('--body', required=True)
+    a.add_argument('--clear', type=float, default=.016); a.add_argument('--helmet-clear', type=float, default=.009); a.add_argument('--body-clear', type=float, default=.008); a.add_argument('--below'); a.add_argument('--gap', type=float, default=.022)
+    a.add_argument('--stiff', type=float, default=.25); a.add_argument('--panel', type=float, default=.5); a.add_argument('--ease', type=float, default=.03); a.add_argument('--cord', type=float, default=.08); a.add_argument('--cord-width', type=float, default=.07); a.add_argument('--room'); a.add_argument('--hold', type=float, default=0); a.add_argument('--steps', type=int, default=1100); a = a.parse_args()
+    head, lods = f.load(a.cloak); clean = f.load(a.start)[1]; l = clean[0]; fitted = lods[0]['pts'][:, :3].astype(float)
+    fine = lambda p: min(f.load(p)[1], key=lambda l: l['res']); solid = lambda ps, s: np.concatenate([f.sample(v['pts'][:, :3].astype(float), f.tris(v['F']), s) for v in map(fine, ps)])
+    P = l['pts'][:, :3].astype(float); X0, T, ids = sheet(l, P); E, _, rim = links(T); t = f.tris(l['F']); pc = f.pieces(P, t); XF = follow(X0, P[ids], fitted[ids], np.unique(T_coarse(T, len(ids)), axis=0))
+    lo, hi = np.minimum(X0.min(0), XF.min(0)) - .12, np.maximum(X0.max(0), XF.max(0)) + .08
+    buckle = f.ride(P, pc)[3]; dc = Tree(P[buckle]).query(X0)[0]; pin = np.clip((dc - .02) / .04, 0, 1); home = X0 + (fitted[buckle] - P[buckle]).mean(0); hd = np.clip((X0[:, 1] - .56) / .08, 0, 1)
+    e0, e1 = (np.linalg.norm(Z[E[:, 0]] - Z[E[:, 1]], axis=1) for Z in (X0, XF)); g = np.bincount(E.ravel(), np.repeat(e1 / e0, 2), len(X0)) / np.bincount(E.ravel(), minlength=len(X0)); A = f.graph(X0, T, np.ones(len(X0), int), np.zeros(len(X0), int))
+    for _ in range(40): g = .5 * g + .5 * (A @ g)                                                                                 # the pattern pieces get larger, not lumpier
+    soft = np.zeros(len(X0)); end = rim[np.abs(X0[rim, 0]) > .3]
+    if a.hold: soft = a.hold * np.clip(1 - Tree(X0[end]).query(X0)[0] / .07, 0, 1)
+    room = np.load(a.room)['room'] if a.room else 0
+    solids = [(Field(f.sample(*body(a.body), .0025), lo, hi), np.where(dc < .06, .004, a.body_clear + room)), (Field(solid(a.vests, .0025), lo, hi), np.where(dc < .06, .006, a.clear + room)), (Field(solid(a.helmet, .002), lo, hi, h=.003), np.full(len(X0), a.helmet_clear))]
+    brim = rim[(X0[rim, 1] > .55) & (X0[rim, 2] < .1)]; cord = np.clip(1 - Tree(X0[brim]).query(X0)[0] / a.cord_width, 0, 1) * np.clip((X0[:, 1] - .53) / .04, 0, 1) * np.clip((.78 - X0[:, 1]) / .06, 0, 1); grow = np.clip(g - 1, -.02, .45) + a.ease - a.cord * cord; kw = dict(stiff=a.stiff, panel=a.panel, gap=a.gap)
+    if a.below: B = np.load(a.below)['X1']; X1 = simulate(X0, T, grow, solids, pin * hd, B, soft * 0, deep=.08, sub=a.steps, **kw)
+    else: X1 = simulate(X0, T, grow, solids, pin, home, soft, deep=.08, sub=a.steps, **kw)
+    for m, c in zip(lods, clean):
+        if len(m['pts']): A_ = c['pts'][:, :3].astype(float); U = follow(A_, X0, X1, T); m['pts'][:, :3] = U; m['nor'][:] = c['nor']; f.renormal(m, A_, U)
     f.save(a.out, head, lods); np.savez(a.out[:-4] + '.npz', X0=X0, X1=X1, T=T)
 
 
