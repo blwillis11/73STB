@@ -22,6 +22,10 @@ from scipy.sparse.csgraph import connected_components
 
 ARM = ('leftarm', 'leftarmroll', 'leftforearm', 'rightarm', 'rightarmroll', 'rightforearm')
 H = .004  # grid cell of the vest solid, metres
+# The Recon Cloaks mod's texture and material, and our copies of them; save() swaps the paths
+OWN = 'z\\73stb\\addons\\armor\\data\\facewear\\data\\reconhood\\'
+PATHS = {'reconcloaks\\reconcloaks_characters\\headgear\\data\\h_reconcloak_oli_co.paa': OWN + 'recon_cloak_oli_co.paa',
+         'reconcloaks\\reconcloaks_characters\\headgear\\data\\h_reconcloak.rvmat': OWN + 'recon_cloak.rvmat'}
 
 
 # ---- MLOD ----
@@ -50,6 +54,8 @@ def load(path):
 
 
 def save(path, head, lods):
+    for l in lods:
+        for old, new in PATHS.items(): l['raw'] = l['raw'].replace(old.encode() + b'\0', new.encode() + b'\0')
     with open(path, 'wb') as f:
         f.write(head)
         for l in lods:
