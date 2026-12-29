@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-28
+
+Aux mod only.
+
+### Fixed
+
+- The aux mod works without Hannibal Weapon Systems again. With it loaded, the AUG A7 takes the 73rd's shells, the SMG crate and supply pod hold HVAP-1s, and the Jackdaw and drop pod have 73rd crews.
+
 ## [1.6.0] - 2026-12-28
 
 The items that moved to Hannibal Weapon Systems were never in the Workshop version of the aux mod.
