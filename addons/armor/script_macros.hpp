@@ -5511,3 +5511,23 @@ class HitpointsProtectionInfo {  \
   RECON_CLOAK(COLOR,Sharpshooter_Army); \
   RECON_CLOAK(COLOR,Breacher_Army); \
   RECON_CLOAK(COLOR,A_BaseSec_Army)
+
+// The arsenal keeps the last class of a color, so these have to stand before the cloak without a shape
+#define RECON_CLOAK_INFO(COLOR,TYPE,CAMO) class COLOR##_##TYPE {model = "STB73_ReconCloak"; camo = QUOTE(CAMO);}
+
+#define RECON_CLOAK_INFOS(COLOR,CAMO) \
+  RECON_CLOAK_INFO(COLOR,None,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Light,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Pads,CAMO); \
+  RECON_CLOAK_INFO(COLOR,ODST,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Sharpshooter,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Breacher,CAMO); \
+  RECON_CLOAK_INFO(COLOR,A_BaseSec,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,None_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Light_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Pads_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,ODST_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Sharpshooter_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Breacher_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,A_BaseSec_Army,CAMO)

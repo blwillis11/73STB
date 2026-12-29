@@ -3729,6 +3729,14 @@ class XtdGearInfos
     };
     class CfgGlasses
     {
+        // the shapes first, the arsenal keeps the last class of a color
+        RECON_CLOAK_INFOS(STB73_ReconCloak,Olive);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Black,Black);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Sand,Sand);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Arid,Arid);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Arctic,Arctic);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Urban,Urban);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Woodland,Woodland);
         class STB73_ReconCloak
         {
             model = "STB73_ReconCloak";
