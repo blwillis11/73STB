@@ -11,7 +11,7 @@ lies as in that other run, so two hoods can share one pair of shoulders. --sheet
 
 Used for the cloaks in this repo (clearance in m, other options, --draped of the second command):
     None .022 --hold 0 --low .2, 1       Light .022 --hold 0 --low .2, 1    Pads .033, .5         ODST .032, .5
-    Sharpshooter .028, 1                 Breacher .028, 1                   one-size .022, 1      A_BaseSec .036 --hold 0 --extra .03, 1
+    Sharpshooter .028, 1                 Breacher .028, 1                   one-size .022, 1      A_BaseSec .042 --extra .06, 1
 """
 import argparse
 import numpy as np
