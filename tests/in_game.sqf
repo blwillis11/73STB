@@ -8,18 +8,19 @@ STBT_classes = {
 	params ["_root", ["_extra", "true"]];
 	(format ["((toLower configName _x) find 'stb73_') == 0 && {getNumber (_x >> 'scope') == 2} && {%1}", _extra]) configClasses (configFile >> _root)
 };
-// Fails with the first few of a list, so that the line stays short enough for Arma's log
+// Fails with the first few of a list, so that the line stays short enough for Arma's log. All of them are in the log too
 STBT_none = {
 	params ["_list", "_what"];
 	private _some = (_list select [0, 8]) joinString ", ";
+	{diag_log text format ["%1: %2", _what, _x]} forEach _list;
 	[_list isEqualTo [], format ["%1 %2: %3", count _list, _what, _some]] call TK_check;
 };
-// Whether a file of the config is there. Colors made by the engine, "#(...)", and empty ones are fine
+// Whether a file of the config is there. Colors made by the engine, "#(...)", empty ones and "-", which means no model, are fine
 STBT_isThere = {
-	params ["_path", ["_ending", ""]];
-	if (_path isEqualTo "" || {(_path select [0, 1]) isEqualTo "#"}) exitWith {true};
-	if (_ending isNotEqualTo "" && {!(_ending in toLower _path)}) then {_path = _path + _ending};
-	fileExists _path
+	params ["_path", "_ending"];
+	if (_path in ["", "-"] || {(_path select [0, 1]) isEqualTo "#"}) exitWith {true};
+	// Arma adds a missing ending by itself
+	fileExists _path || {fileExists (_path + _ending)}
 };
 STBT_naked = {
 	removeAllWeapons player; removeAllItems player; removeAllAssignedItems player; removeUniform player;
@@ -67,7 +68,7 @@ STBT_naked = {
 				_count = _count + 1;
 				private _class = _x;
 				private _files = [[getText (_class >> "model"), ".p3d"], [getText (_class >> "ItemInfo" >> "uniformModel"), ".p3d"]];
-				{_files pushBack [_x, ""]} forEach ((getArray (_class >> "hiddenSelectionsTextures")) select {_x isEqualType ""});
+				{_files pushBack [_x, ".paa"]} forEach ((getArray (_class >> "hiddenSelectionsTextures")) select {_x isEqualType ""});
 				{
 					if !(_x call STBT_isThere) then {_bad pushBackUnique format ["%1 in %2", _x select 0, configName _class]};
 				} forEach _files;
