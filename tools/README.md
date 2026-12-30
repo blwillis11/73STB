@@ -22,20 +22,10 @@ Then, from the 73STB folder:
 | What is in a model, or with `--rev` what changed | `python3 ../Hannibal-Weapon-Systems/tools/hws.py model <x.p3d>` |
 | The same for an animation | `python3 ../Hannibal-Weapon-Systems/tools/hws.py animation <x.rtm>` |
 | `.paa` to `.png`, and back | `python3 ../Hannibal-Weapon-Systems/tools/hws.py png <x_co.paa> -o <folder>`, `... paa <x_co.png>` |
+| Units, crews and groups that don't exist or that a Zeus can't see | `python3 ../Hannibal-Weapon-Systems/tools/hws.py configs` |
+| What is in a `.pbo`, or a built config as text | `... pbo <x.pbo>`, `... config <config.bin>` |
 
 A job that other mods could use goes there, not here.
-
-## More shared tools, in the OCI repository
-
-[`tools/` in Outer-Colony-Insurgency](https://github.com/blwillis11/Outer-Colony-Insurgency/tree/main/tools) also works on any mod. Use it for what `hws.py` doesn't do:
-
-| Job | Script in its `tools/arma` |
-|---|---|
-| Config check without the game: undefined units and crews, braces, group files that never load, things a Zeus can't see | `check_mod.py <mod folder>` |
-| List or copy files out of a `.pbo` | `pbo.py` |
-| A built `config.bin` as text | `derap.py` |
-| Shape of a built model (ODOL), also as a picture | `odol.py`, `render.py` |
-| Soldiers in Arma's own poses, for pictures | `rtm.py`, `skin.py` |
 
 ## Only for 73STB
 
