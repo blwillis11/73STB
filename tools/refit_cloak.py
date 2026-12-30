@@ -149,7 +149,7 @@ class Job:
 
     def touch(s, src):
         """Tidying and the pose fixes move the cloth by a few mm. Raise what shows through after them, on each level by itself."""
-        path, spots = s.at('done_' + src), 'touch_%s.npz' % src; body = [p.Armor(s.set['character'], body=True)]; X = p.poses(s.set['test_poses'], LIFT); note = []; vests = {v: p.Armor(s.tcp([v])[0]) for v in {*s.o['test'], *s.o['fit']}}
+        path, spots = s.at('done_' + src), 'touch_%s.npz' % src; before = f.load(path)[1]; body = [p.Armor(s.set['character'], body=True)]; X = p.poses(s.set['test_poses'], LIFT); note = []; vests = {v: p.Armor(s.tcp([v])[0]) for v in {*s.o['test'], *s.o['fit']}}
         for res in (1., 1100., 2., 3., 4.):
             A = [vests[v] for v in (s.o['test'] if res == 1 else s.o['fit'])] + (body if res in (1, 1100) else []); todo = [(v, x) for v in A for x in X.values()]
             least = 1e9
@@ -159,11 +159,20 @@ class Job:
                 with ThreadPoolExecutor(4) as e: r = list(e.map(one, todo))
                 n = sum(x[2] for x in r); note.append('%g: %d' % (res, n)); todo = [q for q, x in zip(todo, r) if x[2]]      # raising only covers more, so clean poses stay clean
                 if n < least: least = n; best = next(l for l in f.load(path)[1] if abs(l['res'] - res) < 1e-3 * max(res, 1))
-                if n <= (FEW if res == 1 else 0) or i == 3: break                            # up close a bump would be worse than a few points
+                if n <= (2 * FEW if res == 1 else 0) or i == 3: break                            # up close a bump would be worse than a few points
                 if os.path.exists(s.at(spots)): os.remove(s.at(spots))
                 s.lift(r, spots); head, L = f.load(path); s.raised([l for l in L if abs(l['res'] - res) < 1e-3 * max(res, 1)], spots); f.save(path, head, L)
             head, L = f.load(path); f.save(path, head, [best if abs(l['res'] - res) < 1e-3 * max(res, 1) else l for l in L])      # the pass that left the least
-        s.say(src, 'raised after the last steps, points left per level:', ', '.join(note))
+        s.better(path, before); s.say(src, 'raised after the last steps, points left per level:', ', '.join(note))
+
+    def better(s, path, before):
+        """Raising can push coarse triangles into another spot. Per level the version stays that shows less in the poses seen most."""
+        head, L = f.load(path); v = p.Armor(s.tcp(s.o['fit'])[0]); X = p.poses(s.set['test_poses'], ['rest', 'r_low', 'r_aim', 'r_crouch']); other = path + '.before'; f.save(other, head, before)
+        def shows(q): C = p.Cloak(q[0], s.up, q[1]); return sum((C.head[j] < .1).sum() for k, h, j in (C.poke(v, x) for x in X.values()))
+        R = (1100., 2., 3., 4.)
+        with ThreadPoolExecutor(4) as e: n = list(e.map(shows, [(q, r) for r in R for q in (path, other)]))
+        old = [r for i, r in enumerate(R) if n[2 * i + 1] < n[2 * i]]; f.save(path, head, [b if any(abs(l['res'] - r) < 1e-3 * max(r, 1) for r in old) else l for l, b in zip(L, before)]); os.remove(other)
+        s.say(os.path.basename(path), 'levels: raised/before', dict(zip(R, zip(map(int, n[::2]), map(int, n[1::2])))))
 
     def rebone(s, L):
         z = np.load(s.at('follow.npz')); names = sorted(f.BONES)

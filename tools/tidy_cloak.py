@@ -133,10 +133,11 @@ def again(l, o):
     Y = nudge(X, Tm, np.unique(P0.round(5), axis=0, return_inverse=True)[1].ravel(), D, f.graph(P0, T, lay, pc), .02); l['pts'][:, :3] = Y; f.renormal(l, X, Y)
 
 
-def settle(l, o, lead, moves, cap=.02, top=.60, over=0., soft=0):
+def settle(l, o, lead, moves, cap=.02, top=.60, over=0., soft=0, keep=1.):
     """The last word for a coarser level: in no pose does it lie under the finest one. The lining goes along."""
     P0, X = o['pts'][:, :3].astype(float), l['pts'][:, :3].astype(float); T = f.tris(o['F']); pc = f.pieces(P0, T); _, lay, _ = f.outward(P0, T, f.weights(o)); W = f.weights(l); up = (pc == 0) & (lay == 1); Tu = T[up[T].all(1)]; Z, R, N, B = lead[1:]
     free = 1 - np.clip(np.maximum(W.get('head', np.zeros(len(X))), (X[:, 1] > top) * 1.) / .25, 0, 1); Y = X.copy()
+    free = free * keep
     if (pc != 0).any(): free *= np.clip((Tree(X[(pc != 0) & (X[:, 1] < .62)]).query(X)[0] - .015) / .03, 0, 1) if ((pc != 0) & (X[:, 1] < .62)).any() else 1   # the buckle stays on top
     e = np.unique(np.sort(np.concatenate([Tu[:, [0, 1]], Tu[:, [1, 2]], Tu[:, [2, 0]]]), 1), axis=0); near = Tree(X[up]).query_pairs(1e-4, output_type='ndarray'); e = np.concatenate([e, np.nonzero(up)[0][near]]); deg = np.bincount(e.ravel(), minlength=len(X))[:, None] + 1.
     def spread(d, n=8):                                                                          # stiff cloth: what lifts one point lifts the cloth around it
