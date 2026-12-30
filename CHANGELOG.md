@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-30
+
 ### Fixed
 
 - The arsenal, editor and launcher show the unit logo for both mods instead of a blank puzzle piece.
