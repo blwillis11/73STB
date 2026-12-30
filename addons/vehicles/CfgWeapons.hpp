@@ -15,5 +15,4 @@ class CfgWeapons
 			mass=25;
 		};
 	};
-    #include "data\VT37X_weapon.hpp"
 };

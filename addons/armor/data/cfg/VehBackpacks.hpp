@@ -1,5 +1,3 @@
-class Bag_Base;
-
 class TCP_B_NCO_1_Base: Bag_Base
 {
 	author="$STR_TCP_Data_Author";
@@ -66,6 +64,7 @@ class TCP_B_NCO_1_Base: Bag_Base
 					TCP_V_M43D_SHARPSHOOTER_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_1_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_1_2_Base=1;
+					STB73_BAG_VESTS_M43D1
 				};
 			};
 			class M43A
@@ -103,6 +102,7 @@ class TCP_B_NCO_1_Base: Bag_Base
 					TCP_V_M43A_GungnirL_3_Base=1;
 					TCP_V_M43A_GungnirL_3_1_Base=1;
 					TCP_V_M43A_GungnirL_3_2_Base=1;
+					STB73_BAG_VESTS_M43A
 				};
 			};
 			class M43D
@@ -155,6 +155,7 @@ class TCP_B_NCO_1_Base: Bag_Base
 					TCP_V_M43D_SHARPSHOOTER_4_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_4_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_4_2_Base=1;
+					STB73_BAG_VESTS_M43D
 				};
 			};
 		};
@@ -256,6 +257,7 @@ class TCP_B_NCO_2_Base: Bag_Base
 					TCP_V_M43D_SHARPSHOOTER_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_1_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_1_2_Base=1;
+					STB73_BAG_VESTS_M43D1
 				};
 			};
 			class M43A
@@ -293,6 +295,7 @@ class TCP_B_NCO_2_Base: Bag_Base
 					TCP_V_M43A_GungnirL_3_Base=1;
 					TCP_V_M43A_GungnirL_3_1_Base=1;
 					TCP_V_M43A_GungnirL_3_2_Base=1;
+					STB73_BAG_VESTS_M43A
 				};
 			};
 			class M43D
@@ -345,6 +348,7 @@ class TCP_B_NCO_2_Base: Bag_Base
 					TCP_V_M43D_SHARPSHOOTER_4_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_4_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_4_2_Base=1;
+					STB73_BAG_VESTS_M43D
 				};
 			};
 		};
@@ -440,6 +444,7 @@ class TCP_B_NCO_3_Base: Bag_Base
 					TCP_V_M43D_SHARPSHOOTER_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_1_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_1_2_Base=1;
+					STB73_BAG_VESTS_M43D1
 				};
 			};
 			class M43A
@@ -477,6 +482,7 @@ class TCP_B_NCO_3_Base: Bag_Base
 					TCP_V_M43A_GungnirL_3_Base=1;
 					TCP_V_M43A_GungnirL_3_1_Base=1;
 					TCP_V_M43A_GungnirL_3_2_Base=1;
+					STB73_BAG_VESTS_M43A
 				};
 			};
 			class M43D
@@ -529,6 +535,7 @@ class TCP_B_NCO_3_Base: Bag_Base
 					TCP_V_M43D_SHARPSHOOTER_4_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_4_1_Base=1;
 					TCP_V_M43D_SHARPSHOOTER_4_2_Base=1;
+					STB73_BAG_VESTS_M43D
 				};
 			};
 		};

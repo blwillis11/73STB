@@ -2,14 +2,6 @@
 
 Work by others in this mod, under its own licence and not the mod's LICENSE.
 
-## HVAP-1
+- **[73] Recon Cloak** (`addons/armor/data/facewear/data/reconHood`): by OokamiJamie, from [JAM - Recon Cloaks 2035](https://steamcommunity.com/sharedfiles/filedetails/?id=3553877393). Used and changed with the author's permission. The Olive, Black and Sand colors are theirs. The Arid, Arctic, Urban and Woodland ones put the camos of our uniforms on their olive texture.
 
-- Model: "HVAP-1" (https://skfb.ly/ouIYY) by valterjherson1, licensed under Creative Commons Attribution 4.0
-  (http://creativecommons.org/licenses/by/4.0/). Changed for Arma 3: new stock, handguard, rail, sights, magazine and
-  textures, distance versions, shadow and collision shapes, memory points.
-- Sounds: cut from The Free Firearm Sound Library by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney, CC0
-  (https://opengameart.org/content/the-free-firearm-sound-library).
-
-## Drop pod
-
-- Model: Halo 3 style drop pod (SOEIV) by Yngvar.
+The HVAP-1, drop pod and mortars, with their credits, are in the Hannibal Weapon Systems mod.

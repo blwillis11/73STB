@@ -21,7 +21,6 @@ class CfgPatches {
         };
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "STB73_Main",
             "STB73_armor"
         };
         authors[] = {"73rd S-4 Team"};

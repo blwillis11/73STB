@@ -67,11 +67,12 @@ private _plain = {
 	if (_path select [0, 1] isEqualTo "\") then {_path select [1]} else {_path}
 };
 private _shown = (getObjectTextures _unit) apply {_x call _plain};
-(_unit getVariable ["STB73_dressState", [[], [], []]]) params ["_lastState", "_lastKeys", "_lastShown"];
+(_unit getVariable ["STB73_dressState", [[], [], 0]]) params ["_lastState", "_lastKeys", "_repeats"];
 private _isSame = _state isEqualTo _lastState;
-//     A difference that was already there last time is not sent again, so nothing can repeat with every shot
+//     Arma can put the config textures back more than once after a new uniform, so a difference is sent again, but only
+//     five times for the same state. Something else that keeps changing the textures can not make this repeat forever
 if (_isSame && {
-	_shown isEqualTo _lastShown
+	_repeats >= 5
 	|| {(_lastKeys findIf {(_shown param [_x select 0, "?"]) isNotEqualTo (_x select 1)}) < 0}
 }) exitWith {};
 
@@ -130,13 +131,18 @@ _textures set ["nameplate_text", _text];
 _textures set ["rank_sleeve", ""];
 _textures set ["rank_shoulder", ""];
 _textures set [["rank_sleeve", "rank_shoulder"] select _isOfficer, _rankTexture];
-// The Navy jacket shows every rank on the collar as well, white TCP art would not show up there
-private _collar = _rankTexture;
+// The Navy jacket shows every rank on the collar as well, with the picture of the TCP ranks.
+// Officers have TCP's Navy set, gold and silver as on real pins. The unit's Navy branches list no officers, so it is
+// read from TCP's own Navy class. Chevrons are black, white ones would not show on the white cloth.
+// Chevrons fill the picture, so they have a plane of their own that fits the collar's height
+private _collarCfg = _ranksCfg >> _affiliation >> "Ranks" >> _grade;
 if (_isOfficer) then {
-	_collar = getText (configFile >> "CfgSTB73Dress" >> "RanksCollar" >> _grade);
-	if (_collar isEqualTo "") then {_collar = getText (_ranksCfg >> _affiliation >> "Ranks" >> _grade >> "black")};
+	private _classes = ["NAVCOM", _affiliation, "UNICOM"] apply {_ranksCfg >> _x >> "Ranks" >> _grade};
+	_collarCfg = _classes select ((_classes findIf {isText (_x >> "white")}) max 0);
 };
-_textures set ["rank_collar", _collar];
+private _collar = getText (_collarCfg >> (["black", "white"] select _isOfficer));
+_textures set ["rank_collar", ["", _collar] select _isOfficer];
+_textures set ["rank_collar_enlisted", [_collar, ""] select _isOfficer];
 if (_isOfficer && {getNumber (_uniformCfg >> "STB73_darkRank") == 1}) then {
 	_textures set ["rank_shoulder", getText (configFile >> "CfgSTB73Dress" >> "RanksBoard" >> _grade)];
 };
@@ -205,9 +211,7 @@ private _keys = [];
 		};
 	};
 } forEach getArray (_vehicleCfg >> "hiddenSelections");
-_unit setVariable ["STB73_dressState", [_state, _keys, [[], _shown] select _isSame]];
+_unit setVariable ["STB73_dressState", [_state, _keys, [0, _repeats + 1] select _isSame]];
 
 // --- Look again after Arma has put the config textures back. Nothing is sent when they are still right
-if (!_isSame) then {
-	{[{_this call STB73_fnc_dressUpdate}, [_unit], _x] call CBA_fnc_waitAndExecute} forEach [0.5, 2];
-};
+{[{_this call STB73_fnc_dressUpdate}, [_unit], _x] call CBA_fnc_waitAndExecute} forEach [0.5, 2];

@@ -9,15 +9,89 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Main menu background that fades through the unit's pictures.
-- Captions, unit name and progress bar on the loading screens.
-- HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
-- Drop pod (SOEIV): a one-man pod in the style of Halo 3, modeled by Yngvar. The doors open or blow off, an air brake folds out above it on the way down, stored weapons show on its racks, and two live camera screens sit in the door. It can be placed in Eden and Zeus.
+- [73] Recon Cloak facewear, from OokamiJamie's JAM - Recon Cloaks 2035, in Olive, Black, Sand, Arid, Arctic, Urban and Woodland. It takes the shape of the M43/D or M43/A vest you wear, and its hood fits the ECH55D or the Army helmets.
+
+## [1.6.2] - 2026-12-29
+
+Armor mod only.
+
+### Fixed
+
+- TCP backpacks such as Assaulter 2, Breacher 1 and Medic 1 move their chest pouches off the chest plate with the 73rd's vests on.
+
+## [1.6.1] - 2026-12-28
+
+Aux mod only.
+
+### Fixed
+
+- The aux mod works without Hannibal Weapon Systems again. With it loaded, the AUG A7 takes the 73rd's shells, the SMG crate and supply pod hold HVAP-1s, and the Jackdaw and drop pod have 73rd crews.
+
+## [1.6.0] - 2026-12-28
+
+The items that moved to Hannibal Weapon Systems were never in the Workshop version of the aux mod.
+
+### Added
+
+- ODST vest and shoulder textures by Kermitlefrawg for Trident, Atlas and Hades, in all five colors. The Standard shoulders have them for Atlas only.
+- The unit's four Warthogs can be picked in Pelican Air Assault and Resupply.
+- Pelican Air Assault: a setting for the direction the squads move off in.
 
 ### Changed
 
+- The Hannibal Weapon Systems mod is required now.
+- The AUG A7's launcher and shotgun take the 73rd's 40 mm and 12 gauge shells on top of Hannibal's own.
+- The Pelican Air Assault, Pelican Resupply and ODST Drop windows look like the trait selector, and ODST Drop remembers its picks.
+- Pelican Air Assault: squads and vehicle stop about 40 m from the Pelican and wait for orders, unless they have map markers to follow.
+- Hold Pressure stops bleeding from the head or body while someone holds it, up to 30 seconds at a time.
+- Jump pack: landings slower than 5 m/s are protected with the pack on too.
+- Supply crates and pods hold current weapons in place of ones that no longer exist.
+- Dress uniforms: smoother trousers and waist, a better fit at the neck and shoulders, and a shoulder cord that follows the cloth.
+- Navy dress uniform: the collar shows TCP's Navy ranks for officers and black chevrons for enlisted.
+
+### Removed
+
+- AUG A7 and HVAP-1, with their attachments, 6.8x51 mm, .45 ACP and 5x23 mm AUG magazines. They are in the Hannibal Weapon Systems mod now, under new item names.
+- FV-37 Jackdaw, all versions, with its key binds. It is in the Hannibal Weapon Systems mod now, under new item names.
+
+### Fixed
+
+- Pelican Air Assault, Pelican Resupply and ODST Drop: wrong or missing units, pods and waypoints, tipping cargo, and squads left aboard.
+- Tropic ODSTs, default kits and squads that used items which no longer exist.
+- Jump pack: magazines keep their ammo and weapons keep their attachments.
+- Vehicles: the unload key, thrusters after the pilot leaves, and the paint lists.
+- Dress uniforms: the name plate and rank no longer go missing after a uniform change.
+
+## [1.5.1] - 2026-12-28
+
+Armor mod only.
+
+### Changed
+
+- The Company billet is now Trident, for M43D vests and ECH55D helmets. The item names changed with it.
 - Marine dress uniform: one uniform for enlisted and officers, with or without the cord. The rank in the settings decides where it shows. The old officer uniform is hidden, not removed, so existing loadouts and missions that use it do not break.
 - Dress cap: the arsenal lists one cap, and its emblem follows the branch in the settings. Without a branch it is the general UNSC cap. Loadouts with the old caps still work.
+
+### Fixed
+
+- Missing textures on the Trident (formerly Company) helmets.
+- Dress uniforms: rank pins on the shoulder straps lie the right way, warrant officers have their own pins, majors and lieutenant colonels wear TCP's leaf, and the name plate text is sharper.
+- Dress uniforms: rounder, flatter buttons and a new belt buckle with the UNSC emblem. Buttons, patches and ranks sit on the cloth instead of floating above it.
+- Dress uniforms: the collar, straps and pockets have the same cloth as the jacket, the shoulders follow the line of Arma's own Army dress uniform, the side of the jacket stays in place when the arm is raised, the sleeve runs into the chest at one clean seam, and the sleeve patch is filled.
+- Dress uniforms: ribbons sit as on the website, with a short row centered on top, and repeat awards have gold and silver stars.
+- Dress cap: it fits closely around the head, the crown is smaller and has no blotches, and the badge is one raised piece on the band.
+- Navy dress uniform: the cuffs show the sleeve insignia and the shoulders the shoulder board insignia of each officer and warrant officer rank, without anchors. The boards stay white.
+
+## [1.5.0] - 2026-12-28
+
+### Added
+
+- Main menu background that fades through the unit's pictures.
+- Captions, unit name and progress bar on the loading screens.
+- HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. Damage matches the vanilla .45 SMG.
+
+### Changed
+
 - New splash screen, title and Join Server button, in the style of 73stb.com.
 - TCP's own main menu is off by default, so ours shows. It can be switched on in Addon Options.
 - The trait selector is one screen in the style of the unit website. It marks the trait you have and shows the trait log beside the choices.
@@ -33,12 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OPTRE, First Contact and Age of Reclamation vehicles (Vipers, Banshees, Phantoms, Scarabs and others) get back their own radar and other sensors, which our mod had blanked.
 - Black gap between the splash screens and dark strip on the map loading screens.
 - Trait log entries getting lost when two players choose a trait at the same time.
-- Dress uniforms: rank pins on the shoulder straps lie the right way, warrant officers have their own pins, majors and lieutenant colonels wear TCP's leaf, and the name plate text is sharper.
-- Dress uniforms: rounder, flatter buttons and a new belt buckle with the UNSC emblem. Buttons, patches and ranks sit on the cloth instead of floating above it.
-- Dress uniforms: the collar, straps and pockets have the same cloth as the jacket, the shoulders follow the line of Arma's own Army dress uniform, the side of the jacket stays in place when the arm is raised, the sleeve runs into the chest at one clean seam, and the sleeve patch is filled.
-- Dress uniforms: ribbons sit as on the website, with a short row centered on top, and repeat awards have gold and silver stars. Run tools/update_dress_roster.py to get the counts.
-- Dress cap: it fits closely around the head, the crown is smaller and has no blotches, and the badge is one raised piece on the band.
-- Navy dress uniform: the cuffs show the sleeve insignia and the shoulders the shoulder board insignia of each officer and warrant officer rank, without anchors. The boards stay white.
+- Navy dress uniform cuffs: officers have the gold star above their stripes, warrant officers the crossed anchors.
 - AUG A7: iron sights no longer run into the eye when firing.
 - AUG A7: the left hand rests on the gun when holding and reloading, instead of sinking into it.
 - AUG A7: the left elbow no longer swings up beside the head halfway through a prone reload.

@@ -34,18 +34,13 @@ class CfgPatches {
             "STB73_AV22C_Sparrowhawk",
             "STB73_AV18_Dragonfly",
             "STB73_F29_Nandao_VTOL",
-            "STB73_VT37X",
-            "STB73_VT37X_CAS",
-            "STB73_VT37X_EW",
-            "STB73_VT37X_CAP",
             "STB73_YSS_1000_A_VTOL_Single",
             "STB73_M875",
             "STB73_M808BM_MBT",
             "STB73_M808B2_MBT",
             "STB73_cart"
         }; 
-        weapons[] = {
-        };
+        weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "OPTRE_UNSC_Units_Army",
@@ -58,8 +53,6 @@ class CfgPatches {
     };
 };
 class EventHandlers;
-#include "data\VT37X_ui.hpp"
-#include "data\VT37X_moves.hpp"
 
 // configs go here
 

@@ -155,7 +155,6 @@ class STB73_MA37K: OPTRE_MA37K
     };
 };
 
-#include "HVAP1\hvap1.hpp"
 
 class STB73_MA5B: NSWep_MA5B
 {

@@ -12,6 +12,26 @@ class CfgPatches {
             "TCP_Characters",
             "TCP_Characters_BLUFOR_UNSC_Marines_Headgear_helmet_ECH55D",
             "TCP_Characters_BLUFOR_UNSC_Marines_Vests_M43D",
+            // The backpacks changed in data\cfg\BackpackVests.hpp and VehBackpacks.hpp
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Ammo_Bearer_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Assaulter_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Assaulter_2",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Autorifleman_2",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Breacher_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Engineer_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Grenadier_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Marksman_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Marksman_3",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Medic_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Medic_2",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_NCO_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_NCO_2",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_NCO_3",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Rifleman_2",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Rifleman_3",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Rifleman_4",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Sapper_1",
+            "TCP_Characters_BLUFOR_UNSC_Army_Backpacks_Sniper_2",
             "OPTRE_UNSC_Units_Army",
             "OPTRE_FC_Units_Marines",
             // Load first, see class ItemInfo in CfgWeapons.hpp and class EventHandlers in CfgVehicles.hpp
@@ -30,6 +50,19 @@ class CfgPatches {
 
 // configs go here
 
+
+class CfgFunctions {
+    class STB73 {
+        tag = "STB73";
+        class Armor {
+            file = "z\73STB\addons\armor\functions";
+            class cloakInit {
+                description = "Recon Cloak - swaps its shape in the cases TCP does not see";
+                postInit = 1;
+            };
+        };
+    };
+};
 
 class TCP_equipmentTypes;
 class TCP_uniformDecals;
