@@ -5475,3 +5475,59 @@ class HitpointsProtectionInfo {  \
   WEP_CLASS_GLOVES_BLOUSED_UNZIPPED_KNEEPADS(CAMO,TacShirt,QuarterRoll)                        
 
 #define CN_SOUND(base,dur) QUOTE(TRIPLES(ADDON,base,dur))
+
+// The Recon Cloak, see CfgGlasses.hpp
+#define RECON_CLOAK_TYPE(TYPE,ITEMS) \
+  class TYPE \
+  { \
+    indirectCompatibility = 2; \
+    class compatibleItems \
+    { \
+      ITEMS \
+    }; \
+  }
+
+#define RECON_CLOAK(COLOR,TYPE) \
+  class COLOR##_##TYPE : COLOR \
+  { \
+    scope = 1; \
+    ace_arsenal_uniqueBase = QUOTE(COLOR); \
+    model = Q(z\73STB\addons\armor\data\facewear\data\reconHood\ReconCloak_##TYPE.p3d); \
+  }
+
+#define RECON_CLOAK_SHAPES(COLOR) \
+  RECON_CLOAK(COLOR,None); \
+  RECON_CLOAK(COLOR,Light); \
+  RECON_CLOAK(COLOR,Pads); \
+  RECON_CLOAK(COLOR,ODST); \
+  RECON_CLOAK(COLOR,Sharpshooter); \
+  RECON_CLOAK(COLOR,Breacher); \
+  RECON_CLOAK(COLOR,A_BaseSec); \
+  RECON_CLOAK(COLOR,Army); \
+  RECON_CLOAK(COLOR,None_Army); \
+  RECON_CLOAK(COLOR,Light_Army); \
+  RECON_CLOAK(COLOR,Pads_Army); \
+  RECON_CLOAK(COLOR,ODST_Army); \
+  RECON_CLOAK(COLOR,Sharpshooter_Army); \
+  RECON_CLOAK(COLOR,Breacher_Army); \
+  RECON_CLOAK(COLOR,A_BaseSec_Army)
+
+// The arsenal keeps the last class of a color, so these have to stand before the cloak without a shape
+#define RECON_CLOAK_INFO(COLOR,TYPE,CAMO) class COLOR##_##TYPE {model = "STB73_ReconCloak"; camo = QUOTE(CAMO);}
+
+#define RECON_CLOAK_INFOS(COLOR,CAMO) \
+  RECON_CLOAK_INFO(COLOR,None,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Light,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Pads,CAMO); \
+  RECON_CLOAK_INFO(COLOR,ODST,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Sharpshooter,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Breacher,CAMO); \
+  RECON_CLOAK_INFO(COLOR,A_BaseSec,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,None_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Light_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Pads_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,ODST_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Sharpshooter_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,Breacher_Army,CAMO); \
+  RECON_CLOAK_INFO(COLOR,A_BaseSec_Army,CAMO)

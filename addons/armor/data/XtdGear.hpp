@@ -3689,11 +3689,88 @@ class XtdGearModels
 			};
 		};
 	};
+    class CfgGlasses
+    {
+        class STB73_ReconCloak
+        {
+            label = "[73] Recon Cloak";
+            author = AUTHOR;
+            options[] = {"Camo"};
+            class Camo : STB73_CamoFabric
+            {
+                alwaysSelectable=1;
+                changeingame=0;
+                changedelay=0;
+                label= "Camo";
+                values[]=
+                {
+                    "Olive",
+                    "Black",
+                    "Sand",
+                    "Arid",
+                    "Arctic",
+                    "Urban",
+                    "Woodland"
+                };
+                class Sand
+                {
+                    label="Sand";
+                    image="#(rgb,8,8,3)color(0.55,0.49,0.38,1)";
+                };
+            };
+        };
+    };
 };
 class XtdGearInfos
 {
     class CfgWeapons
     {
     	#include "cfg/Uniforms.hpp"
+    };
+    class CfgGlasses
+    {
+        // the shapes first, the arsenal keeps the last class of a color
+        RECON_CLOAK_INFOS(STB73_ReconCloak,Olive);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Black,Black);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Sand,Sand);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Arid,Arid);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Arctic,Arctic);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Urban,Urban);
+        RECON_CLOAK_INFOS(STB73_ReconCloak_Woodland,Woodland);
+        class STB73_ReconCloak
+        {
+            model = "STB73_ReconCloak";
+            camo = "Olive";
+        };
+        class STB73_ReconCloak_Black
+        {
+            model = "STB73_ReconCloak";
+            camo = "Black";
+        };
+        class STB73_ReconCloak_Sand
+        {
+            model = "STB73_ReconCloak";
+            camo = "Sand";
+        };
+        class STB73_ReconCloak_Arid
+        {
+            model = "STB73_ReconCloak";
+            camo = "Arid";
+        };
+        class STB73_ReconCloak_Arctic
+        {
+            model = "STB73_ReconCloak";
+            camo = "Arctic";
+        };
+        class STB73_ReconCloak_Urban
+        {
+            model = "STB73_ReconCloak";
+            camo = "Urban";
+        };
+        class STB73_ReconCloak_Woodland
+        {
+            model = "STB73_ReconCloak";
+            camo = "Woodland";
+        };
     };
 };
