@@ -8,7 +8,8 @@ include = [
     "meta.cpp",
     "LICENSE",
     "CREDITS.md", # credits for work by others ship with the mod
-    "logo_co.paa",
+    "logo_73stb_ca.paa", # mod.cpp: the picture in the launcher and the main menu
+    "logo_73stb_small_ca.paa", # mod.cpp: the icon beside items in the arsenal and objects in the editor
 ]
 
 [hemtt.publish]
