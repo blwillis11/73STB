@@ -46,13 +46,20 @@ def local():
     return s
 
 
-def shade(path, most=.012):
-    """Points of the shadow model that ended up above the cloth would throw a dark patch on it: back to just under the cloth."""
-    head, L = f.load(path); a = min((l for l in L if len(l['pts'])), key=lambda l: l['res']); b = next(l for l in L if abs(l['res'] - 10000) < 1); P, Q = a['pts'][:, :3].astype(float), b['pts'][:, :3].astype(float); Q0 = Q.copy(); T = f.tris(a['F'])
-    D, lay, _ = f.outward(P, T, f.weights(a)); T = T[(lay[T] == 1).all(1)]; S = f.sample(P, T, .002); n = f.fnormals(P, T); n = n / (np.linalg.norm(n, axis=1)[:, None] + 1e-12); n *= np.sign((n * D[T].sum(1)).sum(1))[:, None]
-    j = Tree(S).query(Q)[1]; k = Tree(P[T].mean(1)).query(S[j])[1]; h = ((Q - S[j]) * n[k]).sum(1); m = h > most; Q[m] = S[j[m]] - .003 * n[k[m]]
-    b['pts'][:, :3] = Q; f.renormal(b, Q0, Q); f.save(path, head, L); return int(m.sum())
-
+def shade(path, poses, under=.004, most=.03, rounds=12):
+    """A shadow model above the cloth throws hard dark patches on it. Its whole surface goes a few mm under the cloth, standing and in the poses. No other level changes."""
+    head, L = f.load(path); a = min((l for l in L if len(l['pts'])), key=lambda l: l['res']); b = next(l for l in L if abs(l['res'] - 10000) < 1); P, Q = a['pts'][:, :3].astype(float), b['pts'][:, :3].astype(float); Q0 = Q.copy(); W, V = f.weights(a), f.weights(b)
+    T, U = f.tris(a['F']), f.tris(b['F']); D, lay, _ = f.outward(P, T, W); T = T[~(lay[T] == 0).any(1)]; sign = np.sign((f.fnormals(P, T) * D[T].sum(1)).sum()); ga, gb = p.grid(P, T, .003), p.grid(Q, U, .005); at = U[gb[0]]; r0 = p.at(Q0, U, gb); X = []
+    same = np.unique(np.round(Q0, 5), axis=0, return_inverse=True)[1].ravel()                          # points on one spot move together, so the shape stays closed
+    for x in p.poses(poses, ['rest', 'r_low', 'r_aim', 'r_crouch', 'r_prone']).values(): A = p.skin(P, W, x); N = f.fnormals(A, T); N = N / (np.linalg.norm(N, axis=1)[:, None] + 1e-12) * sign; S = p.at(A, T, ga); X.append((x, Tree(S), S, N[ga[0]]))
+    _, t0, s0, n0 = X[0]
+    for _ in range(rounds):
+        high = np.zeros(len(at))
+        for x, t, S, N in X: q = p.at(p.skin(Q, V, x), U, gb); d, k = t.query(q); h = ((q - S[k]) * N[k]).sum(1); high = np.maximum(high, np.where((d * d - h * h < .006 ** 2) & (np.linalg.norm(r0 - s0[k], axis=1) < .04) & (h < .03), h + under, 0))      # spots of other body parts do not count
+        if (high > .001).mean() < .004: break
+        push = np.zeros(same.max() + 1); np.maximum.at(push, same[at].ravel(), (high[:, None] * np.clip(gb[1] * 1.5, 0, 1)).ravel()); Q -= .8 * push[same][:, None] * n0[t0.query(Q)[1]]
+        m = Q - Q0; Q = Q0 + m * np.minimum(1, most / (np.linalg.norm(m, axis=1) + 1e-12))[:, None]
+    b['pts'][:, :3] = Q; f.renormal(b, Q0, Q); f.save(path, head, L); return int((np.linalg.norm(Q - Q0, axis=1) > 1e-4).sum())
 
 class Job:
     def __init__(s, name, a, set_):
@@ -185,17 +192,21 @@ class Job:
             M[m] = M[m] / M[m].sum(1)[:, None] * (1 - G[m])[:, None] + (g[m] ** 2 @ z['W']) / (g[m] ** 2).sum(1)[:, None] * G[m][:, None]; f.limit(M); f.set_weights(l, {b: M[:, i] for i, b in enumerate(names)})
 
     def finish(s, src, out):
-        s.run('pose_cloak', s.at(src), s.at('p_' + src), '--start', s.up, '--poses', s.set['poses'], '--rifle', s.set['rifle']); s.run('line_fold', s.at('p_' + src), s.at('done_' + src), '--start', s.up); s.touch(src); shade(s.at('done_' + src)); c = s.run('check_cloak', s.at('done_' + src))
+        s.run('pose_cloak', s.at(src), s.at('p_' + src), '--start', s.up, '--poses', s.set['poses'], '--rifle', s.set['rifle']); s.run('line_fold', s.at('p_' + src), s.at('done_' + src), '--start', s.up); s.touch(src); shade(s.at('done_' + src), s.set['test_poses']); c = s.run('check_cloak', s.at('done_' + src))
         shutil.copyfile(s.at('done_' + src), os.path.join(s.a.out, out)); return c
 
     def down(s):
         """The hood-down cloak from the finished hood-up one: down_cloak.py, then the spots where armor still shows."""
         s.up = os.path.join(s.set['work'], 'down.p3d'); out = 'ReconCloak_Down_%s.p3d' % s.name
         s.run('down_cloak', s.up, os.path.join(s.a.out, 'ReconCloak_%s.p3d' % s.name), s.at('done_down.p3d'), '--start', os.path.join(s.set['work'], 'up.p3d'), '--poses', s.set['test_poses'])
-        s.touch('down.p3d'); shade(s.at('done_down.p3d')); shutil.copyfile(s.at('done_down.p3d'), os.path.join(s.a.out, out))
+        s.touch('down.p3d'); shade(s.at('done_down.p3d'), s.set['test_poses']); shutil.copyfile(s.at('done_down.p3d'), os.path.join(s.a.out, out))
         s.say(out, 'shows through:', s.poke(s.at('done_down.p3d'), [], TEST)[0] or 'nothing'); s.say(out, 'other levels:', s.levels(s.at('done_down.p3d')))
 
+    def shadow(s):
+        for n in ('%s', '%s_Army', 'Down_%s'): o = 'ReconCloak_%s.p3d' % (n % s.name); s.say(o, 'shadow points moved:', shade(os.path.join(s.a.out, o), s.set['test_poses']))
+
     def go(s):
+        if s.a.shadow: return s.shadow()
         if s.a.down: return s.down()
         s.up = os.path.join(s.set['work'], 'up.p3d'); marine = MARINE
         if s.a.finish: return s.ends(marine)
@@ -232,7 +243,7 @@ class Job:
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('shapes', nargs='+'); a.add_argument('--jobs', type=int, default=2); a.add_argument('--rounds', type=int, default=3); a.add_argument('--keep', action='store_true'); a.add_argument('--finish', action='store_true', help='only the last steps again, from the cloth as it hung before'); a.add_argument('--down', action='store_true', help='make the hood-down cloaks from the finished hood-up ones in --out'); a.add_argument('--out', default=os.path.join(HERE, '../addons/armor/data/facewear/data/reconHood')); a.add_argument('--work')
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('shapes', nargs='+'); a.add_argument('--jobs', type=int, default=2); a.add_argument('--rounds', type=int, default=3); a.add_argument('--keep', action='store_true'); a.add_argument('--finish', action='store_true', help='only the last steps again, from the cloth as it hung before'); a.add_argument('--down', action='store_true', help='make the hood-down cloaks from the finished hood-up ones in --out'); a.add_argument('--shadow', action='store_true', help='only put the shadow models of the finished cloaks in --out under the cloth'); a.add_argument('--out', default=os.path.join(HERE, '../addons/armor/data/facewear/data/reconHood')); a.add_argument('--work')
     a = a.parse_args(); names = list(SHAPES) if a.shapes == ['all'] else a.shapes; wrong = set(names) - set(SHAPES); set_ = local(); set_['work'] = a.work or set_['work']
     if wrong: sys.exit('No such shape: ' + ', '.join(wrong))
     os.makedirs(set_['work'], exist_ok=True); os.makedirs(a.out, exist_ok=True); os.environ['OMP_NUM_THREADS'] = os.environ['OPENBLAS_NUM_THREADS'] = '1'
