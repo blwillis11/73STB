@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- [73] Recon Cloak facewear, from OokamiJamie's JAM - Recon Cloaks 2035, in Olive, Black, Sand, Arid, Arctic, Urban and Woodland. It takes the shape of the M43/D or M43/A vest you wear, and its hood fits the ECH55D or the Army helmets.
+
 ### Fixed
 
 - TCP backpacks such as Assaulter 2, Breacher 1 and Medic 1 move their chest pouches off the chest plate with the 73rd's vests on.

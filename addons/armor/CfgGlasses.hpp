@@ -27,11 +27,11 @@ class cfgGlasses
 	// which clears them all. A vest must match one type only, TCP joins the names of all that match.
 	// The Army's helmets add _Army to that name, for a hood draped over them. The other hood is draped over the ECH55D.
 	// The colors below are the same models with another texture, STB73_ReconCloak itself is olive.
-	// To turn the cloak on in all colors, set scope = 2 here. The shapes stay at 1, so they never show in an arsenal.
+	// The scope here covers all colors. The shapes stay at 1, so they never show in an arsenal.
 	class STB73_ReconCloak : None
 	{
 		author = AUTHOR;
-		scope = 0;
+		scope = 2;
 		displayName = "[73] Recon Cloak (Olive)";
 		model = "z\73STB\addons\armor\data\facewear\data\reconHood\ReconCloak.p3d";
 		hiddenSelections[] = {"camo"};
