@@ -8,12 +8,27 @@ STB73_cloak_update = {
 	[_unit, _cloak, 603, true] call TCP_fnc_equipmentTypeChange;
 };
 
-// Swaps between hood up and hood down, in the shape for the worn vest and helmet
+// Swaps between hood up and hood down. Goes straight to the shape for the worn vest and helmet, because TCP only
+// corrects a cloak that is already on, which would show the one-size cloak for a moment.
 STB73_cloak_hood = {
 	params ["_unit"];
-	private _other = getText (configFile >> "CfgGlasses" >> goggles _unit >> "STB73_hoodToggle");
+	private _cfg = configFile >> "CfgGlasses";
+	private _cloak = configName (_cfg >> goggles _unit);
+	private _other = getText (_cfg >> _cloak >> "STB73_hoodToggle");
 	if (_other == "") exitWith {};
-	_unit linkItem _other;
+
+	// what comes after the color's name, such as _ODST_Army. Only the hood that is up has a shape for Army helmets
+	private _shape = _cloak select [count getText (_cfg >> _other >> "STB73_hoodToggle")];
+	if ("_Army" in _shape) then {
+		_shape = _shape select [0, count _shape - 5];
+	} else {
+		private _army = configProperties [_cfg >> _other >> "TCP_equipmentTypes" >> "Headgear" >> "Army" >> "compatibleItems", "true", true];
+		private _helmet = headgear _unit;
+		if (_helmet != "" && {_army findIf {_helmet isKindOf [configName _x, configFile >> "CfgWeapons"]} != -1}) then {_shape = _shape + "_Army"};
+	};
+	if (!isClass (_cfg >> (_other + _shape))) then {_shape = ""};
+
+	_unit linkItem (_other + _shape);
 	[_unit] call STB73_cloak_update;
 };
 
