@@ -191,5 +191,25 @@ STBT_naked = {
 			};
 		} forEach _shapes;
 		call STBT_naked;
+	}],
+	["recon cloak hood goes down and up", {
+		private _vests = ["CfgWeapons", "(configName _x) isKindOf ['STB73_M43D_ODST_1_Base', configFile >> 'CfgWeapons']"] call STBT_classes;
+		private _army = "getNumber (_x >> 'scope') == 2 && {(configName _x) isKindOf ['TCP_H_Helmet_CH43A_Base', configFile >> 'CfgWeapons']}" configClasses (configFile >> "CfgWeapons");
+		if (_vests isEqualTo [] || {_army isEqualTo []}) exitWith {[false, "no ODST vest or no CH43/A helmet"] call TK_check};
+		{
+			_x params ["_helmet", "_up"];
+			call STBT_naked;
+			player addVest configName (_vests select 0);
+			if (_helmet != "") then {player addHeadgear _helmet};
+			player linkItem "STB73_ReconCloak_Black";
+			uiSleep 1;
+			{
+				[player] call STB73_cloak_hood;
+				[goggles player isEqualTo _x, format ["with helmet '%1' the cloak is %2 at once and not %3", _helmet, goggles player, _x]] call TK_check;
+				uiSleep 1;
+				[goggles player isEqualTo _x, format ["with helmet '%1' the cloak is %2 a second later and not %3", _helmet, goggles player, _x]] call TK_check;
+			} forEach ["STB73_ReconCloak_Black_Down_ODST", _up];
+		} forEach [["", "STB73_ReconCloak_Black_ODST"], [configName (_army select 0), "STB73_ReconCloak_Black_ODST_Army"]];
+		call STBT_naked;
 	}]
 ] call TK_run;

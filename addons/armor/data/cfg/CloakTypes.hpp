@@ -1,5 +1,5 @@
 // Which vest and helmet go with which shape of the Recon Cloak, for TCP_equipmentTypes in CfgGlasses.hpp.
-// Every color includes it, because Arma does not count inherited classes when TCP goes through them.
+// CloakHelmets.hpp has the helmets. Every color includes it, hood up and down, because Arma does not count inherited classes when TCP goes through them.
 class Vest
 {
 	class None
@@ -34,9 +34,4 @@ class Vest
 	RECON_CLOAK_TYPE(Sharpshooter,STB73_M43D_SHARPSHOOTER_1_Base = 1; TCP_V_M43D_SHARPSHOOTER_1_Base = 1;);
 	RECON_CLOAK_TYPE(Breacher,STB73_M43D_BREACHER_1_Base = 1; TCP_V_M43D_BREACHER_1_Base = 1;);
 	RECON_CLOAK_TYPE(A_BaseSec,STB73_M43D_BaseSec_Base = 1; TCP_V_M43A_BaseSec_1_Base = 1;);
-};
-// has to stay below Vest: the names are joined in this order, as in STB73_ReconCloak_ODST_Army
-class Headgear
-{
-	RECON_CLOAK_TYPE(Army,TCP_H_Helmet_CH43A_Base = 1; TCP_H_Helmet_ECH43A_Base = 1; TCP_H_Helmet_ECH35J_Base = 1;);
 };

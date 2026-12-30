@@ -3695,7 +3695,15 @@ class XtdGearModels
         {
             label = "[73] Recon Cloak";
             author = AUTHOR;
-            options[] = {"Camo"};
+            options[] = {"Hood", "Camo"};
+            class Hood
+            {
+                alwaysSelectable=1;
+                changeingame=0;
+                changedelay=0;
+                label= "Hood";
+                values[]= {"Up", "Down"};
+            };
             class Camo : STB73_CamoFabric
             {
                 alwaysSelectable=1;
@@ -3731,46 +3739,102 @@ class XtdGearInfos
     {
         // the shapes first, the arsenal keeps the last class of a color
         RECON_CLOAK_INFOS(STB73_ReconCloak,Olive);
+        RECON_CLOAK_INFOS_DOWN(STB73_ReconCloak_Down,Olive);
         RECON_CLOAK_INFOS(STB73_ReconCloak_Black,Black);
+        RECON_CLOAK_INFOS_DOWN(STB73_ReconCloak_Black_Down,Black);
         RECON_CLOAK_INFOS(STB73_ReconCloak_Sand,Sand);
+        RECON_CLOAK_INFOS_DOWN(STB73_ReconCloak_Sand_Down,Sand);
         RECON_CLOAK_INFOS(STB73_ReconCloak_Arid,Arid);
+        RECON_CLOAK_INFOS_DOWN(STB73_ReconCloak_Arid_Down,Arid);
         RECON_CLOAK_INFOS(STB73_ReconCloak_Arctic,Arctic);
+        RECON_CLOAK_INFOS_DOWN(STB73_ReconCloak_Arctic_Down,Arctic);
         RECON_CLOAK_INFOS(STB73_ReconCloak_Urban,Urban);
+        RECON_CLOAK_INFOS_DOWN(STB73_ReconCloak_Urban_Down,Urban);
         RECON_CLOAK_INFOS(STB73_ReconCloak_Woodland,Woodland);
+        RECON_CLOAK_INFOS_DOWN(STB73_ReconCloak_Woodland_Down,Woodland);
         class STB73_ReconCloak
         {
             model = "STB73_ReconCloak";
             camo = "Olive";
+            hood = "Up";
+        };
+        class STB73_ReconCloak_Down
+        {
+            model = "STB73_ReconCloak";
+            camo = "Olive";
+            hood = "Down";
         };
         class STB73_ReconCloak_Black
         {
             model = "STB73_ReconCloak";
             camo = "Black";
+            hood = "Up";
+        };
+        class STB73_ReconCloak_Black_Down
+        {
+            model = "STB73_ReconCloak";
+            camo = "Black";
+            hood = "Down";
         };
         class STB73_ReconCloak_Sand
         {
             model = "STB73_ReconCloak";
             camo = "Sand";
+            hood = "Up";
+        };
+        class STB73_ReconCloak_Sand_Down
+        {
+            model = "STB73_ReconCloak";
+            camo = "Sand";
+            hood = "Down";
         };
         class STB73_ReconCloak_Arid
         {
             model = "STB73_ReconCloak";
             camo = "Arid";
+            hood = "Up";
+        };
+        class STB73_ReconCloak_Arid_Down
+        {
+            model = "STB73_ReconCloak";
+            camo = "Arid";
+            hood = "Down";
         };
         class STB73_ReconCloak_Arctic
         {
             model = "STB73_ReconCloak";
             camo = "Arctic";
+            hood = "Up";
+        };
+        class STB73_ReconCloak_Arctic_Down
+        {
+            model = "STB73_ReconCloak";
+            camo = "Arctic";
+            hood = "Down";
         };
         class STB73_ReconCloak_Urban
         {
             model = "STB73_ReconCloak";
             camo = "Urban";
+            hood = "Up";
+        };
+        class STB73_ReconCloak_Urban_Down
+        {
+            model = "STB73_ReconCloak";
+            camo = "Urban";
+            hood = "Down";
         };
         class STB73_ReconCloak_Woodland
         {
             model = "STB73_ReconCloak";
             camo = "Woodland";
+            hood = "Up";
+        };
+        class STB73_ReconCloak_Woodland_Down
+        {
+            model = "STB73_ReconCloak";
+            camo = "Woodland";
+            hood = "Down";
         };
     };
 };

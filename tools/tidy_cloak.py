@@ -7,10 +7,12 @@ says where each lining point sits behind the outer face, how the straps lie on t
 Check the result with tools/check_cloak.py.
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from scipy.spatial import cKDTree as Tree
 import fit_cloak as f
 from drape_cloak import follow
+from poke_cloak import skin
 
 
 def crossing(X, T, only=None):
@@ -63,9 +65,28 @@ def rigid(A, B):
     a, b = A.mean(0), B.mean(0); u, _, v = np.linalg.svd((A - a).T @ (B - b)); d = np.diag([1, 1, np.sign(np.linalg.det(u @ v))]); return (A - a) @ (u @ d @ v) + b
 
 
+def cover(X, T, keep, Z, R, N, tol=.001, steps=30, over=0., deep=.07):
+    """Raise the points of the cloth (X, T) until no part of its triangles lies under the finer cloth (Z, R) with the normals N, or less than over m above it. What lies deeper than deep is another fold. keep: 0 where a point may not move."""
+    g = np.array([(i, j, 8 - i - j) for i in range(9) for j in range(9 - i)]) / 8; h3 = np.array([(i, j, 12 - i - j) for i in range(13) for j in range(13 - i)]) / 12; S = (h3 @ Z[R]).reshape(-1, 3); n = (h3 @ N[R]).reshape(-1, 3); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12; t = Tree(S); X = X.copy()
+    for _ in range(steps):
+        q = g @ X[T]; d, j = t.query(q.reshape(-1, 3), distance_upper_bound=.07); ok = np.isfinite(d); j = np.where(ok, j, 0); v = q.reshape(-1, 3) - S[j]; h = (v * n[j]).sum(1); side = np.linalg.norm(v - h[:, None] * n[j], axis=1)
+        m = ok & (h < over - tol) & (h > -deep) & (side < np.maximum(.005, .35 * -h)); need = np.where(m, over + tol - h, 0).reshape(len(T), len(g)) * .6; need *= keep[T].min(1)[:, None]
+        if need.max() < tol: break
+        push = np.zeros(len(X)); way = np.zeros((len(X), 3)); a = need[:, :, None] * g[None] / (g ** 2).sum(1)[None, :, None]; dirs = n[j].reshape(len(T), len(g), 3)
+        for c in range(3): np.maximum.at(push, T[:, c], a[:, :, c].max(1)); np.add.at(way, T[:, c], (dirs * a[:, :, c][:, :, None]).sum(1))
+        X += way / (np.linalg.norm(way, axis=1)[:, None] + 1e-12) * push[:, None]
+    return X
+
+
+def outside(X, D, T): N = f.vnormals(X, T); return N * np.sign((N * D).sum())
+
+
 def tidy(l, o, thick, lead=None):
     P0, P = o['pts'][:, :3].astype(float), l['pts'][:, :3].astype(float); T = f.tris(o['F']); W = f.weights(l); pc = f.pieces(P0, T); D0, lay, _ = f.outward(P0, T, f.weights(o)); stiff = f.ride(P0, pc)[3] if pc.max() else []
-    if lead: P = follow(P0, *lead)                                                               # coarser levels take their shape from the finest one
+    if lead:                                                                                     # and lie on it, not under it, with the same bones: the original's own levels differ by 1 cm and more
+        P = follow(P0, *lead[:3]); Z, R, N, B = lead[1], lead[2], lead[3], lead[4]; up = (pc == 0) & (lay == 1); hd = np.maximum(W.get('head', np.zeros(len(P))), (P[:, 1] > .60) * 1.); free = 1 - np.clip(hd / .25, 0, 1); Tu = T[up[T].all(1)]; P = cover(P, Tu, free, Z, R, N)
+        i = np.nonzero(up & (free > 0))[0]; t_, g_ = foot(P[i], Z, R)
+        for b in set(B) | {b for b in W if b in f.BONES}: W.setdefault(b, np.zeros(len(P))); W[b][i] = free[i] * np.einsum('pc,pc->p', g_, B.get(b, np.zeros(len(Z)))[R[t_]]) + (1 - free[i]) * W[b][i]
     X = P.copy(); main = pc == 0; outer = main & (lay == 1); inner = np.nonzero(main & (lay == 0))[0]; To = T[outer[T].all(1)]; Tm = T[main[T].all(1)]
     if not len(inner) or not len(To): return None
     way = np.sign((f.vnormals(P0, To) * D0)[outer].sum()); at = lambda A: f.vnormals(A, To) * way; rest = np.nonzero(~outer)[0]; fn = f.fnormals(P0, To) * way; fn /= np.linalg.norm(fn, axis=1)[:, None] + 1e-12; t, g = foot(P0[rest], P0, To, (fn, D0[rest])); at0 = np.einsum('pc,pcx->px', g, P0[To[t]]); off = np.einsum('pxk,px->pk', frames(P0, To, at(P0))[t], P0[rest] - at0)
@@ -102,7 +123,7 @@ def tidy(l, o, thick, lead=None):
     names = [b for b in W if b in f.BONES]; M = np.stack([W[b] for b in names], 1); M[rest] = np.einsum('pc,pcb->pb', g, M[To[t]])                                          # lining and straps move with the cloth right above them
     if len(stiff): M[stiff] = M[stiff].mean(0)
     if strap.any() and len(stiff): k = np.clip(1 - (dist[strap] - .004) / .03, 0, 1)[:, None]; M[strap] = k * M[stiff[0]] + (1 - k) * M[strap]
-    f.set_weights(l, {b: w for b, w in zip(names, f.limit(M).T)}); l['pts'][:, :3] = X; l['nor'][:] = o['nor']; f.renormal(l, P0, X); return P0, X, To
+    f.set_weights(l, {b: w for b, w in zip(names, f.limit(M).T)}); l['pts'][:, :3] = X; l['nor'][:] = o['nor']; f.renormal(l, P0, X); return P0, X, To, at(X), {b: w for b, w in f.weights(l).items() if b in f.BONES}
 
 
 def again(l, o):
@@ -112,15 +133,47 @@ def again(l, o):
     Y = nudge(X, Tm, np.unique(P0.round(5), axis=0, return_inverse=True)[1].ravel(), D, f.graph(P0, T, lay, pc), .02); l['pts'][:, :3] = Y; f.renormal(l, X, Y)
 
 
+def settle(l, o, lead, moves, cap=.02, top=.60, over=0., soft=0, keep=1.):
+    """The last word for a coarser level: in no pose does it lie under the finest one. The lining goes along."""
+    P0, X = o['pts'][:, :3].astype(float), l['pts'][:, :3].astype(float); T = f.tris(o['F']); pc = f.pieces(P0, T); _, lay, _ = f.outward(P0, T, f.weights(o)); W = f.weights(l); up = (pc == 0) & (lay == 1); Tu = T[up[T].all(1)]; Z, R, N, B = lead[1:]
+    free = 1 - np.clip(np.maximum(W.get('head', np.zeros(len(X))), (X[:, 1] > top) * 1.) / .25, 0, 1); Y = X.copy()
+    free = free * keep
+    if (pc != 0).any(): free *= np.clip((Tree(X[(pc != 0) & (X[:, 1] < .62)]).query(X)[0] - .015) / .03, 0, 1) if ((pc != 0) & (X[:, 1] < .62)).any() else 1   # the buckle stays on top
+    e = np.unique(np.sort(np.concatenate([Tu[:, [0, 1]], Tu[:, [1, 2]], Tu[:, [2, 0]]]), 1), axis=0); near = Tree(X[up]).query_pairs(1e-4, output_type='ndarray'); e = np.concatenate([e, np.nonzero(up)[0][near]]); deg = np.bincount(e.ravel(), minlength=len(X))[:, None] + 1.
+    def spread(d, n=8):                                                                          # stiff cloth: what lifts one point lifts the cloth around it
+        for _ in range(n): t = d.copy(); np.add.at(t, e[:, 0], d[e[:, 1]]); np.add.at(t, e[:, 1], d[e[:, 0]]); d = t / deg
+        return d
+    for turn, M in [(k, M) for k in range(4) for M in moves]:
+        A = np.tile(np.eye(3) * 1e-6, (len(X), 1, 1))
+        for b, w in W.items():
+            if b in f.BONES: A += w[:, None, None] * M.get(b, np.eye(3, 4))[:, :3]
+        q, z = (skin(Y, W, M), skin(Z, B, M)) if M else (Y, Z); d = cover(q, Tu, free, z, R, f.vnormals(z, R) * np.sign((f.vnormals(Z, R) * N).sum()), .001 if not M else .003, 12, {3: .003, 4: .007}.get(int(l['res']), 0) + over, .07 if not M else .012 + 4 * over) - q; d = np.linalg.solve(A, d[:, :, None])[:, :, 0]; d = spread(d, (12, 8, 3, 2 if soft else 0)[turn]) * free[:, None]; h = np.linalg.norm(d, axis=1); Y += d * np.minimum(1, cap / np.maximum(h, 1e-9))[:, None]
+        d = Y - X; h = np.linalg.norm(d, axis=1); Y = X + d * np.minimum(1, cap / np.maximum(h, 1e-9))[:, None]
+        if soft and M is moves[-1] and turn < 3:                                                  # raised cloth lies smooth, not in creases: it keeps the shape it had, only higher
+            h = np.linalg.norm(Y - X, axis=1); w = np.clip(spread(h[:, None], 4)[:, 0] / .006, 0, 1)[:, None] * free[:, None] * .7
+            for _ in range(soft):
+                t = Y.copy(); np.add.at(t, e[:, 0], Y[e[:, 1]]); np.add.at(t, e[:, 1], Y[e[:, 0]]); b = X.copy(); np.add.at(b, e[:, 0], X[e[:, 1]]); np.add.at(b, e[:, 1], X[e[:, 0]]); Y = Y + w * ((t / deg - Y) - .5 * (b / deg - X))
+    d = Y - X; low = np.nonzero((pc == 0) & (lay == 0))[0]; u = np.nonzero(up)[0]; e, k = Tree(X[u]).query(X[low], 4); w = 1 / (e + .001) ** 2; Y[low] += (d[u][k] * (w / w.sum(1)[:, None])[:, :, None]).sum(1); l['pts'][:, :3] = Y; f.renormal(l, X, Y)
+    print('LOD %-7g laid on the finest level: moved %.1f mm at most' % (l['res'], 1000 * np.linalg.norm(d, axis=1).max()))
+
+
+def coarser(job):
+    l, o, thick, lead, box, moves = job; tidy(l, o, thick, lead)
+    if box and not 9999 < l['res'] < 20000: f.hood(l, box, .004, cap=.05); again(l, o)
+    settle(l, o, lead, moves[:1] if 9999 < l['res'] < 20000 else moves); return l
+
+
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('--start', required=True); a.add_argument('--helmet', nargs='+', help='keep the coarser levels clear of these'); a.add_argument('--thick', type=float, default=.005); a.add_argument('--finest', action='store_true', help='for tests: leave the coarser levels as they are'); a = a.parse_args(); head, lods = f.load(a.cloak)
-    lead = None; box = None
+    a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('--start', required=True); a.add_argument('--helmet', nargs='+', help='keep the coarser levels clear of these'); a.add_argument('--thick', type=float, default=.005); a.add_argument('--poses', help='npz as for poke_cloak.py: the coarser levels cover what the finest covers in these, too'); a.add_argument('--names', default='r_aim,r_crouch'); a.add_argument('--finest', action='store_true', help='for tests: leave the coarser levels as they are'); a = a.parse_args(); head, lods = f.load(a.cloak)
+    box = None; moves = [{}]
+    if a.poses: z = np.load(a.poses); moves += [{k.split('/')[1]: z[k] for k in z.files if k.split('/')[0] == n} for n in a.names.split(',')]
     if a.helmet:
         S = np.concatenate([f.sample(h['pts'][:, :3].astype(float), f.tris(h['F']), .001) for h in (min(f.load(p)[1], key=lambda l: l['res']) for p in a.helmet)]); box = f.Solid(S, S.min(0) - .15, S.max(0) + .15, .002); box.box = np.array([S.min(0), S.max(0)])
-    for l, o in zip(lods, f.load(a.start)[1]):
-        if len(l['pts']) and not (a.finest and lead): r = tidy(l, o, a.thick, lead)
-        if len(l['pts']) and lead and box and not a.finest and not 9999 < l['res'] < 20000: f.hood(l, box, .004, cap=.05); again(l, o)
-        if len(l['pts']): lead = lead or r
+    pairs = list(zip(lods, f.load(a.start)[1])); first = next(k for k, (l, _) in enumerate(pairs) if len(l['pts'])); lead = tidy(*pairs[first], a.thick)
+    if not a.finest:                                                                             # the coarser levels only need the finest one, so they go side by side
+        more = [k for k, (l, _) in enumerate(pairs) if len(l['pts']) and k > first]
+        with ProcessPoolExecutor(4) as pool:
+            for k, l in zip(more, pool.map(coarser, [(*pairs[k], a.thick, lead, box, moves) for k in more])): lods[k] = l
     f.save(a.out, head, lods)
 
 

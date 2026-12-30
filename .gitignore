@@ -16,5 +16,11 @@ addons/dress/roster_website.hpp
 # Archives made by hemtt release
 releases/
 
+# Folders of this PC for refit_cloak.py and play_test.py
+tools/refit_local.json
+
+# Python
+__pycache__/
+
 # What the tests find
 tests/results/

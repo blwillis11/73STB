@@ -47,7 +47,13 @@ Each explains itself at the top of the file, and with `--help` where it has opti
 |---|---|
 | Build both Workshop mods and upload them. Asks first, `--dry-run` uploads nothing | `python tools/publish.py [armor\|aux]` |
 | Fill the dress uniform's awards list from the unit website | `python tools/update_dress_roster.py` |
-| Recon Cloak: count cloth that passes through cloth | `python tools/check_cloak.py <model.p3d>` |
-| Recon Cloak: the steps of a refit to a vest | `drape_cloak.py`, `fit_cloak.py`, `tidy_cloak.py`, `line_fold.py`, `pose_cloak.py` |
+| Recon Cloak: quick hood-down models from the hood-up ones, in seconds, to look at. `refit_cloak.py <shape> --down` makes the finished ones | `python tools/cloak.py down [shape ...]` |
+| Recon Cloak: count cloth that passes through cloth, on all models | `python tools/cloak.py check [model.p3d ...]` |
+| Recon Cloak: pictures from five sides | `python tools/cloak.py sheet <out.png> [model.p3d ...]` |
+| Recon Cloak: refit one or more shapes to their vests, all steps and checks. On the PC only, it needs TCP's models | `python tools/refit_cloak.py --help` |
+| Measure a vest or helmet, left and right apart, and its gap to a cloak | `python tools/study_vest.py --help` |
+| Recon Cloak: count spots where armor comes through, in seven poses | `python tools/poke_cloak.py --help` |
+| Build a version and open the hands-on cloak mission. It does nothing while Arma runs | `python tools/play_test.py --help` |
+| Recon Cloak: the single steps that `refit_cloak.py` runs | `drape_cloak.py`, `fit_cloak.py`, `tidy_cloak.py`, `line_fold.py`, `pose_cloak.py`, `down_cloak.py`, `check_cloak.py` |
 
 Never put in git: signing keys, Arma's `.rpt` logs, the awards list with members' names, or files taken from other people's mods.
