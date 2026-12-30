@@ -7,10 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-30
+
 ### Added
 
 - [73] Recon Cloak facewear, from OokamiJamie's JAM - Recon Cloaks 2035, in Olive, Black, Sand, Arid, Arctic, Urban and Woodland. It takes the shape of the M43/D or M43/A vest you wear, each side after its own shoulder armor, and its hood fits the ECH55D or the Army helmets.
 - The Recon Cloak's hood can be up or down: Lower Hood and Raise Hood are under Equipment in the ACE self menu, and the arsenal has a Hood option.
+
+### Changed
+
+- New Standard ODST shoulder textures by Kermitlefrawg for Trident and Hades, in all five colors.
+
+### Fixed
+
+- Chemical Warfare PLUS: putting on gas masks, changing filters, breathing and more work again with the aux mod loaded.
+- Creed of Phaelia's Cult Grenadier has the right magazines.
 
 ## [1.6.2] - 2026-12-29
 
