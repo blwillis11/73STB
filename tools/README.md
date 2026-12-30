@@ -25,6 +25,18 @@ Then, from the 73STB folder:
 
 A job that other mods could use goes there, not here.
 
+## More shared tools, in the OCI repository
+
+[`tools/` in Outer-Colony-Insurgency](https://github.com/blwillis11/Outer-Colony-Insurgency/tree/main/tools) also works on any mod. Use it for what `hws.py` doesn't do:
+
+| Job | Script in its `tools/arma` |
+|---|---|
+| Config check without the game: undefined units and crews, braces, group files that never load, things a Zeus can't see | `check_mod.py <mod folder>` |
+| List or copy files out of a `.pbo` | `pbo.py` |
+| A built `config.bin` as text | `derap.py` |
+| Shape of a built model (ODOL), also as a picture | `odol.py`, `render.py` |
+| Soldiers in Arma's own poses, for pictures | `rtm.py`, `skin.py` |
+
 ## Only for 73STB
 
 Each explains itself at the top of the file, and with `--help` where it has options.
