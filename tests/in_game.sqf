@@ -136,13 +136,14 @@ STBT_naked = {
 			private _name = configName _x;
 			private _vehicle = createVehicle [_name, [3000, 3000, 0], [], 0, "NONE"];
 			uiSleep 1.5;
-			if (isNull _vehicle || {!alive _vehicle}) then {_bad pushBack _name} else {["damage", damage _vehicle] call TK_data};
+			// no model: it builds on a class of a mod that isn't loaded
+			if (isNull _vehicle || {!alive _vehicle} || {((getModelInfo _vehicle) select 0) isEqualTo ""}) then {_bad pushBack _name} else {["damage", damage _vehicle] call TK_data};
 			deleteVehicle _vehicle;
 			uiSleep 0.1;
 		} forEach _kinds;
 		["vehicles", count _kinds] call TK_data;
 		[_kinds isNotEqualTo [], "found no vehicles of ours"] call TK_check;
-		[_bad, "did not survive"] call STBT_none;
+		[_bad, "have no model or did not survive"] call STBT_none;
 	}],
 
 	["dress uniform shows the player's name", {
