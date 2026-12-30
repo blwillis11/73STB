@@ -7,9 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-29
+
+Armor mod only.
+
 ### Fixed
 
 - TCP backpacks such as Assaulter 2, Breacher 1 and Medic 1 move their chest pouches off the chest plate with the 73rd's vests on.
+
+## [1.6.1] - 2026-12-28
+
+Aux mod only.
+
+### Fixed
+
+- The aux mod works without Hannibal Weapon Systems again. With it loaded, the AUG A7 takes the 73rd's shells, the SMG crate and supply pod hold HVAP-1s, and the Jackdaw and drop pod have 73rd crews.
 
 ## [1.6.0] - 2026-12-28
 
