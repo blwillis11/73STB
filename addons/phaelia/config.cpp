@@ -98,6 +98,7 @@ class CfgPatches
         requiredAddons[] =
         {
             "STB73_Main",
+            "STB73_armor",
             "TCP_Characters_BLUFOR_UNSC_Army_Uniforms_CBUU",
             "TCP_Characters_BLUFOR_UNSC_Army_Vests_M43A",
             "STB73_Weapons",
