@@ -31,6 +31,7 @@ MODS = {
 ARMOR_ADDONS = {"armor"}  # these go in the armor mod, everything else goes in aux
 PREFIX = "73STB_"
 KEY = "73rd_ODST_Aux"  # its .biprivatekey and .bikey are in the DSSignFile folder of Arma 3 Tools
+LOGOS = ("logo_73stb_ca.paa", "logo_73stb_small_ca.paa")  # the pictures mod.cpp names, they go in both mods
 
 RELEASE = MOD / ".hemttout" / "release"
 STAGE = MOD / ".hemttout" / "publish"
@@ -49,13 +50,19 @@ minor = {minor}
 patch = {patch}
 git_hash = 0
 
-# The finished PBOs, their signatures and the key
+# The finished PBOs, their signatures, the key, and the mod's name and logo
 [files]
-include = ["addons/*", "keys/*", "*.md"]
+include = ["addons/*", "keys/*", "*.md", "mod.cpp", {logos}]
 
 [hemtt.publish]
 changelog = "NOTES.txt"
 """
+
+
+def mod_cpp(title):
+    """The root mod.cpp, which has our logo, under this Workshop mod's own name"""
+    text = (MOD / "mod.cpp").read_text(encoding="utf-8")
+    return re.sub(r'^(name|tooltip|tooltipOwned) = ".*";', lambda m: f'{m.group(1)} = "{title}";', text, flags=re.M)
 
 
 def hemtt():
@@ -209,12 +216,15 @@ def stage(mod, version):
             link(file, folder / "addons" / file.name)
     for key in (RELEASE / "keys").glob("*.bikey"):
         link(key, folder / "keys" / key.name)
-    for name in ("LICENSE", "CREDITS.md"):
+    for name in ("LICENSE", "CREDITS.md", *LOGOS):
         shutil.copy2(MOD / name, folder / name)
+    # Without mod.cpp the arsenal shows a puzzle piece instead of our logo
+    (folder / "mod.cpp").write_text(mod_cpp(info["title"]), encoding="utf-8")
     (folder / ".hemtt").mkdir()
     major, minor, patch = version
     (folder / ".hemtt" / "project.toml").write_text(
-        PROJECT_TOML.format(title=info["title"], major=major, minor=minor, patch=patch), encoding="utf-8")
+        PROJECT_TOML.format(title=info["title"], major=major, minor=minor, patch=patch,
+                            logos=", ".join(f'"{name}"' for name in LOGOS)), encoding="utf-8")
     (folder / "meta.cpp").write_text(f"protocol = 1;\npublishedid = {info['id']};\n", encoding="utf-8")
 
 
