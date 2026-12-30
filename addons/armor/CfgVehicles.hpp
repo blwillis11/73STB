@@ -6,6 +6,7 @@ class CfgVehicles
         maximumLoad = VEST_MAXLOAD;
     };
 
+    #include "data/cfg/BackpackVests.hpp"
     #include "data/cfg/VehBackpacks.hpp"
 
     TCP_VEH_CLASS_DEF
