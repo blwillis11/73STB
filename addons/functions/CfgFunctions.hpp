@@ -115,17 +115,6 @@ class CfgFunctions{
             class locateBlacklisted { postInit = 1; description = "Tools - checks if anyone runs a blacklisted mod"; };
         };
     };
-    class CBRN
-    {
-        class gear
-        {
-            file="z\73STB\addons\functions\CWP_Rewrite";
-            class getProtectionLevel
-            {
-                description = "CBRN - get protection level";
-            };
-        };
-    };
     class OPTRE
     {
         tag = "OPTRE";

@@ -50,6 +50,10 @@ STBT_naked = {
 							_count = _count + 1;
 							private _name = format ["%1_fnc_%2", _tag, configName _x];
 							if (isNil _name) then {_bad pushBack _name};
+							// Arma gives a function a name even when its script is missing. Without a file of its own it's fn_<name> in the folder
+							private _ending = [getText (_x >> "ext"), ".sqf"] select (getText (_x >> "ext") isEqualTo "");
+							private _script = [getText (_x >> "file"), format ["%1\fn_%2%3", _file, configName _x, _ending]] select (getText (_x >> "file") isEqualTo "");
+							if !(fileExists _script) then {_bad pushBack format ["%1 (no %2)", _name, _script]};
 						};
 					} forEach ("true" configClasses _folder);
 				};
