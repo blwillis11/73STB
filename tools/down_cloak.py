@@ -7,7 +7,8 @@ hood-up cloak that the fitted ones were made from. Those points go where the fit
 and the lowered hood moves along with the collar as one soft piece. The author's hood lies close to a bare neck, so it is
 opened to --room meters around the middle of the head, for helmets, and its folds then lie within --thick meters.
 The two cloaks have different triangles. In the end every level is raised where it lies under the fitted cloak, which clears
-the armor; with --poses also while aiming and crouching (npz as for poke_cloak.py).
+the armor standing still, and with --poses the levels for further away also while aiming and crouching: that makes them bumpier,
+which nobody sees from there. Up close what shows in other poses is up to refit_cloak.py --down.
 """
 import argparse
 import numpy as np
@@ -54,7 +55,7 @@ def main():
         if not len(X) or a.finest and l['res'] > 1: continue
         dd, jj = T1.query(X, 6); w = 1 / (dd + .0005) ** 2; w /= w.sum(1)[:, None]; Y = X + (mv[jj] * w[..., None]).sum(1); l['pts'][:, :3] = Y; f.renormal(l, X, Y); f.set_weights(l, {b: (v[jj] * w).sum(1) for b, v in full.items()})
         # the lowered hood rides along with the cape it lies on, a little above it at its lower edge
-        hood = (w * (up & (np.abs(X1[:, 0]) < .15) & (X1[:, 1] > .54))[jj]).sum(1) > .5; settle(l, s, lead, moves[:1] if 9999 < l['res'] < 20000 else moves, .03, .64, .002, 5, 1. - hood); Z = l['pts'][:, :3].astype(float)
+        hood = (w * (up & (np.abs(X1[:, 0]) < .15) & (X1[:, 1] > .54))[jj]).sum(1) > .5; settle(l, s, lead, moves if 2 < l['res'] < 100 else moves[:1], .03, .64, .002, 5, 1. - hood); Z = l['pts'][:, :3].astype(float)
         if hood.any() and not hood.all(): e, k = Tree(Y[~hood]).query(Y[hood], 12); g = np.exp(-(e / .03) ** 2) + 1e-9; m = np.einsum('pk,pkx->px', g / g.sum(1)[:, None], (Z - Y)[~hood][k]) * (1 - smooth(e[:, 0] / .12))[:, None]; out = Y[hood] * [1, 0, 1]; out /= np.linalg.norm(out, axis=1)[:, None] + 1e-9; Z[hood] = Y[hood] + m + .002 * (1 - smooth(e[:, 0] / .05))[:, None] * out; l['pts'][:, :3] = Z; f.renormal(l, Y, Z)
         if l['res'] < 9999: cut(l, s)
     f.save(a.out, head, D)

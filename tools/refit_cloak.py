@@ -3,6 +3,8 @@
     python tools/refit_cloak.py Breacher Sharpshooter            these shapes, side by side, each with its _Army twin
     python tools/refit_cloak.py all --jobs 3 --out some/folder   every shape, three at a time, not into the mod
     python tools/refit_cloak.py Breacher --rounds 2 --keep       continue from the drape, room and bones of the last run
+    python tools/refit_cloak.py Breacher --finish                only step 5 again, from the cloth as it hung before
+    python tools/refit_cloak.py Breacher --down                  the hood-down cloak from the finished hood-up one, with the same last steps
 
 What it does for a shape, all settings are in SHAPES below:
 1. fit_cloak     first taut fit on what the vest's class shows (parts in HIDE are left out)
@@ -10,7 +12,8 @@ What it does for a shape, all settings are in SHAPES below:
 3. pose test     poke_cloak in TEST poses; where something shows, that spot gets the bones of the plate, then the last spots are
                  raised (all but prone). If more than FEW are left it gets more room, and again from 2 (--rounds)
 4. _Army twin    the same shoulders under a hood for the Army helmets
-5. pose_cloak, line_fold, check_cloak on every detail level, and the pose test once more on the finished model
+5. tidy_cloak lays every other level (first person, further away) on the finest one; pose_cloak, line_fold; then the last spots
+   are raised on each level by itself; check_cloak, and the pose test once more on every level of the finished model
 
 Where the files are comes from tools/refit_local.json, which is not in git:
     {"tcp": "P:/tcp", "character": ".../A3_character_example.p3d", "poses": "poses.npz", "test_poses": "poses_test.npz", "rifle": "rifle.npz", "work": "D:/cloak_work"}
@@ -185,7 +188,15 @@ class Job:
         s.run('pose_cloak', s.at(src), s.at('p_' + src), '--start', s.up, '--poses', s.set['poses'], '--rifle', s.set['rifle']); s.run('line_fold', s.at('p_' + src), s.at('done_' + src), '--start', s.up); s.touch(src); shade(s.at('done_' + src)); c = s.run('check_cloak', s.at('done_' + src))
         shutil.copyfile(s.at('done_' + src), os.path.join(s.a.out, out)); return c
 
+    def down(s):
+        """The hood-down cloak from the finished hood-up one: down_cloak.py, then the spots where armor still shows."""
+        s.up = os.path.join(s.set['work'], 'down.p3d'); out = 'ReconCloak_Down_%s.p3d' % s.name
+        s.run('down_cloak', s.up, os.path.join(s.a.out, 'ReconCloak_%s.p3d' % s.name), s.at('done_down.p3d'), '--start', os.path.join(s.set['work'], 'up.p3d'), '--poses', s.set['test_poses'])
+        s.touch('down.p3d'); shade(s.at('done_down.p3d')); shutil.copyfile(s.at('done_down.p3d'), os.path.join(s.a.out, out))
+        s.say(out, 'shows through:', s.poke(s.at('done_down.p3d'), [], TEST)[0] or 'nothing'); s.say(out, 'other levels:', s.levels(s.at('done_down.p3d')))
+
     def go(s):
+        if s.a.down: return s.down()
         s.up = os.path.join(s.set['work'], 'up.p3d'); marine = MARINE
         if s.a.finish: return s.ends(marine)
         if os.path.exists(s.at('lift.npz')): os.remove(s.at('lift.npz'))
@@ -221,13 +232,14 @@ class Job:
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('shapes', nargs='+'); a.add_argument('--jobs', type=int, default=2); a.add_argument('--rounds', type=int, default=3); a.add_argument('--keep', action='store_true'); a.add_argument('--finish', action='store_true', help='only the last steps again, from the cloth as it hung before'); a.add_argument('--out', default=os.path.join(HERE, '../addons/armor/data/facewear/data/reconHood')); a.add_argument('--work')
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('shapes', nargs='+'); a.add_argument('--jobs', type=int, default=2); a.add_argument('--rounds', type=int, default=3); a.add_argument('--keep', action='store_true'); a.add_argument('--finish', action='store_true', help='only the last steps again, from the cloth as it hung before'); a.add_argument('--down', action='store_true', help='make the hood-down cloaks from the finished hood-up ones in --out'); a.add_argument('--out', default=os.path.join(HERE, '../addons/armor/data/facewear/data/reconHood')); a.add_argument('--work')
     a = a.parse_args(); names = list(SHAPES) if a.shapes == ['all'] else a.shapes; wrong = set(names) - set(SHAPES); set_ = local(); set_['work'] = a.work or set_['work']
     if wrong: sys.exit('No such shape: ' + ', '.join(wrong))
     os.makedirs(set_['work'], exist_ok=True); os.makedirs(a.out, exist_ok=True); os.environ['OMP_NUM_THREADS'] = os.environ['OPENBLAS_NUM_THREADS'] = '1'
     if os.name == 'nt': import ctypes; k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p; k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x4000)  # below normal, also for the steps it starts
     up = os.path.join(set_['work'], 'up.p3d')
-    if not os.path.exists(up): shutil.copyfile(cloak.source('up', set_['work']), up)
+    for k in ('up', 'down'):
+        if not os.path.exists(up.replace('up.p3d', k + '.p3d')): shutil.copyfile(cloak.source(k, set_['work']), up.replace('up.p3d', k + '.p3d'))
     def one(n):
         try: Job(n, a, set_).go(); return True
         except Exception as e: print(n, 'stopped:', repr(e), flush=True)

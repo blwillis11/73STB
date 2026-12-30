@@ -4,11 +4,12 @@
     python tools/cloak.py check [model.p3d ...]          count cloth that passes through cloth, for all models by default
     python tools/cloak.py sheet out.png [model.p3d ...]  draw models from five sides, one row each
 
-Run down again whenever hood-up models have changed. Shapes are None Light Pads ODST Sharpshooter Breacher A_BaseSec and
+Run down again whenever hood-up models have changed. That is the plain version; refit_cloak.py --down also closes the spots
+where armor shows in other poses, and is what the shapes in the mod were made with (all but Base). Shapes are None Light Pads ODST Sharpshooter Breacher A_BaseSec and
 Base (the one without a name, for any other vest); without a name, all of them are made, side by side on all processors.
 The two source models are read from git's history: the hood-up cloak that all shapes started from and the author's hood-down one.
 """
-import json, os, subprocess, sys, tempfile
+import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HOOD = os.path.join(ROOT, 'addons', 'armor', 'data', 'facewear', 'data', 'reconHood')
@@ -62,9 +63,7 @@ def main():
     if what == 'down':
         wrong = set(args) - set(SHAPES)
         if wrong: sys.exit('No such shape: ' + ', '.join(wrong))
-        try: poses = ['--poses', json.load(open(os.path.join(ROOT, 'tools', 'refit_local.json')))['test_poses']]      # see refit_cloak.py
-        except FileNotFoundError: poses = []
-        with tempfile.TemporaryDirectory() as t: up, down = source('up', t), source('down', t); every([('down_cloak.py', down, model(s), model(s, True), '--start', up, *poses) for s in args or SHAPES])
+        with tempfile.TemporaryDirectory() as t: up, down = source('up', t), source('down', t); every([('down_cloak.py', down, model(s), model(s, True), '--start', up) for s in args or SHAPES])
     elif what == 'check': every([('check_cloak.py', m) for m in args or models if os.path.exists(m)])
     else: sheet(args[0], args[1:] or [m for m in models if os.path.exists(m)])
 
