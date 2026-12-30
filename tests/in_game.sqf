@@ -31,6 +31,8 @@ STBT_naked = {
 	["all addons load", {
 		private _want = ["STB73_Main", "STB73_armor", "STB73_Dress", "STB73_Weapons", "STB73_Objects", "STB73_Units", "STB73_Vehicles",
 			"STB73_Functions", "STB73_TraitSelector", "STB73_Medical", "STB73_MainMenu", "73_COP"];
+		// This one only loads next to Chemical Warfare PLUS
+		if (isClass (configFile >> "CfgPatches" >> "CBRN_gear")) then {_want pushBack "STB73_compats_cwp"};
 		[_want select {!isClass (configFile >> "CfgPatches" >> _x)}, "addons did not load"] call STBT_none;
 	}],
 
@@ -42,21 +44,19 @@ STBT_naked = {
 			private _tag = getText (_tagClass >> "tag");
 			if (_tag isEqualTo "") then {_tag = configName _tagClass};
 			{
-				if ("73stb" in toLower str _x || {"73stb" in toLower getText (_x >> "file")}) then {
-					private _folder = _x;
-					{
-						private _file = [getText (_x >> "file"), getText (_folder >> "file")] select (getText (_x >> "file") isEqualTo "");
-						if ("73stb" in toLower _file) then {
-							_count = _count + 1;
-							private _name = format ["%1_fnc_%2", _tag, configName _x];
-							if (isNil _name) then {_bad pushBack _name};
-							// Arma gives a function a name even when its script is missing. Without a file of its own it's fn_<name> in the folder
-							private _ending = [getText (_x >> "ext"), ".sqf"] select (getText (_x >> "ext") isEqualTo "");
-							private _script = [getText (_x >> "file"), format ["%1\fn_%2%3", _file, configName _x, _ending]] select (getText (_x >> "file") isEqualTo "");
-							if !(fileExists _script) then {_bad pushBack format ["%1 (no %2)", _name, _script]};
-						};
-					} forEach ("true" configClasses _folder);
-				};
+				private _folder = _x;
+				{
+					private _file = [getText (_x >> "file"), getText (_folder >> "file")] select (getText (_x >> "file") isEqualTo "");
+					if ("73stb" in toLower _file) then {
+						_count = _count + 1;
+						private _name = format ["%1_fnc_%2", _tag, configName _x];
+						if (isNil _name) then {_bad pushBack _name};
+						// Arma gives a function a name even when its script is missing. Without a file of its own it's fn_<name> in the folder
+						private _ending = [getText (_x >> "ext"), ".sqf"] select (getText (_x >> "ext") isEqualTo "");
+						private _script = [getText (_x >> "file"), format ["%1\fn_%2%3", _file, configName _x, _ending]] select (getText (_x >> "file") isEqualTo "");
+						if !(fileExists _script) then {_bad pushBack format ["%1 (no %2)", _name, _script]};
+					};
+				} forEach ("true" configClasses _folder);
 			} forEach ("true" configClasses _tagClass);
 		} forEach ("true" configClasses (configFile >> "CfgFunctions"));
 		["functions", _count] call TK_data;
