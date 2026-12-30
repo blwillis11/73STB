@@ -26,7 +26,7 @@ count   = { warnings = '^\s*warning\[' }
 module  = "armaqueue"
 name    = "In game"
 script  = "in_game.sqf"         # its Workshop mods are in .hemtt/arma-test.json
-ours    = ["73stb", "stb73_"]   # script errors of the other mods don't fail it
+ours    = ["73stb", "stb73_", "73_cop_"]   # script errors of the other mods don't fail it
 minutes = 15
 
 [[use]]

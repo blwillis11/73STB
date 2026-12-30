@@ -6,7 +6,7 @@ player allowDamage false;
 // Our own classes of one kind that players can get
 STBT_classes = {
 	params ["_root", ["_extra", "true"]];
-	(format ["((toLower configName _x) find 'stb73_') == 0 && {getNumber (_x >> 'scope') == 2} && {%1}", _extra]) configClasses (configFile >> _root)
+	(format ["((toLower configName _x) select [0, 6] == 'stb73_' || {(toLower configName _x) select [0, 7] == '73_cop_'}) && {getNumber (_x >> 'scope') == 2} && {%1}", _extra]) configClasses (configFile >> _root)
 };
 // Fails with the first few of a list, so that the line stays short enough for Arma's log. All of them are in the log too
 STBT_none = {
@@ -77,6 +77,14 @@ STBT_naked = {
 		["classes", _count] call TK_data;
 		[_count > 0, "found no classes of ours"] call TK_check;
 		[_bad, "files are missing"] call STBT_none;
+	}],
+
+	["classes build on something", {
+		// Without the mod a class builds on, Arma makes it from nothing: no error, but nothing to place or carry either
+		private _bad = ((["CfgVehicles"] call STBT_classes) select {!((configName _x) isKindOf "All")})
+			+ ((["CfgWeapons"] call STBT_classes) select {!isNumber (_x >> "type")})
+			+ ((["CfgMagazines"] call STBT_classes) select {!isNumber (_x >> "mass") && {!isText (_x >> "ammo")}});
+		[_bad apply {format ["%1 on %2", configName _x, configName inheritsFrom _x]}, "miss the class they build on"] call STBT_none;
 	}],
 
 	["units carry only things that exist", {
