@@ -47,7 +47,7 @@ Each explains itself at the top of the file, and with `--help` where it has opti
 |---|---|
 | Build both Workshop mods and upload them. Asks first, `--dry-run` uploads nothing | `python tools/publish.py [armor\|aux]` |
 | Fill the dress uniform's awards list from the unit website | `python tools/update_dress_roster.py` |
-| Recon Cloak: remake all hood-down models after a hood-up one changed, a few seconds | `python tools/cloak.py down [shape ...]` |
+| Recon Cloak: quick hood-down models from the hood-up ones, in seconds, to look at. `refit_cloak.py <shape> --down` makes the finished ones | `python tools/cloak.py down [shape ...]` |
 | Recon Cloak: count cloth that passes through cloth, on all models | `python tools/cloak.py check [model.p3d ...]` |
 | Recon Cloak: pictures from five sides | `python tools/cloak.py sheet <out.png> [model.p3d ...]` |
 | Recon Cloak: refit one or more shapes to their vests, all steps and checks. On the PC only, it needs TCP's models | `python tools/refit_cloak.py --help` |
