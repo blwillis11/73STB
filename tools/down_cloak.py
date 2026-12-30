@@ -34,8 +34,8 @@ def main():
     def edge(end):   # inner or outer edge of the hood by direction, the same left and right
         g = np.radians(np.arange(-180, 181, 6)); v = np.array([end(r[top & (np.abs(np.abs(an) - abs(k)) < .16)], initial=9 if end is np.min else 0) for k in g]); ok = (v > 0) & (v < 9); v = np.interp(np.abs(g), *(lambda q: (np.abs(g)[ok][q], v[ok][q]))(np.argsort(np.abs(g)[ok])))
         k = np.exp(-np.arange(-4, 5) ** 2 / 6); return np.interp(an, g, np.convolve(np.pad(v, 4, 'edge'), k / k.sum(), 'valid'))
-    r0, r1 = edge(np.min), edge(np.max); to0 = np.maximum(r0, a.room); to1 = np.maximum(r1, to0 + a.thick); new = to0 + np.clip((r - r0) / (r1 - r0), 0, 1.1) * (to1 - to0)
-    w = smooth((Y1[:, 1] - .575) / .045) * np.where(same, smooth((Y1[:, 1] - .59) / .03), 1) * (1 - smooth((np.abs(an) - 1.9) / .7)); grow = (1 + w * (new / np.maximum(r, 1e-6) - 1))[:, None]; Y1 = Y1 * np.where([True, False, True], grow, 1); mv = Y1 - X1
+    r0, r1 = edge(np.min), edge(np.max); to0 = np.maximum(r0, a.room - .012 * np.abs(np.sin(an))); to1 = np.maximum(r1, to0 + a.thick); new = to0 + np.clip((r - r0) / (r1 - r0), 0, 1.1) * (to1 - to0)
+    w = smooth((Y1[:, 1] - .535) / .095) * np.where(same, smooth((Y1[:, 1] - .59) / .03), 1) * (1 - smooth((np.abs(an) - 1.9) / .7)); grow = (1 + w * (new / np.maximum(r, 1e-6) - 1))[:, None]; Y1 = Y1 * np.where([True, False, True], grow, 1); mv = Y1 - X1
     print('%s: collar moved %.0f mm on average, folds of the hood up to %.0f mm for the helmet' % (a.out.split('/')[-1], 1000 * np.linalg.norm(mv[same & (X1[:, 1] > .5)], axis=1).mean(), 1000 * (np.abs(grow[:, 0] - 1) * r).max()))
     n = len(X1); W = f.weights(c); W0 = f.weights(d1)
     bones = sorted((set(W) | set(W0)) - {'camo', 'head'}); full = {b: np.where(same, W.get(b, np.zeros(len(O)))[j], 0.) for b in bones}
