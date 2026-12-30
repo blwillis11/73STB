@@ -7,6 +7,7 @@ says where each lining point sits behind the outer face, how the straps lie on t
 Check the result with tools/check_cloak.py.
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from scipy.spatial import cKDTree as Tree
 import fit_cloak as f
@@ -112,15 +113,22 @@ def again(l, o):
     Y = nudge(X, Tm, np.unique(P0.round(5), axis=0, return_inverse=True)[1].ravel(), D, f.graph(P0, T, lay, pc), .02); l['pts'][:, :3] = Y; f.renormal(l, X, Y)
 
 
+def coarser(job):
+    l, o, thick, lead, box = job; tidy(l, o, thick, lead)
+    if box and not 9999 < l['res'] < 20000: f.hood(l, box, .004, cap=.05); again(l, o)
+    return l
+
+
 def main():
     a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('--start', required=True); a.add_argument('--helmet', nargs='+', help='keep the coarser levels clear of these'); a.add_argument('--thick', type=float, default=.005); a.add_argument('--finest', action='store_true', help='for tests: leave the coarser levels as they are'); a = a.parse_args(); head, lods = f.load(a.cloak)
-    lead = None; box = None
+    box = None
     if a.helmet:
         S = np.concatenate([f.sample(h['pts'][:, :3].astype(float), f.tris(h['F']), .001) for h in (min(f.load(p)[1], key=lambda l: l['res']) for p in a.helmet)]); box = f.Solid(S, S.min(0) - .15, S.max(0) + .15, .002); box.box = np.array([S.min(0), S.max(0)])
-    for l, o in zip(lods, f.load(a.start)[1]):
-        if len(l['pts']) and not (a.finest and lead): r = tidy(l, o, a.thick, lead)
-        if len(l['pts']) and lead and box and not a.finest and not 9999 < l['res'] < 20000: f.hood(l, box, .004, cap=.05); again(l, o)
-        if len(l['pts']): lead = lead or r
+    pairs = list(zip(lods, f.load(a.start)[1])); first = next(k for k, (l, _) in enumerate(pairs) if len(l['pts'])); lead = tidy(*pairs[first], a.thick)
+    if not a.finest:                                                                             # the coarser levels only need the finest one, so they go side by side
+        more = [k for k, (l, _) in enumerate(pairs) if len(l['pts']) and k > first]
+        with ProcessPoolExecutor(4) as pool:
+            for k, l in zip(more, pool.map(coarser, [(*pairs[k], a.thick, lead, box) for k in more])): lods[k] = l
     f.save(a.out, head, lods)
 
 

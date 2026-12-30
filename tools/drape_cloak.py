@@ -14,9 +14,7 @@ lies as in that other run, so two hoods can share one pair of shoulders.
 --room is an npz with 'room': extra clearance in m for each point of the sheet, for places where a pose such as aiming or
 crouching pushes armor, uniform or helmet through. It has to be measured on the finished cloak in those poses.
 
-Used for the cloaks in this repo (clearance, --draped of the second command; all but the one-size cloak with --room):
-    None and Light .022, .7, and --body-clear .032 in the first and --body character.p3d in the second command
-    Pads .033, .5     ODST .032, .5     Sharpshooter and Breacher .028, 1     A_BaseSec .042, 1     one-size .022, 1
+tools/refit_cloak.py runs all of this and holds the settings of each cloak in this repo.
 """
 import argparse
 import numpy as np
@@ -144,19 +142,19 @@ def follow(P, X0, X1, T, keep=.02):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='+'); a.add_argument('--start', required=True); a.add_argument('--helmet', nargs='+', required=True); a.add_argument('--body', required=True)
-    a.add_argument('--clear', type=float, default=.016); a.add_argument('--helmet-clear', type=float, default=.009); a.add_argument('--body-clear', type=float, default=.008); a.add_argument('--below'); a.add_argument('--gap', type=float, default=.022)
+    a.add_argument('--clear', type=float, default=.016); a.add_argument('--helmet-clear', type=float, default=.009); a.add_argument('--body-clear', type=float, default=.008); a.add_argument('--below'); a.add_argument('--hide', default=''); a.add_argument('--even', type=int, default=40); a.add_argument('--gap', type=float, default=.022)
     a.add_argument('--stiff', type=float, default=.25); a.add_argument('--panel', type=float, default=.5); a.add_argument('--ease', type=float, default=.03); a.add_argument('--cord', type=float, default=.08); a.add_argument('--cord-width', type=float, default=.07); a.add_argument('--room'); a.add_argument('--hold', type=float, default=0); a.add_argument('--steps', type=int, default=1100); a = a.parse_args()
     head, lods = f.load(a.cloak); clean = f.load(a.start)[1]; l = clean[0]; fitted = lods[0]['pts'][:, :3].astype(float)
-    fine = lambda p: min(f.load(p)[1], key=lambda l: l['res']); solid = lambda ps, s: np.concatenate([f.sample(v['pts'][:, :3].astype(float), f.tris(v['F']), s) for v in map(fine, ps)])
+    fine = lambda p: min(f.load(p)[1], key=lambda l: l['res']); solid = lambda ps, s: np.concatenate([f.sample(v['pts'][:, :3].astype(float), f.shown(v, a.hide.split(',')), s) for v in map(fine, ps)])
     P = l['pts'][:, :3].astype(float); X0, T, ids = sheet(l, P); E, _, rim = links(T); t = f.tris(l['F']); pc = f.pieces(P, t); XF = follow(X0, P[ids], fitted[ids], np.unique(T_coarse(T, len(ids)), axis=0))
     lo, hi = np.minimum(X0.min(0), XF.min(0)) - .12, np.maximum(X0.max(0), XF.max(0)) + .08
     buckle = f.ride(P, pc)[3]; dc = Tree(P[buckle]).query(X0)[0]; pin = np.clip((dc - .02) / .04, 0, 1); home = X0 + (fitted[buckle] - P[buckle]).mean(0); hd = np.clip((X0[:, 1] - .56) / .08, 0, 1)
     e0, e1 = (np.linalg.norm(Z[E[:, 0]] - Z[E[:, 1]], axis=1) for Z in (X0, XF)); g = np.bincount(E.ravel(), np.repeat(e1 / e0, 2), len(X0)) / np.bincount(E.ravel(), minlength=len(X0)); A = f.graph(X0, T, np.ones(len(X0), int), np.zeros(len(X0), int))
-    for _ in range(40): g = .5 * g + .5 * (A @ g)                                                                                 # the pattern pieces get larger, not lumpier
+    for _ in range(a.even): g = .5 * g + .5 * (A @ g)                                                                                 # the pattern pieces get larger, not lumpier
     soft = np.zeros(len(X0)); end = rim[np.abs(X0[rim, 0]) > .3]
     if a.hold: soft = a.hold * np.clip(1 - Tree(X0[end]).query(X0)[0] / .07, 0, 1)
     room = np.load(a.room)['room'] if a.room else 0
-    solids = [(Field(f.sample(*body(a.body), .0025), lo, hi), np.where(dc < .06, .004, a.body_clear + room)), (Field(solid(a.vests, .0025), lo, hi), np.where(dc < .06, .006, a.clear + room)), (Field(solid(a.helmet, .002), lo, hi, h=.003), np.full(len(X0), a.helmet_clear))]
+    solids = [(Field(f.sample(*body(a.body), .0025), lo, hi), np.where(dc < .06, .004, a.body_clear + room)), (Field(np.concatenate([solid(a.vests, .0025)] + [f.under(v, f.shown(v, a.hide.split(','))) for v in map(fine, a.vests)]), lo, hi), np.where(dc < .06, .006, a.clear + room)), (Field(solid(a.helmet, .002), lo, hi, h=.003), np.full(len(X0), a.helmet_clear))]
     brim = rim[(X0[rim, 1] > .55) & (X0[rim, 2] < .1)]; cord = np.clip(1 - Tree(X0[brim]).query(X0)[0] / a.cord_width, 0, 1) * np.clip((X0[:, 1] - .53) / .04, 0, 1) * np.clip((.78 - X0[:, 1]) / .06, 0, 1); grow = np.clip(g - 1, -.02, .45) + a.ease - a.cord * cord; kw = dict(stiff=a.stiff, panel=a.panel, gap=a.gap)
     if a.below: B = np.load(a.below)['X1']; X1 = simulate(X0, T, grow, solids, pin * hd, B, soft * 0, deep=.08, sub=a.steps, **kw)
     else: X1 = simulate(X0, T, grow, solids, pin, home, soft, deep=.08, sub=a.steps, **kw)

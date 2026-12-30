@@ -21,6 +21,7 @@ from scipy import ndimage as ndi, sparse as sp
 from scipy.sparse.csgraph import connected_components
 
 ARM = ('leftarm', 'leftarmroll', 'leftforearm', 'rightarm', 'rightarmroll', 'rightforearm')
+UPPER = np.array([(.19, .475, .035), (.414, .23, .08)])  # shoulder and elbow of the left arm, standing
 H = .004  # grid cell of the vest solid, metres
 # The Recon Cloaks mod's texture and material, and our copies of them; save() swaps the paths
 OWN = 'z\\73stb\\addons\\armor\\data\\facewear\\data\\reconhood\\'
@@ -107,6 +108,14 @@ def set_weights(l, W):
     l['tags'][-1:-1] = new
 
 
+def shown(l, hide=()):
+    """The triangles of a vest that a soldier sees: without proxies and without the parts its class hides through hiddenSelections."""
+    keep = np.ones(len(l['F']), bool)
+    for _, n, d in l['tags']:
+        if n.startswith(b'proxy:') or n.decode('latin1').lower() in hide: keep &= np.frombuffer(d, 'u1')[len(l['pts']):] == 0
+    return tris([F for F, k in zip(l['F'], keep) if k])
+
+
 def tris(F): return np.array([[f[0], f[i], f[i + 1]] for f in F for i in range(1, len(f) - 1)], int).reshape(-1, 3)
 
 
@@ -119,6 +128,15 @@ def sample(P, T, step=.0025):
         i, j = np.meshgrid(np.arange(k + 1), np.arange(k + 1)); m = i + j <= k; u, v = i[m] / k, j[m] / k; s = n == k
         out.append((a[s, None] + u[None, :, None] * (b - a)[s, None] + v[None, :, None] * (c - a)[s, None]).reshape(-1, 3))
     return np.concatenate(out)
+
+
+def under(l, T, step=.004):
+    """Points between the plates that ride on an upper arm and that arm. With them the solid has no slot that cloth could slip into behind a plate."""
+    P, W = l['pts'][:, :3].astype(float), weights(l); arm = sum(W.get(b, 0) for b in ARM) + np.zeros(len(P)); k = (arm[T] > .5).all(1) & (P[T][:, :, 1].max(1) > .30)
+    if not k.any(): return np.zeros((0, 3))
+    S = sample(P, T[k], step); S = np.unique((S[len(P):] / step).round(), axis=0) * step; a = np.where(S[:, :1] > 0, 1, -1) * [1, 0, 0] * UPPER[0] + [0, 1, 1] * UPPER[0]; b = np.where(S[:, :1] > 0, 1, -1) * [1, 0, 0] * UPPER[1] + [0, 1, 1] * UPPER[1]
+    t = (((S - a) * (b - a)).sum(1) / ((b - a) ** 2).sum(1)).clip(0, 1.15)[:, None]; c = a + t * (b - a); d = c - S; L = np.linalg.norm(d, axis=1); n = np.maximum((L / step).astype(int), 1); i = np.repeat(np.arange(len(S)), n); m = np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n)
+    return S[i] + d[i] * (m / n[i])[:, None]
 
 
 class Solid:
@@ -256,10 +274,10 @@ def fit(l, S, vest, clear, reach, draped=None):
     l['pts'][:, :3] = Q
     renormal(l, P, Q)
     # weights: move with the vest where the cloth rests on it
-    d, j = vest['tree'].query(Q); k = np.clip(1 - (d - clear) / .05, 0, 1) * np.maximum(np.clip(u / .01, 0, 1), draped or 0) * (1 - np.clip(head, 0, 1))
+    d, j = vest['tree'].query(Q); k = np.clip((.05 + (0 if draped is None else .025) - d + clear) / .05, 0, 1) * np.maximum(np.clip(u / .01, 0, 1), draped or 0) * (1 - np.clip(head, 0, 1))
     near = 1 / (vest['tree'].query(Q, 12)[0] + .004); on_arm = (vest['arm'][vest['tree'].query(Q, 12)[1]] * near).sum(1) / near.sum(1)
     k *= np.maximum(1 - np.clip(arm * 2 - 1, 0, 1), on_arm > .5)                         # on the sleeve only where an arm plate lies under it
-    for _ in range(10): k = .5 * k + .5 * (A @ k)
+    for _ in range(10 if draped is None else 5): k = .5 * k + .5 * (A @ k)
     bones = sorted(set(vest['W']) | {b for b in W if b not in ('camo',)}); M = np.stack([W.get(b, np.zeros(len(P))) for b in bones], 1); base = M.sum(1) > 0
     dd, jj = vest['tree'].query(Q, 12); ww = 1 / (dd + .004); ww /= ww.sum(1)[:, None]
     V_ = np.stack([(vest['W'][b][jj] * ww).sum(1) if b in vest['W'] else np.zeros(len(P)) for b in bones], 1); ok = V_.sum(1) > .5; k = np.where(ok, k, 0)
@@ -314,7 +332,7 @@ def hood(l, S, clear, reach=.06, taper=.10, spread=.035, cap=np.inf):
 
 # ---- picture ----
 def draw(items, view, W=620, c=(0, .47, .03), s=.98, up=0):
-    a, b = np.radians(view), np.radians(up); R = np.array([[1, 0, 0], [0, np.cos(b), -np.sin(b)], [0, np.sin(b), np.cos(b)]]) @ np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]])
+    a, b = np.radians(view), np.radians(up); R = np.array([[1, 0, 0], [0, np.cos(b), -np.sin(b)], [0, np.sin(b), np.cos(b)]]) @ np.array([[-np.cos(a), 0, np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]])   # the wearer's left is at +x, and on the right of a picture from the front
     im = np.full((W, W, 3), 235.); zb = np.full((W, W), -9.)
     for P, T, col in items:
         X = (P[T] - np.array(c)) @ R.T; n = np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
@@ -332,14 +350,14 @@ def draw(items, view, W=620, c=(0, .47, .03), s=.98, up=0):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('cloak'); a.add_argument('out'); a.add_argument('vests', nargs='*'); a.add_argument('--helmet', nargs='+', default=[]); a.add_argument('--helmet-clear', type=float, default=.007)
-    a.add_argument('--png'); a.add_argument('--clear', type=float, default=.010); a.add_argument('--reach', type=float, default=.14); a.add_argument('--draped', type=float); a.add_argument('--body'); a = a.parse_args()
+    a.add_argument('--png'); a.add_argument('--clear', type=float, default=.010); a.add_argument('--reach', type=float, default=.14); a.add_argument('--draped', type=float); a.add_argument('--hide', default=''); a.add_argument('--body'); a = a.parse_args()
     head, lods = load(a.cloak); before = [(l['pts'][:, :3].astype(float).copy(), tris(l['F'])) for l in lods]
     allp = np.concatenate([l['pts'][:, :3] for l in lods if len(l['pts'])]); lo, hi = allp.min(0) - a.reach - .03, allp.max(0) + a.reach + .03
     show = None; shadow = lambda l: 9999 < l['res'] < 20000
     def read(paths): return [min(load(p)[1], key=lambda l: l['res']) for p in paths]
     if a.vests:
         S, VP, VW = [], [], []
-        for v in read(a.vests): P, T = v['pts'][:, :3].astype(float), tris(v['F']); S.append(sample(P, T)); VP.append(P); VW.append(weights(v)); show = show or (P, T)
+        for v in read(a.vests): P, T = v['pts'][:, :3].astype(float), shown(v, a.hide.split(',')); S += [sample(P, T), under(v, T)]; VP.append(P); VW.append(weights(v)); show = show or (P, T)
         for l in read([a.body] if a.body else []):                                        # points spread over the wearer, only for the weights
             P, T, w = l['pts'][:, :3].astype(float), tris(l['F']), weights(l); w = {b: w[b] for b in w if b in BONES}; T = T[(sum(w.values()) > .5)[T].all(1)]
             b = np.array([[5 - i - j, i, j] for i in range(6) for j in range(6 - i)]) / 5; over = lambda A: np.einsum('kc,fc...->fk...', b, A[T]).reshape(-1, *A.shape[1:]); VP.append(over(P)); VW.append({n: over(x) for n, x in w.items()})
