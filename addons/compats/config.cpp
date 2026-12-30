@@ -10,7 +10,7 @@ class CfgPatches
 		units[] = {};
 		requiredVersion = REQUIRED_VERSION;
 		// Used for forcing load order
-		requiredAddons[] = {QUOTE(MAIN_ADDON)};
+		requiredAddons[] = {"STB73_Main"}; // MAIN_ADDON is this addon itself here
         skipWhenMissingDependencies = 1;
 	};
 };
