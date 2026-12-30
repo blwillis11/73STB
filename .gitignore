@@ -15,3 +15,6 @@ addons/dress/roster_website.hpp
 
 # Archives made by hemtt release
 releases/
+
+# What the tests find
+tests/results/

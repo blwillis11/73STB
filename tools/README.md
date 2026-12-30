@@ -27,6 +27,18 @@ Then, from the 73STB folder:
 
 A job that other mods could use goes there, not here.
 
+## Tests
+
+`tests/testkit.toml` lists what is tested, `tests/in_game.sqf` holds the checks in Arma. They run with testkit, which is in the shared tools too. The report is `tests/results/results.html`.
+
+| Job | Command |
+|---|---|
+| Files, configs and scripts, without Arma: under a minute | `python3 ../Hannibal-Weapon-Systems/tools/hws.py test` |
+| In Arma, on the PC with the test queue: a build first, then the tests | `python ../Hannibal-Weapon-Systems/tools/arma-test/build.py stb1`, then `python ../Hannibal-Weapon-Systems/tools/hws.py test --stage "In game" --set build=stb1` |
+| Only some cases | `... --only "dress;cloak"` |
+
+The checks in Arma wait for their turn in the queue and run on a desktop nobody sees. Until `tools/arma-test` is merged, it is on Hannibal's branch `claude/test-tools`. **When something breaks in the mod, add a case for it to `tests/in_game.sqf`.**
+
 ## Only for 73STB
 
 Each explains itself at the top of the file, and with `--help` where it has options.
