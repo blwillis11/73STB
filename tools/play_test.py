@@ -38,9 +38,13 @@ def build(s, commit):
     with open(log, 'w') as f: code = subprocess.run([sys.executable, '-c', code], cwd=src, stdout=f, stderr=subprocess.STDOUT).returncode
     text = re.sub(r'\x1b\[[0-9;]*m', '', open(log, errors='replace').read()); print('%d errors, %d warnings, full text in %s' % (len(re.findall(r'^error', text, re.M)), len(re.findall(r'^warning', text, re.M)), log)); print(text.strip().splitlines()[-1] if text.strip() else '')
     if code: sys.exit('The build failed, the play folder still has the last one.')
-    stage = os.path.join(src, '.hemttout', 'publish')
-    for m in OURS:
-        to = os.path.join(s['play'], '@73STB_' + m); new = to + '.new'; shutil.rmtree(new, ignore_errors=True); shutil.copytree(os.path.join(stage, m), new); shutil.rmtree(to, ignore_errors=True); os.replace(new, to)
+    done = os.path.join(src, '.hemttout', 'release')
+    for m in OURS:   # one mod folder per addon, publish.py's own folders hold main together with all the others
+        to = os.path.join(s['play'], '@73STB_' + m); new = to + '.new'; shutil.rmtree(new, ignore_errors=True); os.makedirs(os.path.join(new, 'addons')); shutil.copytree(os.path.join(done, 'keys'), os.path.join(new, 'keys'))
+        files = [x for x in os.listdir(os.path.join(done, 'addons')) if re.fullmatch(r'73stb_%s\.pbo(\..+\.bisign)?' % m, x, re.I)]
+        if len(files) != 2: sys.exit('Expected 73STB_%s.pbo and its signature, found %s. The play folder still has the last one.' % (m, files))
+        for x in files: shutil.copy2(os.path.join(done, 'addons', x), os.path.join(new, 'addons', x))
+        shutil.rmtree(to, ignore_errors=True); os.replace(new, to)
     open(os.path.join(s['play'], 'commit.txt'), 'w').write(commit); print('Play folder now has', commit[:9])
 
 
