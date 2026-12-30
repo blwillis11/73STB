@@ -1,17 +1,20 @@
 """Make the hood-down cloak for a vest from the finished hood-up cloak for that vest. Needs numpy and scipy.
 
-    python tools/down_cloak.py down.p3d fitted.p3d out.p3d --start original.p3d [--room .156] [--thick .045]
+    python tools/down_cloak.py down.p3d fitted.p3d out.p3d --start original.p3d [--room .156] [--thick .045] [--poses poses.npz]
 
 down.p3d is the Recon Cloaks mod's own cloak with the hood down. Below the collar it has the same points as original.p3d, the
 hood-up cloak that the fitted ones were made from. Those points go where the fitted cloak has them, with its bone weights,
 and the lowered hood moves along with the collar as one soft piece. The author's hood lies close to a bare neck, so it is
 opened to --room meters around the middle of the head, for helmets, and its folds then lie within --thick meters.
+The two cloaks have different triangles. In the end every level is raised where it lies under the fitted cloak, which clears
+the armor; with --poses also while aiming and crouching (npz as for poke_cloak.py).
 """
 import argparse
 import numpy as np
 from scipy.spatial import cKDTree as Tree
 import fit_cloak as f
 from pose_cloak import cut
+from tidy_cloak import settle
 
 
 def smooth(x):
@@ -19,7 +22,7 @@ def smooth(x):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('down'); a.add_argument('fitted'); a.add_argument('out'); a.add_argument('--start', required=True); a.add_argument('--room', type=float, default=.156); a.add_argument('--thick', type=float, default=.045); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('down'); a.add_argument('fitted'); a.add_argument('out'); a.add_argument('--start', required=True); a.add_argument('--room', type=float, default=.156); a.add_argument('--thick', type=float, default=.045); a.add_argument('--poses'); a.add_argument('--finest', action='store_true', help='for tests: only the finest level'); a = a.parse_args()
     head, D = f.load(a.down); at = lambda L, r: next(l for l in L if l['res'] == r); xyz = lambda l: l['pts'][:, :3].astype(float)
     o, c = at(f.load(a.start)[1], 1100.), at(f.load(a.fitted)[1], 1100.); O, C = xyz(o), xyz(c); assert len(O) == len(C)
     d1 = at(D, 1100.); X1 = xyz(d1); q, j = Tree(O).query(X1); same = q < .001
@@ -42,11 +45,15 @@ def main():
     nb = np.nonzero(same)[0]; dd, jj = Tree(X1[nb]).query(X1[up], 8); w = 1 / (dd + .004) ** 2; w /= w.sum(1)[:, None]; far = smooth(dd[:, 0] / .05)
     for b in bones: own = W0.get(b, np.zeros(n))[up]; full[b][up] = (1 - far) * (full[b][nb][jj] * w).sum(1) + far * own
     t = sum(full.values()) + 1e-9; full = {b: v / t for b, v in full.items()}
-    T1 = Tree(X1); S = f.load(a.down)[1]
+    T1 = Tree(X1); S = f.load(a.down)[1]; moves = [{}]
+    if a.poses: z = np.load(a.poses); moves += [{k.split('/')[1]: z[k] for k in z.files if k.split('/')[0] == n} for n in ('r_low', 'r_aim', 'r_crouch')]
+    o1, c1 = at(f.load(a.start)[1], 1.), at(f.load(a.fitted)[1], 1.); T = f.tris(o1['F']); P0, Z = xyz(o1), xyz(c1); dr, lay, _ = f.outward(P0, T, f.weights(o1)); R = T[((f.pieces(P0, T) == 0) & (lay == 1))[T].all(1)]; N = f.vnormals(Z, R)
+    lead = P0, Z, R, N * np.sign((f.vnormals(P0, R) * dr).sum()), {b: w for b, w in f.weights(c1).items() if b in f.BONES}
     for l, s in zip(D, S):
         X = xyz(l)
-        if not len(X): continue
+        if not len(X) or a.finest and l['res'] > 1: continue
         dd, jj = T1.query(X, 6); w = 1 / (dd + .0005) ** 2; w /= w.sum(1)[:, None]; Y = X + (mv[jj] * w[..., None]).sum(1); l['pts'][:, :3] = Y; f.renormal(l, X, Y); f.set_weights(l, {b: (v[jj] * w).sum(1) for b, v in full.items()})
+        settle(l, s, lead, moves[:1] if 9999 < l['res'] < 20000 else moves, .03, .64, .002, 5)
         if l['res'] < 9999: cut(l, s)
     f.save(a.out, head, D)
 

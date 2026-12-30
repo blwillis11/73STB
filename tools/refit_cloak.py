@@ -7,8 +7,8 @@
 What it does for a shape, all settings are in SHAPES below:
 1. fit_cloak     first taut fit on what the vest's class shows (parts in HIDE are left out)
 2. drape_cloak   lets it hang; fit_cloak --draped gives resting cloth the bones of the plate under it; tidy_cloak
-3. pose test     poke_cloak in TEST poses; where something shows, that spot gets more room, or the bones of the plate if it
-                 already has room, then again from 2 (--rounds)
+3. pose test     poke_cloak in TEST poses; where something shows, that spot gets the bones of the plate, then the last spots are
+                 raised (all but prone). If more than FEW are left it gets more room, and again from 2 (--rounds)
 4. _Army twin    the same shoulders under a hood for the Army helmets
 5. pose_cloak, line_fold, check_cloak on every detail level, and the pose test once more on the finished model
 
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); M43D, M43A = ('characters/BLU
 HELM = 'characters/BLUFOR/UNSC/'; MARINE = [HELM + 'Marines/Headgear/helmet_ECH55D/h_helmet_ECH55D_' + s for s in ('Black', 'DP')]
 ARMY = [HELM + 'Army/Headgear/helmet_' + s for s in ('CH43A/h_helmet_CH43A', 'CH43A/h_helmet_CH43A_ChinstrapOffset', 'ECH43A/h_helmet_ECH43A_Black', 'ECH35J/h_helmet_ECH35J_Black')]
 HIDE = 'wristdefaultl,wristdefaultr,wristtacpad,wristugps,collararmored,collarflak'  # hidden by the base classes; the pose test does include the collars
-TEST = ['rest', 'down', 'r_low', 'r_aim', 'r_crouch', 'r_kneel', 'r_prone']; REPAIR = TEST[1:]; FEW = 10; COMMON = dict(clear=.005, draped=1, cord=.12, more=[])
+TEST = ['rest', 'down', 'r_low', 'r_aim', 'r_crouch', 'r_kneel', 'r_prone']; REPAIR = TEST[1:]; LIFT = TEST[:-1]; FEW = 10; COMMON = dict(clear=.005, draped=1, cord=.12, more=[])
 # fit: what the cloth lies on. test: what must not show, normally the variant with the most parts
 SHAPES = {'Breacher': dict(fit=[M43D + 'BREACHER_1'], test=[M43D + 'BREACHER_4']), 'Sharpshooter': dict(fit=[M43D + 'SHARPSHOOTER_1'], test=[M43D + 'SHARPSHOOTER_4']),
           'ODST': dict(fit=[M43D + 'ODST_1'], test=[M43D + 'ODST_4']), 'Pads': dict(fit=[M43D + 'Pads_1', M43D + 'Pads_4'], test=[M43D + 'Pads_4']),
@@ -70,7 +70,7 @@ class Job:
 
     def tidy(s, out, helmets, finest=False):
         s.follows(s.at('f_' + out), s.at('g_' + out)); h = s.tcp(helmets)
-        s.run('tidy_cloak', s.at('g_' + out), s.at(out), '--start', s.up, '--helmet', *h, *(['--finest'] if finest else []))
+        s.run('tidy_cloak', s.at('g_' + out), s.at(out), '--start', s.up, '--helmet', *h, *(['--finest'] if finest else ['--poses', s.set['test_poses']]))
 
     def poke(s, path, helmets, names=TEST):
         """What shows through, per pose; and the spots, for more room."""
@@ -81,6 +81,12 @@ class Job:
             k, h, j = C.poke(v, x); m = C.head[j] < .1; k, h, j = k[m], h[m], j[m]; return n, v.name, len(k), C.r[j], h, v.r[k], {b: at_(v, w, k) for b, w in v.W.items() if b in f.BONES}
         with ThreadPoolExecutor(3) as e: r = list(e.map(one, [(q, v) for q in X.items() for v in A + s.tcp(helmets)]))
         return {'%s %s' % (n, v): int(c) for n, v, c, *_ in r if c}, r
+
+    def levels(s, path):
+        """The same for the levels for first person and for further away, on the vest it was fitted to."""
+        X = p.poses(s.set['test_poses'], ['rest', 'r_low', 'r_aim', 'r_crouch']); v = p.Armor(s.tcp(s.o['fit'])[0])
+        def one(res): C = p.Cloak(path, s.up, res); r = [(n, C.poke(v, x)) for n, x in X.items()]; return 'LOD %g: ' % res + (', '.join('%s %d' % (n, c) for n, (k, h, j) in r for c in [(C.head[j] < .1).sum()] if c) or 'nothing')
+        return ' | '.join(map(one, (1100., 2., 3., 4.)))
 
     def room(s, r):
         z = np.load(s.at('d_up.npz')); X0, X1, T = z['X0'], z['X1'], z['T']; fn = s.at('room.npz'); old = np.load(fn)['room'] if os.path.exists(fn) else np.zeros(len(X0)); want = np.zeros(len(X0)); t = Tree(X1)
@@ -117,20 +123,63 @@ class Job:
             elif os.path.exists(s.at(b + n)): os.remove(s.at(b + n))
 
     def follows(s, path, out):
-        if not os.path.exists(s.at('follow.npz')): shutil.copyfile(path, out); return
-        z = np.load(s.at('follow.npz')); names = sorted(f.BONES); head, L = f.load(path)
+        head, L = f.load(path)
+        if os.path.exists(s.at('follow.npz')): s.rebone(L)
+        if os.path.exists(s.at('lift.npz')): s.raised(L)
+        f.save(out, head, L)
+
+    def raised(s, L, spots='lift.npz'):
+        z = np.load(s.at(spots)); a = min((l for l in L if len(l['pts'])), key=lambda l: l['res']); P = a['pts'][:, :3].astype(float); T = f.tris(a['F']); D, lay, _ = f.outward(P, T, f.weights(a)); T = T[(lay[T] == 1).all(1)]; N = f.vnormals(P, T); u = np.unique(T); N = N[u] * np.sign((N[u] * D[u]).sum(1))[:, None]; t = Tree(P[u])
+        for l in L:
+            if not len(l['pts']): continue
+            X = l['pts'][:, :3].astype(float); d, j = t.query(X, 8); w = 1 / (d + .004) ** 2; n = (w[:, :, None] * N[j]).sum(1); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12; h = np.zeros(len(X))
+            for q, m in zip(z['P'], z['h']): e = np.linalg.norm(X - q, axis=1) / .055; h = np.maximum(h, m * np.where(e < 1, 1 - (np.maximum(e - .25, 0) / .75) ** 2 * (3 - 2 * np.maximum(e - .25, 0) / .75), 0))
+            Y = X + n * h[:, None]; l['pts'][:, :3] = Y; f.renormal(l, X, Y)
+
+    def lift(s, r, spots='lift.npz'):
+        """Note spots to raise the cloth by what is missing there, without letting it hang again."""
+        fn = s.at(spots); old = np.load(fn) if os.path.exists(fn) else dict(P=np.zeros((0, 3)), h=np.zeros(0)); P, H = [old['P']], [old['h']]
+        for _, _, c, R, h, *more in r:
+            if not c or not more: continue
+            q = np.unique((R / .012).round(), axis=0, return_inverse=True)[1].ravel(); m = np.zeros(q.max() + 1); np.maximum.at(m, q, h); at = np.stack([np.bincount(q, x) for x in R.T], 1) / np.bincount(q)[:, None]
+            had = np.zeros(len(at))
+            if len(old['h']): d, j = Tree(old['P']).query(at); had = np.where(d < .03, old['h'][j], 0)
+            P.append(at); H.append(np.minimum(had + m + .006, .035))
+        np.savez(fn, P=np.concatenate(P), h=np.concatenate(H))
+
+    def touch(s, src):
+        """Tidying and the pose fixes move the cloth by a few mm. Raise what shows through after them, on each level by itself."""
+        path, spots = s.at('done_' + src), 'touch_%s.npz' % src; body = [p.Armor(s.set['character'], body=True)]; X = p.poses(s.set['test_poses'], LIFT); note = []; vests = {v: p.Armor(s.tcp([v])[0]) for v in {*s.o['test'], *s.o['fit']}}
+        for res in (1., 1100., 2., 3., 4.):
+            A = [vests[v] for v in (s.o['test'] if res == 1 else s.o['fit'])] + (body if res in (1, 1100) else []); todo = [(v, x) for v in A for x in X.values()]
+            least = 1e9
+            for i in range(4):
+                C = p.Cloak(path, s.up, res)
+                def one(q): v, x = q; k, h, j = C.poke(v, x); m = (C.head[j] < .1) & (h < .03); return 0, 0, m.sum(), C.r[j][m], h[m], v.r[k][m]
+                with ThreadPoolExecutor(4) as e: r = list(e.map(one, todo))
+                n = sum(x[2] for x in r); note.append('%g: %d' % (res, n)); todo = [q for q, x in zip(todo, r) if x[2]]      # raising only covers more, so clean poses stay clean
+                if n < least: least = n; best = next(l for l in f.load(path)[1] if abs(l['res'] - res) < 1e-3 * max(res, 1))
+                if n <= (FEW if res == 1 else 0) or i == 3: break                            # up close a bump would be worse than a few points
+                if os.path.exists(s.at(spots)): os.remove(s.at(spots))
+                s.lift(r, spots); head, L = f.load(path); s.raised([l for l in L if abs(l['res'] - res) < 1e-3 * max(res, 1)], spots); f.save(path, head, L)
+            head, L = f.load(path); f.save(path, head, [best if abs(l['res'] - res) < 1e-3 * max(res, 1) else l for l in L])      # the pass that left the least
+        s.say(src, 'raised after the last steps, points left per level:', ', '.join(note))
+
+    def rebone(s, L):
+        z = np.load(s.at('follow.npz')); names = sorted(f.BONES)
         for l in L:
             if not len(l['pts']): continue
             X = l['pts'][:, :3].astype(float); W = f.weights(l); M = np.stack([W.get(b, np.zeros(len(X))) for b in names], 1); d = np.linalg.norm(X[:, None] - z['P'][None], axis=2); g = z['k'] * np.clip(1.4 - d / .035, 0, 1); G = g.max(1); m = (G > .01) & (M.sum(1) > .01)
             M[m] = M[m] / M[m].sum(1)[:, None] * (1 - G[m])[:, None] + (g[m] ** 2 @ z['W']) / (g[m] ** 2).sum(1)[:, None] * G[m][:, None]; f.limit(M); f.set_weights(l, {b: M[:, i] for i, b in enumerate(names)})
-        f.save(out, head, L)
 
     def finish(s, src, out):
-        s.run('pose_cloak', s.at(src), s.at('p_' + src), '--start', s.up, '--poses', s.set['poses'], '--rifle', s.set['rifle']); s.run('line_fold', s.at('p_' + src), s.at('done_' + src), '--start', s.up); shade(s.at('done_' + src)); c = s.run('check_cloak', s.at('done_' + src))
+        s.run('pose_cloak', s.at(src), s.at('p_' + src), '--start', s.up, '--poses', s.set['poses'], '--rifle', s.set['rifle']); s.run('line_fold', s.at('p_' + src), s.at('done_' + src), '--start', s.up); s.touch(src); shade(s.at('done_' + src)); c = s.run('check_cloak', s.at('done_' + src))
         shutil.copyfile(s.at('done_' + src), os.path.join(s.a.out, out)); return c
 
     def go(s):
         s.up = os.path.join(s.set['work'], 'up.p3d'); marine = MARINE
+        if s.a.finish: return s.ends(marine)
+        if os.path.exists(s.at('lift.npz')): os.remove(s.at('lift.npz'))
         for n in ('room', 'follow'):
             if not s.a.keep and os.path.exists(s.at(n + '.npz')): os.replace(s.at(n + '.npz'), s.at(n + '_before.npz'))
         s.run('fit_cloak', s.up, s.at('first.p3d'), *s.tcp(s.o['fit']), '--hide', HIDE, '--clear', s.o['clear'], '--helmet', *s.tcp(marine))
@@ -140,21 +189,30 @@ class Job:
             at = 0
             for i in range(5):                                                                 # the bones can be changed without letting the cloth hang again
                 s.follows(s.at('f_up.p3d'), s.at('g_up.p3d')); n, r = s.poke(s.at('g_up.p3d'), [], REPAIR); s.say('round %d.%d' % (k, i), 'shows through:', n or 'nothing')
-                if sum(n.values()) < best: best = sum(n.values()); at = i; s.copy('', 'best_')         # a repair can also make it worse, so the best one counts
+                worth = sum(c * (.1 if 'prone' in q else 1) for q, c in n.items())
+                if worth < best: best = worth; at = i; s.copy('', 'best_')         # a repair can also make it worse, so the best one counts
                 if not n or i == 4 or i - at > 1 or not s.bones(r): break
             s.copy('best_', ''); s.follows(s.at('f_up.p3d'), s.at('g_up.p3d'))
+            for i in range(6):                                                                 # the last spots: raise the cloth right there
+                n, r = s.poke(s.at('g_up.p3d'), [], LIFT); s.say('round %d, lift %d' % (k, i), 'shows through:', n or 'nothing')
+                if not n or i == 5: break
+                s.lift(r); s.follows(s.at('f_up.p3d'), s.at('g_up.p3d'))
             s.tidy('up.p3d', marine, True); n, r = s.poke(s.at('up.p3d'), marine[:1]); s.say('round', k, 'with the helmet:', n or 'nothing')
             if sum(n.values()) <= FEW or k == s.a.rounds: break
             s.say(s.room(r))
-        def twin(): s.hang('army.p3d', ARMY, '--below', s.at('d_up.npz')); s.tidy('army.p3d', ARMY)
+        s.ends(marine)
+
+    def ends(s, marine):
+        """Both hoods, every level and the last tests, from the shoulders as they stand."""
+        def twin(): s.a.finish or s.hang('army.p3d', ARMY, '--below', s.at('d_up.npz')); s.tidy('army.p3d', ARMY)
         def last(src, out, h, first):
-            first(); c = s.finish(src, out); s.say(out, 'cloth through cloth:\n' + c.rstrip()); s.say(out, 'shows through:', s.poke(s.at('done_' + src), h, TEST)[0] or 'nothing')
+            first(); c = s.finish(src, out); s.say(out, 'cloth through cloth:\n' + c.rstrip()); s.say(out, 'shows through:', s.poke(s.at('done_' + src), h, TEST)[0] or 'nothing'); s.say(out, 'other levels:', s.levels(s.at('done_' + src)))
         with ThreadPoolExecutor(2) as e:                                                       # the two hoods share only the shoulders, which stand by now
             for x in [e.submit(last, 'up.p3d', 'ReconCloak_%s.p3d' % s.name, marine[:1], lambda: s.tidy('up.p3d', marine)), e.submit(last, 'army.p3d', 'ReconCloak_%s_Army.p3d' % s.name, ARMY, twin)]: x.result()
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('shapes', nargs='+'); a.add_argument('--jobs', type=int, default=2); a.add_argument('--rounds', type=int, default=3); a.add_argument('--keep', action='store_true'); a.add_argument('--out', default=os.path.join(HERE, '../addons/armor/data/facewear/data/reconHood')); a.add_argument('--work')
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('shapes', nargs='+'); a.add_argument('--jobs', type=int, default=2); a.add_argument('--rounds', type=int, default=3); a.add_argument('--keep', action='store_true'); a.add_argument('--finish', action='store_true', help='only the last steps again, from the cloth as it hung before'); a.add_argument('--out', default=os.path.join(HERE, '../addons/armor/data/facewear/data/reconHood')); a.add_argument('--work')
     a = a.parse_args(); names = list(SHAPES) if a.shapes == ['all'] else a.shapes; wrong = set(names) - set(SHAPES); set_ = local(); set_['work'] = a.work or set_['work']
     if wrong: sys.exit('No such shape: ' + ', '.join(wrong))
     os.makedirs(set_['work'], exist_ok=True); os.makedirs(a.out, exist_ok=True); os.environ['OMP_NUM_THREADS'] = os.environ['OPENBLAS_NUM_THREADS'] = '1'

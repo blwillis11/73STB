@@ -18,3 +18,6 @@ releases/
 
 # Folders of this PC for refit_cloak.py and play_test.py
 tools/refit_local.json
+
+# Python
+__pycache__/
