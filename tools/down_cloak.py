@@ -1,6 +1,6 @@
 """Make the hood-down cloak for a vest from the finished hood-up cloak for that vest. Needs numpy and scipy.
 
-    python tools/down_cloak.py down.p3d fitted.p3d out.p3d --start original.p3d [--room .142] [--thick .055]
+    python tools/down_cloak.py down.p3d fitted.p3d out.p3d --start original.p3d [--room .156] [--thick .045]
 
 down.p3d is the Recon Cloaks mod's own cloak with the hood down. Below the collar it has the same points as original.p3d, the
 hood-up cloak that the fitted ones were made from. Those points go where the fitted cloak has them, with its bone weights,
@@ -19,7 +19,7 @@ def smooth(x):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('down'); a.add_argument('fitted'); a.add_argument('out'); a.add_argument('--start', required=True); a.add_argument('--room', type=float, default=.142); a.add_argument('--thick', type=float, default=.055); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('down'); a.add_argument('fitted'); a.add_argument('out'); a.add_argument('--start', required=True); a.add_argument('--room', type=float, default=.156); a.add_argument('--thick', type=float, default=.045); a = a.parse_args()
     head, D = f.load(a.down); at = lambda L, r: next(l for l in L if l['res'] == r); xyz = lambda l: l['pts'][:, :3].astype(float)
     o, c = at(f.load(a.start)[1], 1100.), at(f.load(a.fitted)[1], 1100.); O, C = xyz(o), xyz(c); assert len(O) == len(C)
     d1 = at(D, 1100.); X1 = xyz(d1); q, j = Tree(O).query(X1); same = q < .001
@@ -35,7 +35,7 @@ def main():
         g = np.radians(np.arange(-180, 181, 6)); v = np.array([end(r[top & (np.abs(np.abs(an) - abs(k)) < .16)], initial=9 if end is np.min else 0) for k in g]); ok = (v > 0) & (v < 9); v = np.interp(np.abs(g), *(lambda q: (np.abs(g)[ok][q], v[ok][q]))(np.argsort(np.abs(g)[ok])))
         k = np.exp(-np.arange(-4, 5) ** 2 / 6); return np.interp(an, g, np.convolve(np.pad(v, 4, 'edge'), k / k.sum(), 'valid'))
     r0, r1 = edge(np.min), edge(np.max); to0 = np.maximum(r0, a.room); to1 = np.maximum(r1, to0 + a.thick); new = to0 + np.clip((r - r0) / (r1 - r0), 0, 1.1) * (to1 - to0)
-    w = smooth((Y1[:, 1] - .575) / .045) * np.where(same, smooth((Y1[:, 1] - .59) / .03), 1) * (1 - smooth((np.abs(an) - 1.6) / .9)); grow = (1 + w * (new / np.maximum(r, 1e-6) - 1))[:, None]; Y1 = Y1 * np.where([True, False, True], grow, 1); mv = Y1 - X1
+    w = smooth((Y1[:, 1] - .575) / .045) * np.where(same, smooth((Y1[:, 1] - .59) / .03), 1) * (1 - smooth((np.abs(an) - 1.9) / .7)); grow = (1 + w * (new / np.maximum(r, 1e-6) - 1))[:, None]; Y1 = Y1 * np.where([True, False, True], grow, 1); mv = Y1 - X1
     print('%s: collar moved %.0f mm on average, folds of the hood up to %.0f mm for the helmet' % (a.out.split('/')[-1], 1000 * np.linalg.norm(mv[same & (X1[:, 1] > .5)], axis=1).mean(), 1000 * (np.abs(grow[:, 0] - 1) * r).max()))
     n = len(X1); W = f.weights(c); W0 = f.weights(d1)
     bones = sorted((set(W) | set(W0)) - {'camo', 'head'}); full = {b: np.where(same, W.get(b, np.zeros(len(O)))[j], 0.) for b in bones}
