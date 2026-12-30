@@ -5512,22 +5512,48 @@ class HitpointsProtectionInfo {  \
   RECON_CLOAK(COLOR,Breacher_Army); \
   RECON_CLOAK(COLOR,A_BaseSec_Army)
 
+#define RECON_CLOAK_DOWN(COLOR,TYPE) \
+  class COLOR##_##TYPE : COLOR \
+  { \
+    scope = 1; \
+    ace_arsenal_uniqueBase = QUOTE(COLOR); \
+    model = Q(z\73STB\addons\armor\data\facewear\data\reconHood\ReconCloak_Down_##TYPE.p3d); \
+  }
+
+#define RECON_CLOAK_SHAPES_DOWN(COLOR) \
+  RECON_CLOAK_DOWN(COLOR,None); \
+  RECON_CLOAK_DOWN(COLOR,Light); \
+  RECON_CLOAK_DOWN(COLOR,Pads); \
+  RECON_CLOAK_DOWN(COLOR,ODST); \
+  RECON_CLOAK_DOWN(COLOR,Sharpshooter); \
+  RECON_CLOAK_DOWN(COLOR,Breacher); \
+  RECON_CLOAK_DOWN(COLOR,A_BaseSec)
+
 // The arsenal keeps the last class of a color, so these have to stand before the cloak without a shape
-#define RECON_CLOAK_INFO(COLOR,TYPE,CAMO) class COLOR##_##TYPE {model = "STB73_ReconCloak"; camo = QUOTE(CAMO);}
+#define RECON_CLOAK_INFO(COLOR,TYPE,CAMO,HOOD) class COLOR##_##TYPE {model = "STB73_ReconCloak"; camo = QUOTE(CAMO); hood = QUOTE(HOOD);}
 
 #define RECON_CLOAK_INFOS(COLOR,CAMO) \
-  RECON_CLOAK_INFO(COLOR,None,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Light,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Pads,CAMO); \
-  RECON_CLOAK_INFO(COLOR,ODST,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Sharpshooter,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Breacher,CAMO); \
-  RECON_CLOAK_INFO(COLOR,A_BaseSec,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Army,CAMO); \
-  RECON_CLOAK_INFO(COLOR,None_Army,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Light_Army,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Pads_Army,CAMO); \
-  RECON_CLOAK_INFO(COLOR,ODST_Army,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Sharpshooter_Army,CAMO); \
-  RECON_CLOAK_INFO(COLOR,Breacher_Army,CAMO); \
-  RECON_CLOAK_INFO(COLOR,A_BaseSec_Army,CAMO)
+  RECON_CLOAK_INFO(COLOR,None,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Light,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Pads,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,ODST,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Sharpshooter,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Breacher,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,A_BaseSec,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Army,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,None_Army,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Light_Army,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Pads_Army,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,ODST_Army,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Sharpshooter_Army,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,Breacher_Army,CAMO,Up); \
+  RECON_CLOAK_INFO(COLOR,A_BaseSec_Army,CAMO,Up)
+
+#define RECON_CLOAK_INFOS_DOWN(COLOR,CAMO) \
+  RECON_CLOAK_INFO(COLOR,None,CAMO,Down); \
+  RECON_CLOAK_INFO(COLOR,Light,CAMO,Down); \
+  RECON_CLOAK_INFO(COLOR,Pads,CAMO,Down); \
+  RECON_CLOAK_INFO(COLOR,ODST,CAMO,Down); \
+  RECON_CLOAK_INFO(COLOR,Sharpshooter,CAMO,Down); \
+  RECON_CLOAK_INFO(COLOR,Breacher,CAMO,Down); \
+  RECON_CLOAK_INFO(COLOR,A_BaseSec,CAMO,Down)
