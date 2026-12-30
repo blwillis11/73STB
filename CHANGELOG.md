@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [73] Recon Cloak facewear, from OokamiJamie's JAM - Recon Cloaks 2035, in Olive, Black, Sand, Arid, Arctic, Urban and Woodland. It takes the shape of the M43/D or M43/A vest you wear, and its hood fits the ECH55D or the Army helmets.
 
+### Fixed
+
+- The error "Size: 'sounds/' not an array" from the M41 SSR launchers of OPTRE Ordnance Expansion, when that mod is loaded.
+
 ## [1.6.2] - 2026-12-29
 
 Armor mod only.
