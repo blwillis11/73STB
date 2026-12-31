@@ -37,7 +37,7 @@ A job that other mods could use goes there, not here.
 | In Arma, on the PC with the test queue: a build first, then the tests | `python ../Hannibal-Weapon-Systems/tools/arma-test/build.py stb1`, then `python ../Hannibal-Weapon-Systems/tools/hws.py test --stage "In game" --set build=stb1` |
 | Only some cases | `... --only "dress;cloak"` |
 
-The checks in Arma wait for their turn in the queue and run on a desktop nobody sees. Until `tools/arma-test` is merged, it is on Hannibal's branch `claude/test-tools`. **When something breaks in the mod, add a case for it to `tests/in_game.sqf`.**
+The checks in Arma wait for their turn in the queue. Arma opens on the owner's normal desktop. **When something breaks in the mod, add a case for it to `tests/in_game.sqf`.**
 
 ## Only for 73STB
 
