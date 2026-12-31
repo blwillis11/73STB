@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-30
+
+Aux mod only.
+
+### Fixed
+
+- The error "Size: 'sounds/' not an array" from the M41 SSR launchers of OPTRE Ordnance Expansion, when that mod is loaded.
+
 ## [1.7.1] - 2026-12-30
 
 ### Fixed
@@ -28,10 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Chemical Warfare PLUS: putting on gas masks, changing filters, breathing and more work again with the aux mod loaded.
 - Creed of Phaelia's Cult Grenadier has the right magazines.
-
-### Fixed
-
-- The error "Size: 'sounds/' not an array" from the M41 SSR launchers of OPTRE Ordnance Expansion, when that mod is loaded.
 
 ## [1.6.2] - 2026-12-29
 
