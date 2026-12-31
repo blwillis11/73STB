@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- TCP HUD: the role symbols on the motion tracker are a third smaller, and the tracker's lines are fainter to match the helmet frame.
+
+### Fixed
+
+- The pale square over the right half of the motion tracker.
+
 ## [1.7.2] - 2026-12-30
 
 Aux mod only.

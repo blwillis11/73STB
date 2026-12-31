@@ -65,7 +65,7 @@ private _pixel = (safeZoneH min (safeZoneW / sqrt (16 / 9))) / 1080; // height o
             private _pictures = _symbols select _used;
             _used = _used + 1;
 
-            private _size = 30 * sqrt (50 / _range) * _pixel;
+            private _size = 20 * sqrt (50 / _range) * _pixel;
             (_tracker ctrlMapWorldToScreen _position) params ["_screenX", "_screenY"];
             {
                 // A dark outline, which also keeps TCP's own blip from showing through, and the symbol

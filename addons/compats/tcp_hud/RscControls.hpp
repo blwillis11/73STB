@@ -35,6 +35,9 @@ class STB73_tcpHud_RscTracker: RscMapControlEmpty
     showCountourInterval = 0;
     showMarkers = 0;
     drawObjects = 0;
+    // The base control paints the terrain white and shows the satellite picture, a pale square over half the tracker
+    colorBackground[] = {0,0,0,0};
+    maxSatelliteAlpha = 0;
     x = "safeZoneX + (safeZoneW min (safeZoneH * sqrt (16 / 9))) / 48";
     y = "safeZoneY + safeZoneH - (safeZoneH min (safeZoneW / sqrt (16 / 9))) * (2 / 9 + 1 / 27)";
     w = "(safeZoneW min (safeZoneH * sqrt (16 / 9))) / 8";

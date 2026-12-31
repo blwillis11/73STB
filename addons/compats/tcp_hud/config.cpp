@@ -13,6 +13,7 @@ class CfgPatches
 		requiredAddons[] = {
             QUOTE(ADDON),
             "TCP_UI",
+            "TCP_Ui_VISR",
             "cba_settings",
             "cba_keybinding",
             "ace_common",
@@ -26,3 +27,4 @@ class CfgPatches
 #include "CfgFunctions.hpp"
 #include "CfgEventHandlers.hpp"
 #include "RscControls.hpp"
+#include "RscMotionTracker.hpp"
