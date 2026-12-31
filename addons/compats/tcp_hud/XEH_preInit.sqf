@@ -42,8 +42,12 @@ private _fnc_rebuild = {STB73_tcpHud_layoutVersion = STB73_tcpHud_layoutVersion 
     _squad, [0.5, 2, 1, 2], 0, _fnc_rebuild] call CBA_fnc_addSetting;
 
 ["STB73_tcpHud_trackFriendlies", "CHECKBOX",
-    ["Always track friendlies", "Shows squad members and units on your side on the motion tracker even when they stand still. Squad members use their ACE team colour. With TCP's Motion Tracker Icons on, people show their role symbol."],
+    ["Always track friendlies", "Shows squad members and units on your side on the motion tracker even when they stand still. Squad members use their ACE team colour. They are drawn like TCP's own blips."],
     _other, true, 0] call CBA_fnc_addSetting;
+
+["STB73_tcpHud_trackerRoles", "CHECKBOX",
+    ["Role symbols on the tracker", "Shows each friendly's role symbol on the motion tracker in place of TCP's own icon. Needs TCP's Motion Tracker Icons."],
+    _other, false, 0] call CBA_fnc_addSetting;
 
 ["STB73_tcpHud_syncHealth", "CHECKBOX",
     ["Update health bar after treatment", "Keeps the VISR health bar in step with your ACE pain, not only when you are hit."],

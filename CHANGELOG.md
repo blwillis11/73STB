@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- TCP HUD: the role symbols on the motion tracker are a third smaller, and the tracker's lines are fainter to match the helmet frame.
+- TCP HUD: friendlies on the motion tracker are drawn like The Cole Protocol's own blips (same icon and size, team colour). Role symbols there are now a setting, off by default, and smaller.
+- TCP HUD: the tracker's lines are fainter to match the helmet frame.
 
 ### Fixed
 
