@@ -1,7 +1,8 @@
 /*
  * Draws squad members and units on the player's side on TCP's motion tracker,
  * whether or not they move. TCP only draws what moves or fires, so this covers
- * its blips, with the same position maths. People show their role, as in the squad list.
+ * its blips, with the same position maths, icon and size, so they look like TCP's own.
+ * With the role symbol setting on, people show their role, as in the squad list.
  *
  * Arguments: 0: Friendlies layer <CONTROL>
  * Return: None
@@ -59,16 +60,16 @@ private _pixel = (safeZoneH min (safeZoneW / sqrt (16 / 9))) / 1080; // height o
         private _position = [_distance * sin _dir, _distance * cos _dir, 0];
         private _angle = getDir _entity - _viewDir;
 
-        if (TCP_VISR_MOTIONTRACKER_ICONS) then {
+        if (TCP_VISR_MOTIONTRACKER_ICONS && {STB73_tcpHud_trackerRoles}) then {
             // Picture controls, as drawIcon leaves jagged edges at this size. New ones are made by updateTracker
             if (_used >= count _symbols) exitWith {};
             private _pictures = _symbols select _used;
             _used = _used + 1;
 
-            private _size = 30 * sqrt (50 / _range) * _pixel;
+            private _size = 20 * sqrt (50 / _range) * _pixel;
             (_tracker ctrlMapWorldToScreen _position) params ["_screenX", "_screenY"];
             {
-                // A dark outline, which also keeps TCP's own blip from showing through, and the symbol
+                // An outline, which also keeps TCP's own blip from showing through, and the symbol
                 _x params ["_picture", "_scale"];
                 private _height = _size * _scale;
                 private _width = _height * 0.75; // square on screen
@@ -83,8 +84,16 @@ private _pixel = (safeZoneH min (safeZoneW / sqrt (16 / 9))) / 1080; // height o
             _pictures select 1 select 0 ctrlSetText _icon;
             _pictures select 1 select 0 ctrlSetTextColor _color;
         } else {
-            private _size = 24 * ([1.5, 1] select _onFoot) * 25 / _range;
-            _tracker drawIcon ["TCP_iconCircle", _color, _position, _size, _size, _angle];
+            // The icon and size TCP's own blips use, see TCP_fnc_visrMotionTrackerToggleActive
+            private _blip = if (TCP_VISR_MOTIONTRACKER_ICONS) then {
+                getText (configOf _entity >> "icon")
+            } else {
+                "TCP_iconCircle"
+            };
+            private _size = 24 * ([1.5, 1] select (_entity isKindOf "Man")) * 25 / _range;
+            _color = +_color;
+            _color set [3, 0.8]; // as strong as the HUD's own text
+            _tracker drawIcon [_blip, _color, _position, _size, _size, _angle];
         };
     };
 } forEach STB73_tcpHud_nearby;

@@ -27,14 +27,18 @@ if (isNull _layer) then {
 private _shown = STB73_tcpHud_trackFriendlies && ctrlShown _group;
 _layer ctrlShow _shown;
 
-// Each friendly needs a dark outline and a symbol: [control, scale]
+// Each friendly needs an outline and a symbol: [control, scale]. The outline is in the HUD colour, like the
+// lines of the tracker itself, and faint enough to leave the team colour readable
+private _outline = (["R", "G", "B"] apply {
+    profileNamespace getVariable ["IGUI_TEXT_RGB_" + _x, [0, 1, 1] select (["R", "G", "B"] find _x)]
+}) + [0.65 * (profileNamespace getVariable ["IGUI_TEXT_RGB_A", 0.8])];
 private _symbolGroup = _layer getVariable ["STB73_tcpHud_symbolGroup", controlNull];
 _symbolGroup ctrlShow _shown;
 private _symbols = _symbolGroup getVariable ["STB73_tcpHud_symbols", []];
 while {count _symbols < count STB73_tcpHud_nearby} do {
     _symbols pushBack ([1.2, 1] apply {
         private _picture = _display ctrlCreate ["STB73_tcpHud_RscSymbol", -1, _symbolGroup];
-        _picture ctrlSetTextColor [0, 0.08, 0.1, 1];
+        _picture ctrlSetTextColor _outline;
         _picture ctrlShow false;
         [_picture, _x]
     });
