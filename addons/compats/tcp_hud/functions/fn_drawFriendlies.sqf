@@ -69,7 +69,7 @@ private _pixel = (safeZoneH min (safeZoneW / sqrt (16 / 9))) / 1080; // height o
             private _size = 20 * sqrt (50 / _range) * _pixel;
             (_tracker ctrlMapWorldToScreen _position) params ["_screenX", "_screenY"];
             {
-                // A dark outline, which also keeps TCP's own blip from showing through, and the symbol
+                // An outline, which also keeps TCP's own blip from showing through, and the symbol
                 _x params ["_picture", "_scale"];
                 private _height = _size * _scale;
                 private _width = _height * 0.75; // square on screen
