@@ -11,11 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - TCP HUD: friendlies on the motion tracker are drawn like The Cole Protocol's own blips (same icon and size, team colour). Role symbols there are now a setting, off by default, and smaller.
 - TCP HUD: the tracker's lines are fainter to match the helmet frame.
-- Dress uniforms (charcoal and Navy): closer fit on Arma's male body. Less spare cloth on the chest, back, waist and hips, trousers that hang straighter with a natural gap between the thighs, and a jacket skirt that flares less.
 
 ### Fixed
 
 - The pale square over the right half of the motion tracker.
+
+## [1.7.3] - 2027-01-01
+
+Armor mod only.
+
+### Changed
+
+- Dress uniforms (charcoal and Navy): closer fit on Arma's male body. Less spare cloth on the chest, back, waist and hips, trousers that hang straighter with a natural gap between the thighs, and a jacket skirt that flares less.
 
 ## [1.7.2] - 2026-12-30
 
