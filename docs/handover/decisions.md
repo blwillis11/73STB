@@ -40,6 +40,10 @@ What the owner decided and what was learned, up to 2026-12-31. Quotes are the ow
 - Officer collar ranks use TCP's gold and silver set; enlisted use the branch's black chevrons. The major and lieutenant colonel leaves are TCP's files, referenced, not copied.
 - No cord on Navy uniforms. Use official UNSC emblems, not our own drawings.
 - Sleeves smooth, trouser creases tight and sharp, no creases above the belt (they read as smudges). The body must follow Arma's character.
+- Fit (January 2027): the owner approved the charcoal uniform's fit in Arma; Navy follows it. Male only, no female version until asked.
+- **Leave the collar and the cloth within about 12 mm of it where they are.** Arma's heads have a thicker neck than the body in Arma 3 Samples, so skin shows through if the collar's base moves in. The collar rank pins stay with the collar.
+- Fit changes are made in Blender, not by a converter (owner's wish). Navy is tied to the charcoal cloth with a Surface Deform and kept as a shape key. Even out the guide first, or the gold edge ripples; ease off at the sleeve seam, or the panel gets notches. Put only positions and normals back into the `.p3d`, so UVs, weights, selections and the non-visual LODs stay identical. The Blender file with both uniforms is with the owner.
+- A uniform replaces the body in Arma, so cloth slightly inside the sample body does not show.
 - Cloth has no shine (SMDI green and blue 0); whites about 140, dark cloth about 50 sRGB. Flat dark greys need neutral DXT1 blocks or they blotch.
 - If the owner repaints textures in Substance Painter, don't overwrite them by regenerating. The old Painter projects no longer match the models.
 - Arma can reset the textures after a headgear or uniform change, so the script re-sends them a few times.
