@@ -59,7 +59,7 @@ What the owner decided and what was learned, up to 2026-12-31. Quotes are the ow
 ## GALAHAD
 
 - The 73rd's ship AI: a mint glass orb with two glowing eyes and a tilted gold crown that never touches it. The owner (January 2027): his art is only for the 73rd, so nothing of him goes into Hannibal.
-- On screens he stands alone on black, without the UNSC symbol, because this repository is public.
+- On screens he looks as in his emotes: a hologram, large in the middle, with his voice as a line at both sides and below him "GALAHAD" and "GHD-092-2", in the gold and light blue of our menu. The owner picked this frame (January 2027). No UNSC symbol, because this repository is public.
 - Pictures: `addons/objects/data/galahad`. `galahad_<face>_co.paa` (2048x1024) fills a 16:9 screen with its own texture slot; `briefing_<face>_co.paa` is the sheet of our briefing screen. A new face needs both, and a line in `addons/objects/data/cfg/galahadFaces.hpp`.
 - "[73] GALAHAD Screen" works without other mods than Aux needs. The desk, wall, stand and overhead screens are Hannibal's, so they are in `addons/compats/hannibal/screens`, apart from the rest of that compat.
 

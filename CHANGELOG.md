@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- GALAHAD, the 73rd's ship AI, on a screen: "[73] GALAHAD Screen" in the editor, with six faces to choose from (Page, Happy, Wink, Angry, Sleepy, Love).
+- GALAHAD, the 73rd's ship AI, on a screen: "[73] GALAHAD Screen" in the editor, with six faces to choose from (Page, Happy, Wink, Angry, Sleepy, Love). He is a hologram with his voice at both sides and his name below.
 - With Hannibal Weapon Systems: GALAHAD on its desk, wall, stand and overhead screens.
 
 ### Changed
