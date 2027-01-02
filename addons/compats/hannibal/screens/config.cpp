@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 
 // GALAHAD, the 73rd's ship AI, on the screens of Hannibal Weapon Systems. Without that mod the game skips this config.
-// It needs the version of it that has these screens: do not release this part before that one is out.
+// "HWS_ShipScreens" is only in versions of it that have these screens, so an older one skips this config too.
 class CfgPatches
 {
 	class SUBADDON
@@ -19,7 +19,7 @@ class CfgPatches
 		requiredAddons[] = {
 			QUOTE(ADDON),
 			"STB73_Objects",
-			"HWS_ShipProps"
+			"HWS_ShipScreens"
 		};
 		skipWhenMissingDependencies = 1;
 	};
