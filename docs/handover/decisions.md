@@ -56,6 +56,13 @@ What the owner decided and what was learned, up to 2026-12-31. Quotes are the ow
 - The trait selector sets ACE levels only, on purpose.
 - Motion tracker (`addons/compats/tcp_hud`): friendlies use TCP's own icon and size, so it "looks like part of the natural hud". Role symbols are a setting, off by default.
 
+## GALAHAD
+
+- The 73rd's ship AI: a mint glass orb with two glowing eyes and a tilted gold crown that never touches it. The owner (January 2027): his art is only for the 73rd, so nothing of him goes into Hannibal.
+- On screens he stands alone on black, without the UNSC symbol, because this repository is public.
+- Pictures: `addons/objects/data/galahad`. `galahad_<face>_co.paa` (2048x1024) fills a 16:9 screen with its own texture slot; `briefing_<face>_co.paa` is the sheet of our briefing screen. A new face needs both, and a line in `addons/objects/data/cfg/galahadFaces.hpp`.
+- "[73] GALAHAD Screen" works without other mods than Aux needs. The desk, wall, stand and overhead screens are Hannibal's, so they are in `addons/compats/hannibal/screens`, apart from the rest of that compat.
+
 ## Units, vehicles and Zeus modules
 
 - Tropic ODSTs wear the Green uniform, armor stays Olive. The separate Tropic uniform was removed by the owner: don't bring it back without asking.

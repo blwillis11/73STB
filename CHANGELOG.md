@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- GALAHAD, the 73rd's ship AI, on a screen: "[73] GALAHAD Screen" in the editor, with six faces to choose from (Page, Happy, Wink, Angry, Sleepy, Love).
+- With Hannibal Weapon Systems: GALAHAD on its desk, wall, stand and overhead screens.
+
 ### Changed
 
 - TCP HUD: friendlies on the motion tracker are drawn like The Cole Protocol's own blips (same icon and size, team colour). Role symbols there are now a setting, off by default, and smaller.

@@ -8,6 +8,8 @@ State on 2026-12-31, at `master` after pull request 43. No pull request was open
 - [ ] After that upload, look at the tracker in game: the **outline of the optional role symbols** was recolored to the HUD colour and has not been seen in Arma.
 - [ ] Work on the moved items (mortars, drop pod, drop bay, AUG A7, HVAP-1, Jackdaw) is tracked in Hannibal Weapon Systems.
 
+- [ ] **GALAHAD's screens:** don't upload Aux with `addons/compats/hannibal/screens` before the Hannibal version with the desk, wall, stand and overhead screens is out: with an older one Arma reports missing classes at the start. None of his screens has been seen in Arma yet; look at the brightness and the place of the picture.
+
 ## Fix later
 
 Recon Cloak clipping (the owner: "some small clipping issues, but that can be fixed later"):
