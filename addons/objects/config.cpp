@@ -20,6 +20,7 @@ class CfgPatches {
 			"STB73_SupplyPod_ARGL",
 			"STB73_SupplyPod_AR",
 			"STB73_BriefScreen",
+			"STB73_GalahadScreen",
 			"STB73_TraitSelectConsole",
 			"STB73_Space_Crate_Pallet_Large_Base",
 			"STB73_Space_Crate_Pallet_Large_RRR",

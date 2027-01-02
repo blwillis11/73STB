@@ -88,6 +88,16 @@ class CfgVehicles
 		};
 	};
 
+	// GALAHAD, the 73rd's ship AI, on the same screen. His face is chosen in the editor
+	class STB73_GalahadScreen: STB73_BriefScreen
+	{
+		displayName = "[73] GALAHAD Screen";
+		hiddenSelectionsTextures[] = {"\z\73STB\addons\objects\data\galahad\briefing_page_co.paa"};
+		#define GALAHAD_PICTURE(FACE) QUOTE(\z\73STB\addons\objects\data\galahad\DOUBLES(briefing,FACE)_co.paa)
+		#include "data\cfg\galahadFaces.hpp"
+		#undef GALAHAD_PICTURE
+	};
+
 	class OPTRE_RS_ConsoleCorvette_SysGreen;
 	class STB73_TraitSelectConsole: OPTRE_RS_ConsoleCorvette_SysGreen
 	{
